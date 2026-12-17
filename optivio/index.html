@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Marbledale Plumbing &amp; Heating · New Milford, CT · design preview</title>
+<meta name="description" content="Plumbing and heating for New Milford and Litchfield County homes. Owner Drake Decker, Connecticut P-1 licence. Design preview.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="../fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Inter Tight";src:url(../fonts/inter-tight.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root{
+  --ink:#0B1F4B; --ink70:rgba(11,31,75,.74); --ink55:rgba(11,31,75,.62); --line:rgba(11,31,75,.13);
+  --blue:#1090F0; --cream:#f9f7e2; --paper:#f8f8f3; --sand:#ebe9d2;
+  --eo:cubic-bezier(.16,1,.3,1);
+  --ft:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  /* the site's glass recipe (shared with the services page). On this page it is used on the header bar only. */
+  --glass-fill: linear-gradient(180deg, rgba(222,238,253,.66), rgba(196,224,250,.44));
+  --glass-rim: 1px solid rgba(16,144,240,.22);
+  --glass-hi: inset 0 1px 0 rgba(255,255,255,.75);
+  --glass-ink: #0B1F4B;
+  --m:20px;            /* page inset, as in the reference */
+  --r:62px;            /* big panel radius */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--ink);font-family:var(--ft);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+[id]{scroll-margin-top:90px}
+/* the film stage locks on its text points: on touch screens the browser's own snap holds each point (switched on by script once the
+   points and the free-scroll covers are sized); wheels and trackpads are stepped by script */
+@media (hover:none) and (pointer:coarse){html.snapok{scroll-snap-type:y mandatory}}
+html.snapok.snapforce{scroll-snap-type:y mandatory}
+
+/* ---------------- NAV (hides on the way down, returns as a frosted bar) ---------------- */
+.nav-wrap{position:fixed;top:40px;left:50%;width:min(1300px,calc(100% - 140px));z-index:40;
+  transform:translate(-50%,0);transition:transform .5s cubic-bezier(.44,0,.56,1)}
+.nav-wrap.compact{transform:translate(-50%,-28px)}
+.nav-wrap.hidden,.nav-wrap.compact.hidden{transform:translate(-50%,-168px)}
+.nav{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 9px 0 27px;border-radius:99px;
+  background:var(--glass-fill);border:var(--glass-rim);box-shadow:var(--glass-hi);color:var(--glass-ink);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}
+.brand{display:flex;align-items:baseline;gap:9px;white-space:nowrap}
+.brand b{font-size:21px;font-weight:600;letter-spacing:-.01em}
+.brand small{font-size:13px;font-weight:500;color:var(--ink70)}
+.links{display:flex;align-items:center;gap:22px}
+.menu{display:flex}
+.menu a{position:relative;display:block;padding:10px 14px;height:44px;overflow:hidden;font-size:16px;line-height:24px}
+.menu a span{display:block;transition:transform .45s var(--eo)}
+.menu a span+span{position:absolute;left:14px;top:10px;transform:translateY(calc(100% + 14px))}
+.menu a:hover span:first-child{transform:translateY(calc(-100% - 14px))}
+.menu a:hover span+span{transform:translateY(0)}
+.menu a::after{content:"";position:absolute;left:14px;right:14px;bottom:7px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--eo)}
+.menu a:hover::after{transform:scaleX(1)}
+.acts{display:flex;gap:8px}
+
+/* buttons: the reference's accent button with an ink disc */
+.btn{display:inline-flex;align-items:center;gap:12px;height:52px;padding:4px 4px 4px 22px;border-radius:99px;background:var(--blue);color:var(--ink);font-size:16px;font-weight:550;white-space:nowrap}
+.btn i{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--blue);display:grid;place-items:center;flex:none}
+.btn i svg{width:19px;height:19px;transition:transform .45s var(--eo)}
+.btn:hover i svg{transform:rotate(-14deg)}
+.btn.alt{background:#fff;box-shadow:inset 0 0 0 1px rgba(11,31,75,.2)}
+.btn.alt i{color:#fff}
+.btn.sm{height:44px;padding:3px 3px 3px 17px;font-size:15px;gap:9px}
+.btn.sm i{width:38px;height:38px}
+.btn.sm i svg{width:16px;height:16px}
+svg.lu{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------------- FILM STAGE: the inset screen ---------------- */
+/* five resting points (hero + four beats), 115 small-screens apart, so one gesture is one step and no swipe can drag through two */
+.stage{position:relative;height:560vh;height:560svh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.screen{position:absolute;inset:var(--m);border-radius:var(--r);overflow:hidden;background:#e7edf2 url(../film/fa-d/first.webp) 50% 60%/cover no-repeat;transform:translateZ(0);will-change:transform}
+.screen canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .25s linear}
+.screen canvas.rdy{opacity:1}
+/* soft white light behind the words of each resting point: no panel, no band, no edge; it fades with the words */
+.sh{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s linear}
+.sh.on{opacity:1;transition:opacity .7s linear}
+.sh0{background:radial-gradient(60% 66% at 6% 100%,rgba(255,255,255,.96) 0,rgba(255,255,255,.86) 44%,rgba(255,255,255,0) 100%),radial-gradient(34% 26% at 86% 104%,rgba(255,255,255,.8) 0,rgba(255,255,255,0) 100%)}
+.sh1{background:radial-gradient(48% 52% at 8% 96%,rgba(255,255,255,.86) 0,rgba(255,255,255,.6) 45%,rgba(255,255,255,0) 100%)}
+.sh2{background:radial-gradient(38% 46% at 10% 60%,rgba(255,255,255,.8) 0,rgba(255,255,255,.5) 50%,rgba(255,255,255,0) 100%)}
+.sh3{background:radial-gradient(38% 46% at 9% 30%,rgba(255,255,255,.8) 0,rgba(255,255,255,.5) 50%,rgba(255,255,255,0) 100%)}
+/* words on the film: a block fades in place as the camera settles and out as it sets off; never slides across the picture */
+.bt{position:absolute;color:var(--glass-ink);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .28s linear,visibility 0s linear .28s;text-shadow:0 0 16px rgba(255,255,255,.9),0 0 40px rgba(255,255,255,.75)}
+.bt.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .5s ease-out,visibility 0s}
+.bt>*{opacity:0;transform:translateY(10px);transition:opacity .26s linear,transform .26s linear}
+.bt.on>*{opacity:1;transform:none;transition:opacity .65s ease-out,transform .8s var(--eo);transition-delay:calc(var(--n,0)*.13s)}
+.eyb{font-size:15px;line-height:1.3;font-weight:550;letter-spacing:.005em}
+h1{font-size:clamp(34px,3.42vw,62px);line-height:1.07;font-weight:500;letter-spacing:-.018em;margin-top:14px;text-wrap:balance}
+h1 em,.big em{font-style:normal;color:var(--blue)}
+.sub{font-size:clamp(16px,1.3vw,21px);line-height:1.42;font-weight:450;margin-top:16px;max-width:30em}
+.big{font-size:clamp(34px,3.75vw,68px);line-height:1.05;font-weight:500;letter-spacing:-.02em}
+.sm{font-size:clamp(16px,1.3vw,21px);line-height:1.42;font-weight:450;margin-top:16px}
+.qt{font-size:clamp(17px,1.45vw,24px);line-height:1.36;font-weight:450}
+.by{font-size:15px;line-height:1.3;font-weight:550;margin-top:12px}
+.rate{display:inline-flex;align-items:center;gap:6px;font-size:17px;font-weight:550;line-height:1.2}
+.rate svg{width:17px;height:17px;fill:var(--blue);stroke:none;flex:none;position:relative;top:-1px}
+.pair{display:flex;gap:10px;flex-wrap:wrap}
+
+/* desktop cut (16:9 frames): each block on the calm side of its resting frame */
+.hl{left:4%;bottom:5.4%;width:min(47%,720px)}
+.hr{right:4%;bottom:5.4%;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.b1{left:4%;bottom:8%;max-width:40%}
+.b2{left:4%;top:43%;width:26%}
+.b3{left:4%;top:14%;width:30%}
+.b3 .big{font-size:clamp(28px,2.9vw,52px);line-height:1.1}
+.b3 .qt{margin-top:18px}
+.b4{left:6.5%;top:17%;width:44%;text-shadow:none}
+
+/* ---------------- SECTIONS (reference rhythm: 20px inset, 1290 column, 112px padding) ---------------- */
+.sec{margin:0 var(--m);padding:112px 0}
+.sec.panel{background:var(--cream);border-radius:var(--r)}
+.inner{width:1290px;max-width:calc(100% - 110px);margin:0 auto}
+.head{display:flex;flex-direction:column;gap:20px}
+.head.center{align-items:center;text-align:center}
+.lab{display:inline-flex;align-items:center;gap:10px;font-size:14px;line-height:18px;font-weight:550;color:var(--ink70)}
+.lab::before{content:"";width:22px;height:2px;background:var(--blue)}
+.head.center .lab::after{content:"";width:22px;height:2px;background:var(--blue)}
+h2{font-weight:400;font-size:52px;line-height:1.16;letter-spacing:-.015em;color:var(--ink)}
+.head .lede{margin-top:-4px;font-size:18px;line-height:27px;color:var(--ink70);max-width:660px}
+/* word-by-word heading (reference text effect: opacity .001, rotate 5deg, y 10 -> 0) */
+.wr .wd{display:inline-block;opacity:.001;transform:translateY(10px) rotate(5deg);transform-origin:0 100%}
+.wr.in .wd{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.25,1,.5,1),transform .8s cubic-bezier(.25,1,.5,1);transition-delay:calc(.08s + var(--i)*.05s)}
+/* block rise, and the small row rise */
+.ap{opacity:0;transform:translateY(46px)}
+.ap.in{opacity:1;transform:none;transition:opacity .6s ease-out,transform .75s var(--eo);transition-delay:var(--d,0s)}
+.ap12{opacity:0;transform:translateY(14px)}
+.ap12.in{opacity:1;transform:none;transition:opacity .5s var(--eo),transform .5s var(--eo);transition-delay:var(--d,0s)}
+/* picture wipe (clip-path only) */
+.wipe img{clip-path:inset(100% 0 0 0)}
+.wipe.in img{clip-path:inset(0 0 0 0);transition:clip-path 1s var(--eo);transition-delay:var(--d,0s)}
+
+/* ---- 2 · WHO: the dealt proof (reference Impact bento) ---- */
+#drake{overflow-x:clip}
+.grid{margin-top:72px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;height:508px;position:relative}
+.col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.card{position:relative;z-index:1;flex:1;border-radius:32px;padding:30px 32px;display:flex;flex-direction:column;justify-content:space-between;will-change:transform}
+.card.c{background:var(--cream)} .card.p{background:var(--paper)}
+.ico{width:58px;height:58px;border-radius:50%;background:var(--ink);color:var(--blue);display:grid;place-items:center;box-shadow:0 12px 20px -8px rgba(11,31,75,.4)}
+.ico svg{width:26px;height:26px;stroke-width:1.5}
+.card h3{font-weight:500;font-size:21px;line-height:26px;color:var(--ink);letter-spacing:-.005em}
+.card p{margin-top:6px;font-size:16px;line-height:24px;color:var(--ink70);max-width:350px}
+.ctr{position:relative;z-index:2;flex:1;border-radius:32px;background:var(--paper);padding:8px 8px 0;display:flex;flex-direction:column;will-change:transform;min-height:0}
+.ctr .ph{flex:1;min-height:0;border-radius:24px;overflow:hidden;background:var(--sand)}
+.ctr .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 78%}
+.ctr figcaption{padding:14px 22px 18px;font-size:15px;line-height:22px;color:var(--ink70)}
+
+/* ---- 3 · REVIEWS (reference Testimonial masonry; the cards are the pale five-star cards the owner picked) ---- */
+.head.row{flex-direction:row;justify-content:space-between;align-items:flex-end;gap:32px}
+.go{display:inline-flex;align-items:center;gap:14px;height:56px;padding:0 5px 0 24px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px rgba(11,31,75,.2);color:var(--ink);font-size:16px;font-weight:550;white-space:nowrap;flex:none}
+.go i{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--blue);display:grid;place-items:center;flex:none}
+.go i svg{width:19px;height:19px;transition:transform .45s var(--eo)}
+.go:hover i svg{transform:rotate(45deg)}
+.mas{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:start;position:relative}
+.mcol{display:flex;flex-direction:column;gap:10px;min-width:0}
+.rv{position:relative;margin:0;padding:26px 28px 24px;border-radius:22px;background:rgba(255,255,255,.78);border:1px solid rgba(11,31,75,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 16px 26px -24px rgba(11,31,75,.4)}
+.stars{position:relative;display:block;width:87px;height:15px}
+.stars span{position:absolute;inset:0;display:flex;gap:3px}
+.stars svg{width:15px;height:15px;flex:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.stars .so svg{fill:none;stroke:rgba(16,144,240,.4)}
+.stars .sf svg{fill:var(--blue);stroke:var(--blue)}
+.rv blockquote{margin-top:16px;font-size:17px;line-height:26px;font-weight:450;color:var(--ink)}
+.rv figcaption{margin-top:18px;font-size:15px;line-height:20px;color:var(--ink70)}
+.rv figcaption b{font-weight:650;color:var(--ink)}
+.rdots{display:none}
+/* the entrance (script adds .deck; without script the cards simply sit in place): the six cards wait as one fanned stack, are dealt
+   to their places one by one, and as each lands its stars fill from the left and its words are uncovered. Transform, opacity, clip-path only. */
+.deck .rv{transform:translate(var(--dx,0px),var(--dy,0px)) rotate(var(--rot,0deg)) scale(.94)}
+.deck .rv:not(.dealt){will-change:transform}
+.deck .rv.dealt{transform:none;transition:transform 1.05s var(--eo) var(--d,0s)}
+.deck .rv .sf{clip-path:inset(0 100% 0 0)}
+.deck .rv blockquote{opacity:0;transform:translateY(10px);clip-path:inset(0 0 100% 0)}
+.deck .rv figcaption{opacity:0;transform:translateY(8px)}
+.deck .rv.lit .sf{clip-path:inset(0 0 0 0);transition:clip-path .8s cubic-bezier(.45,0,.25,1) var(--e,0s)}
+.deck .rv.lit blockquote{opacity:1;transform:none;clip-path:inset(0 0 0 0);transition:opacity .55s ease-out calc(var(--e,0s) + .38s),transform .7s var(--eo) calc(var(--e,0s) + .38s),clip-path .85s var(--eo) calc(var(--e,0s) + .38s)}
+.deck .rv.lit figcaption{opacity:1;transform:none;transition:opacity .5s ease-out calc(var(--e,0s) + .78s),transform .6s var(--eo) calc(var(--e,0s) + .78s)}
+
+/* ---- 4 · WHAT HAPPENS (reference Comparison table: label column + three column cards, the middle one cream) ---- */
+.cmp{margin-top:88px;position:relative;display:grid;grid-template-columns:150fr 330fr 440fr 296fr;column-gap:11px;grid-template-rows:64px repeat(3,minmax(138px,auto))}
+.cbg{grid-row:1/5;border-radius:24px;border:1px solid var(--sand)}
+.cbg.a{grid-column:2}.cbg.b{grid-column:3;border:0;background:var(--cream);margin:-18px 0}.cbg.c{grid-column:4}
+.cmp>div{position:relative;z-index:1;padding:18px 30px;display:flex;align-items:center}
+.cmp .th{grid-row:1}.cmp .r1{grid-row:2}.cmp .r2{grid-row:3}.cmp .r3{grid-row:4}
+.th{font-size:15px;line-height:24px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);justify-content:center;text-align:center}
+.rl{grid-column:1;padding-left:12px!important;font-size:16px;font-weight:550;color:var(--ink)}
+.ca{grid-column:2;font-size:21px;line-height:27px;font-weight:500;letter-spacing:-.005em}
+.cb{grid-column:3;font-size:17px;line-height:26px;color:var(--ink)}
+.cs{grid-column:4;font-size:16px;line-height:23px;color:var(--ink70)}
+.cmp .ln{grid-column:2/5;padding:0;height:1px;align-self:start;background:var(--line);margin:0 30px}
+.note{margin-top:44px;text-align:center;font-size:15px;color:var(--ink55)}
+
+/* ---- 5 · THE BILL (reference Pricing panel, no figures) ---- */
+.bill{margin-top:64px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pq{padding:8px 56px 8px 0}
+.pq+.pq{padding:8px 0 8px 56px;box-shadow:inset 1px 0 0 var(--line)}
+.pq blockquote{font-size:32px;line-height:40px;letter-spacing:-.012em;color:var(--ink)}
+.pq p{margin-top:18px;font-size:15px;color:var(--ink70)}
+.pq p b{font-weight:600;color:var(--ink)}
+.own{grid-column:1/-1;margin-top:48px;background:#fff;border-radius:32px;padding:34px 40px;display:grid;grid-template-columns:230px 1fr;gap:24px;align-items:center}
+.own span{font-size:15px;line-height:21px;font-weight:550;color:var(--ink70)}
+.own blockquote{font-size:24px;line-height:33px;color:var(--ink)}
+
+/* ---- 6 · INSIDE THE WORK (reference Tab block, pinned; one part at a time) ---- */
+.inside{position:relative;height:270vh;height:270svh;margin:0 var(--m)}
+.ipin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:26px 0 22px;--ph:min(540px,calc(100svh - 352px),40vw);--gap:36px}
+.inside .head{gap:14px}
+.tabs{margin:28px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px;border-radius:18px;background:var(--paper);width:min(980px,100%)}
+.tabs button{height:46px;border-radius:13px;text-align:center;font-size:15px;letter-spacing:.02em;color:var(--ink70);transition:color .3s,background .3s,box-shadow .3s}
+.tabs button[aria-selected=true]{background:#fff;color:var(--ink);font-weight:550;box-shadow:0 0 0 1px var(--line)}
+.tcard{margin-top:14px;border-radius:32px;box-shadow:inset 0 0 0 1px var(--sand);padding:16px 16px 16px 40px;display:grid;grid-template-columns:270px var(--ph) minmax(0,1fr);align-items:stretch}
+.tleft{position:relative;height:var(--ph);margin-right:var(--gap)}
+.tphoto{position:relative;width:var(--ph);height:var(--ph);border-radius:22px;overflow:hidden;background:var(--sand)}
+.tphoto img{width:100%;height:100%;object-fit:cover}
+.tright{position:relative;margin:0 24px 0 52px;min-height:0}
+.tcap{margin-top:12px;display:flex;justify-content:space-between;gap:24px;align-items:baseline;font-size:15px;line-height:22px;color:var(--ink70)}
+.tcap .closing{color:var(--ink);font-size:18px;font-weight:500;opacity:0;transform:translateY(8px);transition:opacity .3s linear,transform .3s linear}
+.tcap .closing.on{opacity:1;transform:none;transition:opacity .7s ease-out .45s,transform .8s var(--eo) .45s}
+/* a label sits on its own leader line, at the height of its dot; the line runs straight into the photograph */
+.pt{position:absolute;left:0;top:var(--y);transform:translateY(calc(-100% - 5px));font-size:20px;line-height:24px;font-weight:500;letter-spacing:-.005em;color:var(--ink);opacity:.42;transition:opacity .35s linear;padding:8px 12px 0 0;white-space:nowrap}
+.pt .s{display:none}
+.ld{position:absolute;left:0;right:calc(-1*var(--gap));top:var(--y);height:1.5px;margin-top:-.75px;background:var(--ink);transform-origin:0 50%;opacity:.16;transition:opacity .3s linear}
+.pl{position:absolute;left:0;top:var(--y);width:var(--x);height:1.5px;margin-top:-.75px;background:#fff;box-shadow:0 0 0 .5px rgba(11,31,75,.4);transform-origin:0 50%;opacity:.32;transition:opacity .3s linear}
+.dot{position:absolute;left:var(--x);top:var(--y);width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px rgba(11,31,75,.7);transform:scale(.66);opacity:.75;transition:transform .3s linear,opacity .3s linear}
+.part.on .pt{opacity:1;font-weight:600}
+.part.on .ld{opacity:1;animation:draw .5s var(--eo) both}
+.pl.on{opacity:1;animation:draw .5s var(--eo) .26s both}
+.dot.on{opacity:1;transform:none;animation:pop .45s var(--eo) .6s both}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pop{from{transform:scale(.2)}to{transform:scale(1)}}
+/* the active part's words */
+.px{position:absolute;left:0;right:0;top:50%;transform:translateY(calc(-50% + 10px));opacity:0;transition:opacity .25s linear,transform .25s linear;pointer-events:none}
+.px.on{opacity:1;transform:translateY(-50%);transition:opacity .6s ease-out .2s,transform .7s var(--eo) .2s}
+.px h3{font-size:32px;line-height:38px;font-weight:500;letter-spacing:-.015em}
+.px h3::after{content:"";display:block;width:44px;height:2px;background:var(--blue);margin-top:16px}
+.px p{margin-top:16px;font-size:18px;line-height:27px;color:var(--ink70)}
+@media (max-width:1180px){
+  /* narrower screens: labels and photograph side by side, the words underneath */
+  .ipin{--gap:10px;--gl:190px;--ph:min(46vw,calc(100svh - 470px))}
+  .tabs{display:none}
+  .tcard{grid-template-columns:var(--gl) var(--ph);justify-content:center;padding:14px}
+  .tright{grid-column:1/-1;margin:16px 6px 0;height:118px}
+  .px{top:0;transform:translateY(8px)}
+  .px.on{transform:none}
+  .px h3{font-size:22px;line-height:28px}
+  .px h3::after{width:32px;margin-top:8px}
+  .px p{font-size:16px;line-height:23px;margin-top:8px}
+}
+
+/* ---- 7 · SERVICES (seven compact rows) ---- */
+.svc{margin-top:64px;display:grid;grid-template-columns:1fr 430px;gap:64px;align-items:stretch}
+.rows{list-style:none;border-top:1px solid var(--line)}
+.rows li{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:baseline;padding:19px 0 20px;border-bottom:1px solid var(--line)}
+.rows h3{font-size:22px;line-height:28px;font-weight:500;letter-spacing:-.008em}
+.rows p{font-size:16px;line-height:24px;color:var(--ink70)}
+.sfig{display:flex;flex-direction:column}
+.sfig .ph{flex:1;min-height:320px;border-radius:32px;overflow:hidden;background:var(--sand)}
+.sfig img{width:100%;height:100%;object-fit:cover}
+.sfig figcaption,.strip figcaption{margin-top:12px;font-size:15px;line-height:21px;color:var(--ink70)}
+
+/* ---- 7b · FINISHED WORK strip ---- */
+.strip{margin-top:44px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.strip .ph{aspect-ratio:1/1;border-radius:24px;overflow:hidden;background:var(--sand)}
+.strip img{width:100%;height:100%;object-fit:cover}
+.striphead{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
+.striphead h2{max-width:780px}
+
+/* ---- 8 · WHERE + FOUR QUESTIONS (reference FAQ) ---- */
+.wf{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:start}
+.wf h2{font-size:44px}
+.wf .body{margin-top:20px;font-size:18px;line-height:27px;color:var(--ink70);max-width:460px}
+.wf .body a{color:var(--ink);font-weight:550;box-shadow:inset 0 -1px 0 var(--blue)}
+.wimg{margin-top:36px;aspect-ratio:16/9;border-radius:32px;overflow:hidden;background:var(--sand)}
+.wimg img{width:100%;height:100%;object-fit:cover}
+.faq .lab{margin-bottom:22px}
+.q{border-radius:32px;transition:background .3s}
+.q.open{background:var(--paper)}
+.q button{width:100%;min-height:76px;padding:22px 24px 22px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:21px;line-height:27px;font-weight:500;letter-spacing:-.005em}
+.q button i{width:30px;height:30px;border-radius:50%;background:var(--cream);display:grid;place-items:center;flex:none;transition:background .3s,color .3s}
+.q.open button i{background:var(--ink);color:#fff}
+.q button svg{width:15px;height:15px}
+.q button .v{transform-origin:50% 50%;transition:transform .4s var(--eo)}
+.q.open button .v{transform:scaleY(0)}
+.q .a{display:none;padding:0 86px 28px 32px;font-size:17px;line-height:26px;color:var(--ink70);max-width:720px}
+.q.open .a{display:block;animation:ans .5s var(--eo) both}
+@keyframes ans{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---- CLOSE + FOOTER ---- */
+.close{position:relative;margin:0 var(--m);border-radius:var(--r) var(--r) 0 0;overflow:hidden;padding:132px 24px 140px;text-align:center;background:#efe6d2 url(img/close-blur.webp) 50% 60%/cover no-repeat}
+.close::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(249,247,226,.86),rgba(249,247,226,.62))}
+.close>*{position:relative}
+.close h2{max-width:760px;margin:0 auto}
+.close .pair{justify-content:center;margin-top:40px}
+footer.ft{margin:0 var(--m) var(--m);background:var(--ink);color:#fff;border-radius:0 0 42px 42px;padding:84px 0 40px}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
+.fname b{display:block;font-size:34px;line-height:1.1;font-weight:500;letter-spacing:-.015em}
+.fname small{display:block;margin-top:6px;font-size:16px;color:rgba(255,255,255,.76)}
+.fname p{margin-top:26px;font-size:16px;color:rgba(255,255,255,.76)}
+.fc h3{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.62);margin-bottom:14px}
+.fc p,.fc a{display:block;font-size:17px;line-height:28px;color:#fff}
+.fc a{min-height:28px}
+.fend{margin-top:64px;padding-top:24px;border-top:1px solid rgba(255,255,255,.16);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px;color:rgba(255,255,255,.66)}
+
+/* ---------------- PORTRAIT CUT (the 9:16 film window; class set from the screen's shape, same rule as film.js) ---------------- */
+.pm .screen{background-image:url(../film/fa-m/first.webp);background-position:50% 50%}
+.pm .sh0{background:radial-gradient(130% 38% at 30% 9%,rgba(255,255,255,.88) 0,rgba(255,255,255,.66) 52%,rgba(255,255,255,0) 100%),linear-gradient(to top,rgba(255,255,255,.88) 0,rgba(255,255,255,.6) 12%,rgba(255,255,255,0) 22%)}
+.pm .sh1{background:linear-gradient(to top,rgba(255,255,255,.9) 0,rgba(255,255,255,.7) 16%,rgba(255,255,255,0) 32%)}
+.pm .sh2{background:linear-gradient(to top,rgba(255,255,255,.9) 0,rgba(255,255,255,.74) 20%,rgba(255,255,255,0) 40%)}
+.pm .sh3{background:linear-gradient(to top,rgba(255,255,255,.9) 0,rgba(255,255,255,.74) 26%,rgba(255,255,255,0) 48%)}
+.pm .hl,.pm .b1,.pm .b2,.pm .b3{left:6.5%;right:6.5%;width:auto;max-width:none}
+.pm .hl{top:92px;bottom:auto}
+.pm .hr{left:6.5%;right:6.5%;bottom:3.4%;align-items:flex-start;gap:12px}
+.pm .b1,.pm .b2,.pm .b3{top:auto;bottom:3.6%}
+.pm h1{font-size:min(8vw,4.5svh,58px);margin-top:10px}
+.pm .sub{font-size:min(4vw,2.3svh,22px);margin-top:10px;max-width:none}
+.pm .big{font-size:min(8.6vw,4.8svh,64px)}
+.pm .b3 .big{font-size:min(7.5vw,4.2svh,56px)}
+.pm .sm{font-size:min(4.1vw,2.35svh,22px);margin-top:10px}
+.pm .qt{font-size:min(4.5vw,2.6svh,24px)}
+.pm .b3 .qt{margin-top:11px}
+.pm .by{margin-top:9px;font-size:13.5px}
+.pm .b4{left:8%;right:auto;width:auto;top:10%}
+.pm .b4 .big{font-size:min(6.5vw,3.7svh,52px);white-space:nowrap}
+.pm .b4 .sm{font-size:min(3.5vw,2svh,20px);white-space:nowrap}
+@media (max-height:720px){
+  .pm .hl{top:78px}
+  .pm h1{font-size:min(8vw,4.3svh);margin-top:6px}
+  .pm .sub{margin-top:6px}
+}
+
+/* ---------------- PHONE LAYOUT (<810, the reference's phone breakpoint) ---------------- */
+@media (max-width:809.98px){
+  :root{--m:10px;--r:32px}
+  [id]{scroll-margin-top:76px}
+  .nav-wrap{top:16px;width:calc(100% - 32px)}
+  .nav-wrap.compact{transform:translate(-50%,-8px)}
+  .nav{height:56px;padding:0 6px 0 18px}
+  .menu{display:none}
+  .brand{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;min-height:44px}
+  .brand b{font-size:18px;line-height:20px}
+  .brand small{font-size:11px;line-height:13px}
+  .acts{gap:6px}
+  .btn.sm{height:44px;padding:0 15px;font-size:15px}
+  .btn.sm i{display:none}
+  .btn{height:50px;font-size:15.5px;padding-left:18px;gap:9px}
+  .btn i{width:42px;height:42px}
+  .pair{gap:8px;flex-wrap:nowrap;width:100%}
+  .pair .btn{flex:1 1 auto;justify-content:center;padding:0 14px;font-size:15px}
+  .pair .btn:first-child{flex-grow:1.5}
+  .pair .btn i{display:none}
+  .close .pair{max-width:360px;margin-left:auto;margin-right:auto}
+  .rate{font-size:15.5px}
+  .eyb{font-size:13.5px}
+  .sec{padding:60px 0}
+  .inner{max-width:none;width:calc(100% - 32px)}
+  h2{font-size:32px;line-height:1.16}
+  .head{gap:14px}
+  .head .lede{font-size:16px;line-height:24px;margin-top:0}
+  .lab{font-size:13px}
+  .ap{transform:translateY(30px)}
+  /* dealt proof: one column, the picture first, the four facts dealt down from behind it */
+  .grid{grid-template-columns:1fr;height:auto;margin-top:36px}
+  .col.mid{order:-1}
+  .ctr{height:330px;flex:none}
+  .ctr figcaption{padding:12px 16px 14px;font-size:14px;line-height:20px}
+  .card{flex:none;flex-direction:row;align-items:flex-start;gap:14px;padding:18px 18px 18px 16px;border-radius:24px;justify-content:flex-start}
+  .ico{width:44px;height:44px;box-shadow:none}
+  .ico svg{width:20px;height:20px}
+  .card h3{font-size:17px;line-height:22px}
+  .card p{font-size:14.5px;line-height:21px;margin-top:3px}
+  .col.l,.col.r{display:contents}
+  .grid .card[data-i="0"]{order:1}.grid .card[data-i="1"]{order:2}.grid .card[data-i="2"]{order:3}.grid .card[data-i="3"]{order:4}
+  /* reviews: heading, the Google link, then one swipe row (the stack is dealt along it) */
+  .head.row{flex-direction:column;align-items:flex-start;gap:18px}
+  .go{height:52px;font-size:15.5px;padding-left:20px;gap:12px}
+  .go i{width:42px;height:42px}
+  .mas{display:flex;align-items:stretch;gap:8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 16px;margin:14px -16px 0;padding:14px 16px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .mas::-webkit-scrollbar{display:none}
+  .mas.deck:not(.done){scroll-snap-type:none;overflow-x:hidden}   /* no snapping while the cards are still one stack */
+  .mcol{display:contents}
+  .rv{flex:0 0 calc(100% - 6px);scroll-snap-align:start;display:flex;flex-direction:column;padding:20px 20px 18px;border-radius:20px}
+  .rv blockquote{margin-top:13px;font-size:15.5px;line-height:23px}
+  .rv figcaption{margin-top:auto;padding-top:14px;font-size:13.5px}
+  .o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}
+  .rdots{display:flex;justify-content:center;gap:7px;margin-top:2px}
+  .rdots i{width:6px;height:6px;border-radius:50%;background:rgba(11,31,75,.2)}
+  .rdots i.on{background:var(--blue)}
+  /* what happens: the table folds into three short rows */
+  .cmp{display:block;margin-top:30px}
+  .cmp>div{padding:0;display:block}
+  .cmp .cbg,.cmp .th,.cmp .ln{display:none}
+  .rl{padding:0!important;margin-top:28px;font-size:13px;color:var(--ink70);display:flex!important;align-items:center;gap:10px}
+  .rl::after{content:"";flex:1;height:1px;background:var(--line)}
+  .ca{margin-top:10px;font-size:20px;line-height:25px}
+  .cb{margin-top:10px;background:var(--cream);border-radius:20px;padding:14px 16px!important;font-size:15.5px;line-height:23px}
+  .cs{margin-top:8px;font-size:13.5px;padding-left:16px!important}
+  .note{margin-top:28px;font-size:13.5px;text-align:left}
+  /* bill */
+  .bill{grid-template-columns:1fr;margin-top:32px;gap:0}
+  .pq,.pq+.pq{padding:0;box-shadow:none}
+  .pq+.pq{margin-top:26px;padding-top:26px;box-shadow:inset 0 1px 0 var(--line)}
+  .pq blockquote{font-size:23px;line-height:30px}
+  .pq p{margin-top:10px;font-size:13.5px}
+  .own{margin-top:32px;grid-template-columns:1fr;gap:8px;padding:22px 22px 24px;border-radius:24px}
+  .own span{font-size:13px}
+  .own blockquote{font-size:18px;line-height:26px}
+  /* inside the work */
+  .inside{height:300vh;height:300svh;margin:0 6px}
+  .inside .inner{width:calc(100% - 4px)}
+  .ipin{padding:62px 0 10px;--gap:6px;--gl:88px;--ph:min(calc(100vw - 136px),calc(100svh - 410px))}
+  .inside .head{gap:8px}
+  .inside h2{font-size:min(26px,3.7svh)}
+  .tcard{margin-top:14px;padding:6px 6px 8px 12px;border-radius:24px;justify-content:space-between}
+  .tphoto{border-radius:18px}
+  .pt{transform:none;font-size:13.5px;line-height:16px;padding:7px 4px 8px 0;min-height:44px;white-space:normal;text-align:left;display:block;width:calc(var(--gl) - 4px)}
+  .pt .l{display:none}.pt .s{display:inline}
+  .tright{margin:12px 4px 0 0;height:122px}
+  .px h3{font-size:19px;line-height:24px}
+  .px h3::after{margin-top:7px}
+  .px p{font-size:15px;line-height:21.5px;margin-top:7px}
+  .tcap{display:block;margin-top:8px;font-size:12.5px;line-height:17px;padding:0 6px}
+  .tcap .closing{display:block;margin-top:6px;font-size:14.5px;line-height:20px}
+  /* services */
+  .svc{grid-template-columns:1fr;gap:28px;margin-top:32px}
+  .rows li{grid-template-columns:1fr;gap:2px;padding:13px 0 14px}
+  .rows h3{font-size:18px;line-height:24px}
+  .rows p{font-size:14.5px;line-height:21px}
+  .sfig .ph{min-height:0;aspect-ratio:4/3;border-radius:24px}
+  .sfig figcaption,.strip figcaption{font-size:13px;line-height:18px;margin-top:8px}
+  .striphead{display:block}
+  .strip{grid-template-columns:repeat(3,1fr);gap:6px;row-gap:16px;margin-top:28px}
+  .strip .ph{border-radius:16px}
+  /* where + questions */
+  .wf{grid-template-columns:1fr;gap:44px}
+  .wf h2{font-size:32px}
+  .wf .body{font-size:16px;line-height:24px;margin-top:14px}
+  .wimg{margin-top:24px;border-radius:24px}
+  .q{border-radius:24px}
+  .q button{min-height:60px;padding:16px 14px 16px 18px;font-size:17px;line-height:23px}
+  .q .a{padding:0 18px 20px;font-size:15px;line-height:23px}
+  /* close + footer */
+  .close{padding:76px 18px 84px}
+  .close .pair{margin-top:28px}
+  footer.ft{padding:52px 0 30px;border-radius:0 0 28px 28px}
+  .fg{grid-template-columns:1fr 1fr;gap:30px 18px}
+  .fname{grid-column:1/-1}
+  .fname b{font-size:28px}
+  .fname p{margin-top:14px}
+  .fc p,.fc a{font-size:15px;line-height:25px}
+  .fc a{min-height:44px;display:flex;align-items:center}
+  .body a{position:relative;display:inline-block}
+  .body a::after{content:"";position:absolute;inset:-12px -4px}
+  .fc.wide{grid-column:1/-1}
+  .fend{margin-top:36px;font-size:12.5px}
+}
+@media (max-width:374.98px){ .pair .btn{font-size:14px;padding:0 10px} }
+@media (min-width:810px) and (max-width:1180px){
+  h2{font-size:42px}
+  .menu a{padding:10px 9px}.menu a span+span{left:9px}.menu a::after{left:9px;right:9px}
+  .links{gap:12px}
+  .brand small{display:none}
+  .rows li{grid-template-columns:230px 1fr}
+  .svc{grid-template-columns:1fr 320px;gap:36px}
+  .strip{grid-template-columns:repeat(3,1fr)}
+  .cmp{grid-template-columns:110fr 300fr 400fr 230fr}
+  .pq blockquote{font-size:26px;line-height:34px}
+  .wf{gap:40px}
+}
+</style>
+<noscript><style>.ap,.ap12,.bt>*{opacity:1!important;transform:none!important}.wipe img{clip-path:none!important}.px{position:static!important;opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="st" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol></svg>
+
+<header class="nav-wrap" id="nav">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top" aria-label="Marbledale Plumbing &amp; Heating, top of page"><b>Marbledale</b><small>Plumbing &amp; Heating</small></a>
+    <div class="links">
+      <div class="menu">
+        <a href="#drake"><span>Drake</span><span aria-hidden="true">Drake</span></a>
+        <a href="#reviews"><span>Reviews</span><span aria-hidden="true">Reviews</span></a>
+        <a href="#cost"><span>Cost</span><span aria-hidden="true">Cost</span></a>
+        <a href="services/"><span>Services</span><span aria-hidden="true">Services</span></a>
+      </div>
+      <div class="acts">
+        <a class="btn sm" href="tel:+18603548242" aria-label="Call (860) 354-8242">Call <i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i></a>
+        <a class="btn sm alt" href="book/">Book <i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></i></a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+<!-- 1 · the film in the inset screen: hero + four beats, then the lock -->
+<section class="stage" id="top" aria-label="Marbledale Plumbing &amp; Heating">
+  <div class="pin">
+    <div class="screen" id="screen">
+      <canvas id="film" aria-hidden="true"></canvas>
+      <div class="sh sh0" data-b="0"></div><div class="sh sh1" data-b="1"></div><div class="sh sh2" data-b="2"></div><div class="sh sh3" data-b="3"></div>
+
+      <div class="bt hl" data-b="0">
+        <p class="eyb" style="--n:0">New Milford &amp; Litchfield County, CT</p>
+        <h1 style="--n:1">Plumbing and heating for New&nbsp;Milford homes that <em>can't&nbsp;go&nbsp;cold.</em></h1>
+        <p class="sub" style="--n:2">No heat, no hot water, a leak you can hear. One call brings the Marbledale truck.</p>
+      </div>
+      <div class="bt hr" data-b="0">
+        <p class="rate" style="--n:2" aria-label="4.9 stars from 87 Google reviews"><span>4.9</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><span>from 87 Google reviews</span></p>
+        <div class="pair" style="--n:3">
+          <a class="btn" href="tel:+18603548242">Call (860) 354-8242 <i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i></a>
+          <a class="btn alt" href="book/">Book a visit <i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></i></a>
+        </div>
+      </div>
+
+      <div class="bt b1" data-b="1">
+        <p class="big" style="--n:0">It always starts the same way.</p>
+        <p class="sm" style="--n:1">A cold radiator. A drip in the wall. Rust in the water.</p>
+      </div>
+
+      <div class="bt b2" data-b="2">
+        <p class="big" style="--n:0">Then you call <em>Drake.</em></p>
+        <p class="sm" style="--n:1">Drake Decker started at Marbledale as an apprentice after high school, earned his plumbing licence, and now owns the company.</p>
+      </div>
+
+      <div class="bt b3" data-b="3">
+        <p class="big" style="--n:0">He finds the cause. <br>Then he shows you.</p>
+        <p class="qt" style="--n:1">“…explained everything in a way anyone can understand. He is like a professor.”</p>
+        <p class="by" style="--n:2">James M. · Google, 2026</p>
+      </div>
+
+      <div class="bt b4" data-b="4">
+        <p class="big" style="--n:0">Welcome back <br>to a warm house.</p>
+        <p class="sm" style="--n:1">Marbledale Plumbing &amp; Heating</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · who comes to your door: proof dealt one fact at a time -->
+<section class="sec" id="drake">
+  <div class="inner">
+    <div class="head">
+      <p class="lab ap12">Who comes to your door</p>
+      <h2 class="wr" style="max-width:800px">An owner who learned the trade in this company.</h2>
+    </div>
+    <div class="grid" id="deal">
+      <div class="col l">
+        <article class="card c mv" data-i="0">
+          <div class="ico"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+          <div><h3>Run by a plumber</h3><p>Marbledale is run by a plumber who came up through it, not by a salesman.</p></div>
+        </article>
+        <article class="card p mv" data-i="2">
+          <div class="ico"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg></div>
+          <div><h3>“I love remodels and how difficult they can be.”</h3><p>Drake Decker, in Fine Homebuilding's Keep Craft Alive series, 2026.</p></div>
+        </article>
+      </div>
+      <div class="col mid">
+        <figure class="ctr" id="pile">
+          <div class="ph"><img src="../img/boiler-sticker.webp" width="1800" height="1800" alt="A wall-hung boiler with a lit display and the Marble Dale Plumbing &amp; Heating sticker on its front" decoding="async"></div>
+          <figcaption>A finished boiler with the Marble Dale sticker on its front.</figcaption>
+        </figure>
+      </div>
+      <div class="col r">
+        <article class="card c mv" data-i="1">
+          <div class="ico"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <div><h3>Licence PLM.0290855-P1</h3><p>Drake holds Connecticut's P-1 Plumbing &amp; Piping Unlimited Contractor licence, and the company is fully licensed and insured.</p></div>
+        </article>
+        <article class="card p mv" data-i="3">
+          <div class="ico"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg></div>
+          <div><h3>BBB rating: A+</h3><p>Nextdoor Neighborhood Favorite 2025.</p></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · can I check them: reviews, word for word -->
+<section class="sec panel" id="reviews">
+  <div class="inner">
+    <div class="head row">
+      <div class="head">
+        <p class="lab ap12">Check him first</p>
+        <h2 class="wr" style="max-width:760px">What your neighbours say after Drake leaves.</h2>
+      </div>
+      <a class="go ap12" style="--d:.25s" href="https://www.google.com/search?q=Marbledale+Plumbing+and+Heating+LLC+New+Milford+CT+reviews" target="_blank" rel="noopener">Read all 87 on Google <i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></i></a>
+    </div>
+    <div class="mas" id="mas" aria-label="Google reviews">
+      <div class="mcol">
+        <figure class="rv o1" data-o="0"><span class="stars" role="img" aria-label="5 stars"><span class="so" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg></span><span class="sf" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg></span></span>
+          <blockquote>“I called him on a Saturday in a panic after my “general home inspection” uncovered some plumbing issues. Drake came out the next morning on a Sunday. That’s mind blowing.”</blockquote>
+          <figcaption><b>James M.</b> · Google, 2026</figcaption></figure>
+        <figure class="rv o4" data-o="3"><span class="stars" role="img" aria-label="5 stars"><span class="so" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg></span><span class="sf" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg></span></span>
+          <blockquote>“Drake truly saved the day when a tiny pinhole leak destroyed half our basement! He came right away and was able to trace the leak back to its source and completely replace the pipe, all in about an hour.”</blockquote>
+          <figcaption><b>Andrea</b> · Google, 2024</figcaption></figure>
+      </div>
+      <div class="mcol">
+        <figure class="rv o2" data-o="1"><span class="stars" role="img" aria-label="5 stars"><span class="so" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg></span><span class="sf" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg></span></span>
+          <blockquote>“Drake came and surprisingly determined I did not need a circulator. I needed a new expansion tank. He took care of that and also put in a new valve. He also cleared all of the air out of all of the zones. Heat works perfect!”</blockquote>
+          <figcaption><b>Clinton M.</b> · Google, 2024</figcaption></figure>
+        <figure class="rv o6" data-o="5"><span class="stars" role="img" aria-label="5 stars"><span class="so" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg></span><span class="sf" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg></span></span>
+          <blockquote>“Drake maintained communication the entire time since I was not on site.”</blockquote>
+          <figcaption><b>Leigh S.</b> · Google, 2026</figcaption></figure>
+      </div>
+      <div class="mcol">
+        <figure class="rv o3" data-o="2"><span class="stars" role="img" aria-label="5 stars"><span class="so" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg></span><span class="sf" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg></span></span>
+          <blockquote>“Drake took the time to explain our options, adapted thoughtfully to the unique quirks of our historic home, and never looked for shortcuts.”</blockquote>
+          <figcaption><b>Michael K.</b> · Google, 2026 · whole-house replumb</figcaption></figure>
+        <figure class="rv o5" data-o="4"><span class="stars" role="img" aria-label="5 stars"><span class="so" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg></span><span class="sf" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg></span></span>
+          <blockquote>“I just had Drake and his crew in to replace my water heater. They did a wonderful job of installing the new unit. They also removed the old water heater and cleaned up leaving the area better than they found it.”</blockquote>
+          <figcaption><b>Graham W.</b> · Google, 2026</figcaption></figure>
+      </div>
+    </div>
+    <div class="rdots" id="rdots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<!-- 4 · what happens when I call: the reference's comparison table, read row by row -->
+<section class="sec" id="next">
+  <div class="inner">
+    <div class="head center">
+      <p class="lab ap12">What happens next</p>
+      <h2 class="wr">Three things happen after you call.</h2>
+    </div>
+    <div class="cmp" id="cmp">
+      <i class="cbg a ap" style="--d:0s"></i><i class="cbg b ap" style="--d:.1s"></i><i class="cbg c ap" style="--d:.2s"></i>
+      <div class="th" style="grid-column:2"><span class="ap12" style="--d:.1s">What happens</span></div>
+      <div class="th" style="grid-column:3"><span class="ap12" style="--d:.18s">In their words</span></div>
+      <div class="th" style="grid-column:4"><span class="ap12" style="--d:.26s">Who said it</span></div>
+
+      <div class="rl r1"><span class="ap12" style="--d:.2s">First</span></div>
+      <div class="ca r1"><span class="ap12" style="--d:.26s">You talk to the office.</span></div>
+      <div class="cb r1"><span class="ap12" style="--d:.32s">Monday to Friday, 8 AM to 5 PM. Say what the house is doing; you don't need the right words.</span></div>
+      <div class="cs r1"><span class="ap12" style="--d:.38s">The office hours</span></div>
+
+      <div class="ln r2"></div>
+      <div class="rl r2"><span class="ap12" style="--d:.34s">Then</span></div>
+      <div class="ca r2"><span class="ap12" style="--d:.4s">You hear the plan and the price before work starts.</span></div>
+      <div class="cb r2"><span class="ap12" style="--d:.46s">“Drake gave me a detailed explanation of the work to complete the job, a reasonable price quote and added me to his schedule quickly.”</span></div>
+      <div class="cs r2"><span class="ap12" style="--d:.52s">Lacee Y. · Google, 2026</span></div>
+
+      <div class="ln r3"></div>
+      <div class="rl r3"><span class="ap12" style="--d:.48s">Last</span></div>
+      <div class="ca r3"><span class="ap12" style="--d:.54s">The job is finished and the room is clean.</span></div>
+      <div class="cb r3"><span class="ap12" style="--d:.6s">“Honest, reliable, and left the site cleaner than they found it.”</span></div>
+      <div class="cs r3"><span class="ap12" style="--d:.66s">Brandon J. · Google, 2025</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · what it costs: no figures, only how customers describe the bill -->
+<section class="sec panel" id="cost">
+  <div class="inner">
+    <div class="head center">
+      <p class="lab ap12">The bill</p>
+      <h2 class="wr">What will it cost?</h2>
+      <p class="lede ap12" style="--d:.2s">Every old house here is piped differently, so Marbledale prices the job in front of it and tells you the number first. Here is how customers describe the bill.</p>
+    </div>
+    <div class="bill">
+      <figure class="pq ap" style="--d:0s"><blockquote>“Pricing was also very reasonable.”</blockquote><p><b>Alisa B.</b> · Google, 2026</p></figure>
+      <figure class="pq ap" style="--d:.1s"><blockquote>“The price was more than reasonable for the amount of time and effort he put in.”</blockquote><p><b>James M.</b> · Google, 2026</p></figure>
+      <figure class="own ap" style="--d:.1s"><span>And in the company's own words</span><blockquote>“You can find a plumber for less, but you will not find a better value than Marbledale Plumbing.”</blockquote></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · inside the work: the real photograph, four parts, one at a time -->
+<section class="inside" id="inside" aria-label="Inside the work">
+  <div class="ipin">
+    <div class="inner">
+      <div class="head center">
+        <p class="lab ap12">Inside the work</p>
+        <h2 class="wr">What Drake looks at before he touches a wrench.</h2>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Parts of the boiler installation">
+        <button role="tab" aria-selected="true" data-i="0">The boiler</button>
+        <button role="tab" aria-selected="false" data-i="1">The expansion tank</button>
+        <button role="tab" aria-selected="false" data-i="2">The near-boiler piping</button>
+        <button role="tab" aria-selected="false" data-i="3">The vent pipes</button>
+      </div>
+      <div class="tcard">
+        <div class="tleft">
+          <div class="part on" data-i="0" style="--y:58%"><button class="pt" data-i="0"><span class="l">The boiler</span><span class="s">Boiler</span></button><i class="ld"></i></div>
+          <div class="part" data-i="1" style="--y:36%"><button class="pt" data-i="1"><span class="l">The expansion tank</span><span class="s">Expansion tank</span></button><i class="ld"></i></div>
+          <div class="part" data-i="2" style="--y:80%"><button class="pt" data-i="2"><span class="l">The near-boiler piping</span><span class="s">Near-boiler piping</span></button><i class="ld"></i></div>
+          <div class="part" data-i="3" style="--y:7%"><button class="pt" data-i="3"><span class="l">The vent pipes</span><span class="s">Vent pipes</span></button><i class="ld"></i></div>
+        </div>
+        <figure class="tphoto">
+          <img src="../img/boiler-finished.webp" width="1800" height="1800" alt="A wall-hung condensing boiler with its grey expansion tank, insulated black pipes and white plastic vent pipes" decoding="async">
+          <i class="pl on" data-i="0" style="--x:76.5%;--y:58%"></i><i class="dot on" data-i="0" style="--x:76.5%;--y:58%"></i>
+          <i class="pl" data-i="1" style="--x:28%;--y:36%"></i><i class="dot" data-i="1" style="--x:28%;--y:36%"></i>
+          <i class="pl" data-i="2" style="--x:61%;--y:80%"></i><i class="dot" data-i="2" style="--x:61%;--y:80%"></i>
+          <i class="pl" data-i="3" style="--x:28%;--y:7%"></i><i class="dot" data-i="3" style="--x:28%;--y:7%"></i>
+        </figure>
+        <div class="tright" aria-live="polite">
+          <div class="px on" data-i="0"><h3>The boiler</h3><p>Is it short-cycling, leaking, or just starved of water? The display and the pressure tell most of the story.</p></div>
+          <div class="px" data-i="1"><h3>The expansion tank</h3><p>Heated water needs room to grow. When this tank fails, pressure climbs and the relief valve drips.</p></div>
+          <div class="px" data-i="2"><h3>The near-boiler piping</h3><p>Air trapped here means cold radiators upstairs. Bleeding every zone brings the heat back.</p></div>
+          <div class="px" data-i="3"><h3>The vent pipes</h3><p>A high-efficiency boiler breathes through these. A sagging or blocked run shuts it down.</p></div>
+        </div>
+      </div>
+      <div class="tcap"><span>A Marbledale boiler installation after an oil-to-propane conversion.</span><span class="closing" id="closing">That is how a “new circulator” turned out to be an expansion tank.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · services: seven compact rows -->
+<section class="sec panel" id="services">
+  <div class="inner">
+    <div class="head row">
+      <div class="head">
+        <p class="lab ap12">What we fix and fit</p>
+        <h2 class="wr" style="max-width:820px"><a href="services/">One crew for the pipes, the heat and the water.</a></h2>
+      </div>
+      <a class="go ap12" style="--d:.25s" href="services/">All services <i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></i></a>
+    </div>
+    <div class="svc">
+      <ul class="rows">
+        <li class="ap12" style="--d:0s"><h3>Heating and boilers</h3><p>Repair, replacement and oil-to-propane conversions.</p></li>
+        <li class="ap12" style="--d:.05s"><h3>Water heaters</h3><p>Electric, gas, oil, propane, indirect, hybrid and tankless.</p></li>
+        <li class="ap12" style="--d:.1s"><h3>Plumbing repairs</h3><p>Leaks, burst pipes, slow drains, fixtures: small repairs and major ones.</p></li>
+        <li class="ap12" style="--d:.15s"><h3>Water conditioning and filtration</h3><p>Softeners, acid neutralizers, iron removal, ultraviolet and reverse osmosis.</p></li>
+        <li class="ap12" style="--d:.2s"><h3>Bathroom remodeling</h3><p>Showers, tubs and sinks, set and piped properly.</p></li>
+        <li class="ap12" style="--d:.25s"><h3>Kitchen plumbing</h3><p>Sinks and faucets installed.</p></li>
+        <li class="ap12" style="--d:.3s"><h3>ADA bathroom conversions</h3><p>Accessible bathrooms for the people who live there.</p></li>
+      </ul>
+      <figure class="sfig">
+        <div class="ph wipe" style="--d:.1s"><img src="../img/twin-boilers.webp" width="1800" height="1350" alt="Two boilers installed side by side with an insulated header above them" loading="lazy" decoding="async"></div>
+        <figcaption>Two boilers installed side by side.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 7b · finished work: real photographs with their true captions -->
+<section class="sec" id="work">
+  <div class="inner">
+    <div class="head">
+      <p class="lab ap12">Finished work</p>
+    </div>
+    <div class="strip">
+      <figure><div class="ph wipe" style="--d:0s"><img src="../img/shower-washington.webp" width="1800" height="1800" alt="Walk-in shower in grey subway tile with two rain heads, a niche and a bench" loading="lazy" decoding="async"></div><figcaption>Custom shower, Washington, CT.</figcaption></figure>
+      <figure><div class="ph wipe" style="--d:.07s"><img src="../img/tub-washington.webp" width="1800" height="1800" alt="Freestanding metal-skirted bathtub under a window" loading="lazy" decoding="async"></div><figcaption>Master suite bathtub, Washington, CT.</figcaption></figure>
+      <figure><div class="ph wipe" style="--d:.14s"><img src="../img/sink-washington.webp" width="1800" height="1800" alt="Long concrete trough sink with two wall-mounted faucet sets" loading="lazy" decoding="async"></div><figcaption>Master suite sinks, Washington, CT.</figcaption></figure>
+      <figure><div class="ph wipe" style="--d:.21s"><img src="../img/shower-kent.webp" width="1800" height="1800" alt="Glass shower with white subway tile, a pebble floor and a linear drain" loading="lazy" decoding="async"></div><figcaption>Shower remodel, Kent, CT.</figcaption></figure>
+      <figure><div class="ph wipe" style="--d:.28s"><img src="../img/faucet-kent.webp" width="1800" height="1800" alt="Carved marble sink with a gooseneck faucet, woods through the window" loading="lazy" decoding="async"></div><figcaption>Custom bathroom faucet, Kent, CT.</figcaption></figure>
+      <figure><div class="ph wipe" style="--d:.35s"><img src="../img/kitchen-lillinonah.webp" width="1800" height="1344" alt="Antique-brass bridge faucet over a farmhouse sink" loading="lazy" decoding="async"></div><figcaption>Kitchen sink, Lake Lillinonah, New Milford.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · where we work, then four questions -->
+<section class="sec" id="area" style="padding-top:40px">
+  <div class="inner wf">
+    <div>
+      <div class="head">
+        <p class="lab ap12">Where we work</p>
+        <h2 class="wr">New Milford and Litchfield County.</h2>
+      </div>
+      <p class="body ap12" style="--d:.2s">Jobs on this page are in Washington, Kent and the Lake Lillinonah side of New Milford. Not sure you're in range? <a href="tel:+18603548242">Call and ask.</a></p>
+      <div class="wimg wipe" style="--d:.1s"><img src="../img/scene-truck-wide.webp" width="2000" height="1125" alt="" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="faq" id="questions">
+      <p class="lab ap12">Four questions</p>
+      <div class="q open ap12" style="--d:.05s"><button aria-expanded="true">Do you come out for emergencies?<i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></i></button>
+        <div class="a"><p>In the company's words: “We’re always here for you in an emergency. If a pipe breaks, turn to us.” Office hours are Monday to Friday, 8 AM to 5 PM, and customers describe weekend visits. Call and say it's urgent.</p></div></div>
+      <div class="q ap12" style="--d:.1s"><button aria-expanded="false">Is the work guaranteed?<i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></i></button>
+        <div class="a"><p>Yes. Marbledale's published promise: “We guarantee the quality of our work 100%.”</p></div></div>
+      <div class="q ap12" style="--d:.15s"><button aria-expanded="false">Can you take my house off oil?<i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></i></button>
+        <div class="a"><p>Yes. Marbledale converts oil boilers to propane. The company lists the gains as increased efficiency, more control and comfort, versatility and reduced maintenance.</p></div></div>
+      <div class="q ap12" style="--d:.2s"><button aria-expanded="false">Which brands do you install?<i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></i></button>
+        <div class="a"><p>Buderus and Biasi boilers, Bradford White water heaters and B.W.S. water treatment.</p></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- the close: the only second Call + Book pair -->
+<section class="close" id="call">
+  <h2 class="wr">Cold house? Call Drake's office.</h2>
+  <div class="pair ap12" style="--d:.3s">
+    <a class="btn" href="tel:+18603548242">Call (860) 354-8242 <i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i></a>
+    <a class="btn alt" href="book/">Book a visit <i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></i></a>
+  </div>
+</section>
+<footer class="ft">
+  <div class="inner">
+    <div class="fg">
+      <div class="fname"><b>Marbledale</b><small>Plumbing &amp; Heating</small><p>Fully licensed and insured</p></div>
+      <div class="fc wide"><h3>Call or write</h3><a href="tel:+18603548242">(860) 354-8242</a><a href="mailto:marbledaleplumbing@gmail.com">marbledaleplumbing@gmail.com</a></div>
+      <div class="fc"><h3>Mail</h3><p>P.O. Box 2533<br>Marbledale, CT 06777</p></div>
+      <div class="fc"><h3>Hours</h3><p>Monday to Friday<br>8 AM to 5 PM</p></div>
+    </div>
+    <div class="fend"><span>© 2026 Marbledale Plumbing &amp; Heating, LLC</span><span>Design preview for review. Not the company's live website.</span></div>
+  </div>
+</footer>
+
+<script src="../film/pace.js"></script>
+<script src="../film/film.js"></script>
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const root = document.documentElement;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const eoc = t => 1 - Math.pow(1 - t, 3), ss = t => t * t * (3 - 2 * t);
+
+/* which film cut: same rule as film.js (taller than wide = the 9:16 window) */
+let PM = false;
+const setCut = () => { PM = innerHeight > innerWidth * 1.02; root.classList.toggle('pm', PM); };
+setCut();
+
+/* ---------- the film: canvas frames in the inset screen ---------- */
+const can = $('#film');
+const film = MFilm({ canvas: can, base: '../film/', n: 144, anchor: { d: [.5, .6], m: [.5, .5] } });
+film.ready.then(() => can.classList.add('rdy'));
+window.__film = film;
+
+/* The stage rests on five points (hero + four beats), evenly spaced along its run. Each point shows one resting frame of the film,
+   chosen per cut so the subject is clear and the frame is sharp; between two points the film runs straight from one resting frame
+   to the next, so an eased step of the scroll is an eased camera move. Words are in only near a point. */
+const PTS = [0, .25, .5, .75, 1];
+const CUT = {
+  d: { f: [0, 23 / 143, 61 / 143, 110 / 143, 1], back: .93 },   // the open door · boiler room · the stairs · warm room (frames 0, 23, 61, 110, 143)
+  m: { f: [0, 23 / 143, 66 / 143, 87 / 143, 1], back: .94 }     // door and steps · boiler and tank · the filters · warm room (frames 0, 23, 66, 87, 143)
+};
+const NEAR = .16;   // a beat's words are in within this share of a step from its point: out early in a move, in as the camera settles
+const screen = $('#screen');
+const beatEls = [0, 1, 2, 3, 4].map(b => $$(`[data-b="${b}"]`, screen));
+let beatOn = -2, lockK = -1;
+const stageUpdate = p => {
+  const c = PM ? CUT.m : CUT.d, x = clamp(p) * 4, i = Math.min(3, Math.floor(x));
+  film.set(c.f[i] + (c.f[i + 1] - c.f[i]) * (x - i));
+  const n = Math.round(x), on = Math.abs(x - n) < NEAR ? n : -1;
+  if (on !== beatOn) { beatOn = on; beatEls.forEach((els, b) => els.forEach(el => el.classList.toggle('on', b === on))); }
+  /* the lock: over the last step the film is moved back a few percent, so a wider white frame surrounds it. Straight in p, so it
+     takes the step's own duration and easing (transform only). */
+  const k = clamp(x - 3);
+  if (k !== lockK) { lockK = k; screen.style.transform = k ? `translateZ(0) scale(${(1 - (1 - c.back) * k).toFixed(4)})` : 'translateZ(0)'; }
+};
+
+/* ---------- word-by-word headings + in-view reveals (run under Reduce Motion too) ---------- */
+const splitWords = el => {
+  let i = 0;
+  const walk = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3) {
+      const f = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) f.appendChild(document.createTextNode(' ')); else { const s = document.createElement('span'); s.className = 'wd'; s.style.setProperty('--i', i++); s.textContent = w; f.appendChild(s); } });
+      n.replaceWith(f);
+    } else if (n.nodeType === 1) walk(n);
+  });
+  el.setAttribute('aria-label', el.textContent.trim()); walk(el);
+};
+$$('.wr').forEach(splitWords);
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .25, rootMargin: '0px 0px -6% 0px' });
+$$('.wr,.ap,.ap12,.wipe').forEach(el => io.observe(el));
+
+/* ---------- 3 · reviews: six cards wait as one fanned stack and are dealt to their places; as a card lands its stars fill from
+   the left and its words are uncovered. On phones the stack is dealt along the swipe row and each card lights as it is swiped in.
+   Runs once, on a clock, when the cards come into view (also under Reduce Motion); at rest nothing has a transform. ---------- */
+const mas = $('#mas'), rvs = $$('.rv', mas).sort((a, b) => a.dataset.o - b.dataset.o), rdots = $$('#rdots i');
+const ROT = [-5, 4, -2.5, 6, -4, 2.5];
+let row = false, dealtAt = 0;
+const measureDeck = () => {
+  if (dealtAt) return;
+  row = getComputedStyle(mas).display === 'flex';
+  const mid = el => ({ x: el.offsetLeft + el.offsetWidth / 2, y: el.offsetTop + el.offsetHeight / 2 });
+  const S = row ? mid(rvs[0]) : { x: mas.clientWidth / 2, y: Math.min(mas.offsetHeight / 2, 210) };
+  rvs.forEach((el, i) => { const c = mid(el);
+    el.style.setProperty('--dx', (S.x - c.x).toFixed(1) + 'px'); el.style.setProperty('--dy', (S.y - c.y + (row ? 0 : i * 3)).toFixed(1) + 'px');
+    el.style.setProperty('--rot', (row ? ROT[i] * .55 : ROT[i]) + 'deg'); el.style.zIndex = String(10 - i); });
+};
+const lightRow = () => {
+  const o = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target;
+    if (!el.classList.contains('lit')) { el.style.setProperty('--e', '.08s'); el.classList.add('lit'); }
+    rdots.forEach((d, k) => d.classList.toggle('on', k === +el.dataset.o)); }), { root: mas, threshold: .6 });
+  rvs.forEach(el => o.observe(el));
+};
+const dealReviews = () => {
+  if (dealtAt) return; dealtAt = performance.now();
+  rvs.forEach((el, i) => { el.style.setProperty('--d', (i * .13).toFixed(2) + 's'); el.classList.add('dealt');
+    if (!row || i === 0) { el.style.setProperty('--e', (i * .13 + .62).toFixed(2) + 's'); el.classList.add('lit'); } });
+  setTimeout(() => { mas.classList.add('done'); if (row) lightRow(); }, 1800);
+};
+mas.classList.add('deck'); measureDeck();
+new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { dealReviews(); o.disconnect(); } }), { threshold: row ? .5 : .25, rootMargin: '0px 0px -10% 0px' }).observe(mas);
+window.__deal = dealReviews;
+
+/* ---------- 2 · the deal: four facts start as one pile behind the picture and are dealt to their cells, one at a time,
+   across the grid's own height (reference: scroll-scrubbed, linear in scroll; here each card gets its own slice) ---------- */
+const grid = $('#deal'), pile = $('#pile');
+const movers = $$('.mv', grid).sort((a, b) => a.dataset.i - b.dataset.i).map(el => ({ el, i: +el.dataset.i, dx: 0, dy: 0, k: -1 }));
+let gridTop = 0, gridH = 508, pileK = -1, col = false;
+const measureDeal = () => {
+  const y = scrollY, g = grid.getBoundingClientRect(); gridTop = g.top + y; gridH = g.height;
+  const off = el => { let x = 0, t = 0, e = el; while (e && e !== grid) { x += e.offsetLeft; t += e.offsetTop; e = e.offsetParent; } return { x: x + el.offsetWidth / 2, y: t + el.offsetHeight / 2 }; };
+  const pc = off(pile);
+  // one column (phones): each fact slides out from under the one above it, so no two facts ever sit on top of each other
+  col = innerWidth < 810;
+  pile.style.zIndex = col ? '9' : '3';
+  movers.forEach(m => { const o = off(m.el); m.k = -1; m.el.style.zIndex = col ? String(8 - m.i) : (m.i < 2 ? '2' : '1');   // lower facts come out from under the upper ones
+    if (col) { m.dx = 0; m.dy = -(m.el.offsetHeight + 8); m.top = gridTop + o.y - m.el.offsetHeight / 2; } else { m.dx = pc.x - o.x; m.dy = pc.y - o.y; } });
+  pileK = -1;
+};
+const deal = y => {
+  const P = clamp((y + innerHeight - gridTop) / (gridH + innerHeight * .16));
+  const kp = eoc(clamp(P / .5));
+  if (kp !== pileK) { pileK = kp; pile.style.transform = kp >= 1 ? '' : `scale(${(.88 + .12 * kp).toFixed(4)})`; }
+  movers.forEach(m => {
+    const k = col ? eoc(clamp((y + innerHeight - m.top + 20) / 250)) : eoc(clamp((P - m.i * .15) / .55));
+    if (k === m.k) return; m.k = k;
+    const sc = col ? .94 + .06 * k : .8 + .2 * k;
+    m.el.style.transform = k >= 1 ? '' : `translate(${(m.dx * (1 - k)).toFixed(1)}px,${(m.dy * (1 - k)).toFixed(1)}px) scale(${sc.toFixed(4)})`;
+  });
+};
+
+/* ---------- 6 · inside the work: one part at a time, by scroll or by tap ---------- */
+const inside = $('#inside'), parts = $$('.part,.px,.pl,.dot', inside), tabs = $$('.tabs button', inside), closing = $('#closing');
+let active = -1;
+const setPart = i => {
+  if (i === active) return; active = i;
+  parts.forEach(p => p.classList.toggle('on', +p.dataset.i === i));
+  tabs.forEach(t => t.setAttribute('aria-selected', +t.dataset.i === i));
+  closing.classList.toggle('on', i === 3);
+};
+const insideUpdate = p => setPart(Math.min(3, Math.floor(p * 4)));
+
+/* ---------- nav: hide on the way down, return on the way up ---------- */
+const nav = $('#nav'); let lastY = scrollY, dir = 0;
+const navUpdate = y => {
+  const d = y - lastY; if (Math.abs(d) > .5) dir = d > 0 ? 1 : -1;
+  nav.classList.toggle('compact', y > 40);
+  nav.classList.toggle('hidden', y > 60 && dir === 1);
+};
+
+/* ---------- one scroll scheduler; pinned stages go through PACE (see ../film/pace.js) ---------- */
+const stages = [
+  { sec: $('#top'), st: $('#top .pin'), update: stageUpdate },
+  { sec: inside, st: $('.ipin', inside), update: insideUpdate }
+];
+const layout = () => {
+  const y = scrollY;
+  stages.forEach(m => { m.top = m.sec.getBoundingClientRect().top + y; m.len = Math.max(1, m.sec.offsetHeight - m.st.offsetHeight); m.sp = m.len / innerHeight; });
+  measureDeal();
+  measureDeck();
+};
+let lastTs = 0, queued = false, first = true;
+const run = ts => {
+  queued = false;
+  const dt = lastTs ? Math.min(.05, (ts - lastTs) / 1000) : 1 / 60, y = scrollY;
+  const far = first || Math.abs(y - lastY) > innerHeight * 1.2;
+  let busy = false;
+  for (const m of stages) {
+    let p = clamp((y - m.top) / m.len);
+    const on = y > m.top - innerHeight && y < m.top + m.len + innerHeight;
+    /* while a locked step is running the stage follows it exactly (the step is already eased; a second ease would lag behind it) */
+    if (PACE.on && on && !far && !window.LOCKANIM) { const tgt = p; p = PACE.step(m, tgt, dt, m.sp); if (p !== tgt) busy = true; }
+    else PACE.jump(m, p);
+    if (p !== m.p) { m.p = p; m.update(p); }
+  }
+  deal(y); navUpdate(y); lastY = y; first = false;
+  lastTs = busy ? ts : 0; if (busy) req();
+};
+const req = () => { if (!queued) { queued = true; requestAnimationFrame(run); } };
+addEventListener('scroll', req, { passive: true });
+let rw = innerWidth;
+addEventListener('resize', () => { const was = PM; setCut(); layout(); if (was !== PM || rw !== innerWidth) { stages.forEach(m => { m.p = -1; }); rw = innerWidth; } req(); });
+addEventListener('load', () => { layout(); req(); });
+document.fonts && document.fonts.ready.then(() => { layout(); req(); });
+layout(); req();
+
+/* ---------- the lock: one gesture = one text point of the film stage (rule 13 of the studio's scroll rules) ----------
+   Touch: a swipe inside the stage sets off one eased step to the next point at once and the rest of the swipe is absorbed; at the
+   first point going up and the last going down the page scrolls by itself again. The browser's own snap (a 1px element at each
+   point, stop always) holds a fling that arrives from the page below, a cover from the last point to the foot keeps the rest of the
+   page free, and a swipe that passed a point or came to rest between two is glided to the point.
+   Wheel and trackpad: one eased step per gesture, the rest of the gesture's inertia absorbed. Keys step too.
+   A step takes STEP ms with a soft ease-in-out; the stage follows it exactly (see LOCKANIM in the scheduler). ?snap=0 switches it off. */
+(() => {
+  if (/[?&]snap=0\b/.test(location.search)) return;
+  const STEP = 1200, H = root, sec = $('#top'), st = $('#top .pin');
+  const mk = (cls, stop) => { const e = document.createElement('i'); e.className = cls; e.setAttribute('aria-hidden', 'true');
+    e.style.cssText = 'position:absolute;left:0;top:0;width:1px;height:1px;pointer-events:none;scroll-snap-align:start' + (stop ? ';scroll-snap-stop:always' : ''); document.body.appendChild(e); return e; };
+  const pool = PTS.map(() => mk('snapp', true)), cover = mk('snapc', false), foot = mk('snape', false);
+  foot.style.scrollSnapAlign = 'end';
+  let P = [], A = 0, B = 0, last = '', gap = 1;
+  const fit = () => {
+    const top = Math.round(sec.getBoundingClientRect().top + scrollY), span = sec.offsetHeight - st.offsetHeight; if (span <= 0) return;
+    const vh = innerHeight, bodyH = document.body.offsetHeight, key = [top, span, vh, bodyH].join();
+    if (key === last) return; last = key;
+    cover.style.height = '1px'; foot.style.top = '0px';           // so neither ever props up the page's own height
+    const max = Math.max(0, H.scrollHeight - vh);
+    P = PTS.map(p => Math.round(top + p * span)); A = P[0]; B = P[P.length - 1]; gap = span / (PTS.length - 1);
+    pool.forEach((e, i) => { e.style.top = P[i] + 'px'; });
+    cover.style.top = B + 'px'; cover.style.height = Math.max(1, max - B + vh) + 'px';   // any position inside a snap area taller than the screen is legal
+    /* and the very foot of the page is a snap position of its own: a scroll aimed past the end must come to rest at the end
+       (WebKit otherwise takes the nearest snap position, which is the last film point, a long way up) */
+    foot.style.top = (max + vh - 1) + 'px';
+    H.classList.add('snapok');
+  };
+  if (/[?&]snap=1\b/.test(location.search)) H.classList.add('snapforce');
+  fit(); addEventListener('load', fit); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(document.body);
+  setTimeout(fit, 1500);
+  /* the step's ease: cubic-bezier(.42,0,.22,1) — sets off without a lurch, settles without a crawl */
+  const bez = (x1, y1, x2, y2) => { const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    return x => { let t = x; for (let i = 0; i < 8; i++) { const f = ((ax * t + bx) * t + cx) * t - x, d = (3 * ax * t + 2 * bx) * t + cx; if (Math.abs(f) < 1e-6 || !d) break; t -= f / d; } return ((ay * t + by) * t + cy) * t; }; };
+  const ez = bez(.42, 0, .22, 1);
+  let anim = 0, quietTill = 0, held = false;
+  const go = (to, kill) => {
+    const y0 = scrollY, d = to - y0; if (Math.abs(d) < 1) return;
+    const part = Math.min(1, Math.abs(d) / gap), dur = Math.max(480, STEP * (.4 + .6 * part)), t0 = performance.now();   // a full step takes STEP; a short glide back to a point is quicker
+    if (H.classList.contains('snapok')) { held = true; H.classList.remove('snapok'); }   // a scripted step would be re-snapped half-way under mandatory snap
+    /* a fling of the browser's own that is still running would pull against the step: for a moment the page takes no finger
+       scrolling, which ends the fling (scripted scrolling is not affected) */
+    if (kill) { H.style.overflow = 'hidden'; setTimeout(() => { H.style.overflow = ''; }, 90); }
+    window.LOCKANIM = 1; cancelAnimationFrame(anim);
+    const stepf = now => { const t = Math.min(1, (now - t0) / dur); scrollTo(0, Math.round((y0 + d * ez(t)) * 2) / 2);
+      if (t < 1) anim = requestAnimationFrame(stepf);
+      else { anim = 0; window.LOCKANIM = 0; if (held) { held = false; H.classList.add('snapok'); } dispatchEvent(new Event('scroll')); } };
+    anim = requestAnimationFrame(stepf);
+  };
+  const nextPt = (y, dir) => dir > 0 ? P.find(q => q > y + 2) : [...P].reverse().find(q => q < y - 2);
+  const inside = y => y >= A - 2 && y <= B + 2;
+  window.__lock = { get pts() { return P.slice(); }, get busy() { return !!anim; }, step: STEP };
+
+  if (matchMedia('(pointer: coarse)').matches) {
+    let ty = null, tt = 0, wait = 0, sx = 0, sy = 0, own = 0, fired = 0, rest = 0, down = 0, moves = 0, ly = scrollY, ldir = 0;
+    /* a step that stays inside the stage; and, coming back up from the page with the film already part-way on screen, the step
+       onto the last point (so a finger never drags the film half-way back and leaves it there) */
+    const stepTo = (y, dir) => { const np = nextPt(y, dir); if (np === undefined) return null;
+      if (inside(y) && inside(np)) return np;
+      return dir < 0 && np === B && y - B <= innerHeight * .6 ? np : null; };
+    addEventListener('touchstart', e => { down = 1; clearTimeout(rest);
+      if (e.touches.length !== 1) { own = 0; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; fired = 0; moves = 0;
+      own = anim ? 1 : 0; ty = scrollY; clearTimeout(wait); }, { passive: true });
+    addEventListener('touchmove', e => {
+      if (e.touches.length !== 1 || !P.length) return;
+      const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+      if (own) { if (e.cancelable) e.preventDefault(); }
+      moves++;
+      /* decided once per swipe, on the first clear vertical move (some browsers only let the first move they report be held back,
+         and report it late, so that one counts from 4px) */
+      if (fired || Math.abs(dy) < (moves === 1 ? 4 : 8) || Math.abs(dy) < Math.abs(dx)) return;
+      const dir = dy < 0 ? 1 : -1, np = anim ? null : stepTo(scrollY, dir);
+      if (np === null || !e.cancelable) { fired = 1; return; }   // outside the stage, or already scrolling: the swipe stays the browser's own, and is tidied when it ends
+      own = 1; fired = 1; e.preventDefault(); ty = null; go(np);
+    }, { passive: false });
+    const passed = (a, y) => y > a ? P.filter(q => q > a + 2 && q < y - 2) : P.filter(q => q < a - 2 && q > y + 2).reverse();
+    const check = () => { if (ty === null || anim) return; const y = scrollY, a = ty; ty = null;
+      const crossed = passed(a, y); if (crossed.length) go(crossed[0]); };
+    /* a swipe of the browser's own that has passed a point (a long finger-down drag, or a fling the snap did not hold): glide to
+       that point at once, not after it has run on to the next one */
+    const catchNow = () => { if (ty === null || anim || down) return false; const crossed = passed(ty, scrollY); if (!crossed.length) return false;
+      ty = null; clearTimeout(wait); go(crossed[0], true); return true; };
+    /* come to rest between two points: glide to the nearer. Come to rest just short of the last point on the way up from the page:
+       finish onto it */
+    const settle = () => { if (anim || down) return; const y = scrollY; if (P.some(q => Math.abs(q - y) <= 3)) return;
+      if (y > B + 3 && y <= B + innerHeight * .3 && ldir < 0) { go(B); return; }
+      if (!(y > A + 3 && y < B - 3)) return;
+      go(P.reduce((m, q) => (Math.abs(q - y) < Math.abs(m - y) ? q : m))); };
+    const later = () => { clearTimeout(wait); wait = setTimeout(check, 140); };
+    addEventListener('touchend', e => { if (e.touches.length) return; down = 0; tt = performance.now(); if (own) { own = 0; return; } if (!catchNow()) later(); }, { passive: true });
+    addEventListener('touchcancel', () => { down = 0; own = 0; }, { passive: true });
+    addEventListener('scroll', () => { const y = scrollY; if (y !== ly) { ldir = y > ly ? 1 : -1; ly = y; } if (anim) return; if (ty !== null && tt && !catchNow()) later(); clearTimeout(rest); rest = setTimeout(settle, 220); }, { passive: true });
+    return;
+  }
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const inRun = (y, dir) => dir > 0 ? y >= A - 2 && y < B - 2 : y > A + 2 && y <= B + 2;
+  addEventListener('wheel', e => {
+    if (e.ctrlKey || !P.length || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+    const now = performance.now(), dy = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
+    if (anim || now < quietTill) { e.preventDefault(); quietTill = now + 180; return; }   // the rest of this gesture, and its inertia, is absorbed
+    if (Math.abs(dy) < 1) return;
+    const dir = dy > 0 ? 1 : -1, y = scrollY, np = nextPt(y, dir);
+    if (np === undefined) return;
+    if (inRun(y, dir) || Math.abs(np - y) <= Math.abs(dy) + 4) { e.preventDefault(); quietTill = now + 180; go(np); }
+  }, { passive: false });
+  addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || !P.length) return;
+    const k = e.key, t = e.target, typing = t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);
+    if (typing || (k === ' ' && t && /^(A|BUTTON)$/.test(t.tagName))) return;
+    const dir = k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey) ? 1 : k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey) ? -1 : 0;
+    if (!dir) return;
+    const y = scrollY, np = nextPt(y, dir), reach = k.length > 5 && k[0] === 'A' ? 40 : innerHeight * .9;   // how far the key would scroll by itself
+    if (np === undefined || !(inRun(y, dir) || Math.abs(np - y) <= reach + 4)) return;   // in the stage, or about to run into it from the page
+    e.preventDefault(); if (!anim) go(np);
+  });
+})();
+
+/* tabs and labels: a tap moves the page to that part of the runway, so scroll and state never disagree */
+const goPart = i => { const m = stages[1]; scrollTo({ top: Math.round(m.top + m.len * (i + .5) / 4), behavior: 'smooth' }); };
+$$('.tabs button,.pt', inside).forEach(b => b.addEventListener('click', () => goPart(+b.dataset.i)));
+
+/* four questions: one open at a time */
+$$('.q').forEach(q => q.querySelector('button').addEventListener('click', () => {
+  const open = !q.classList.contains('open');
+  $$('.q').forEach(o => { o.classList.remove('open'); o.querySelector('button').setAttribute('aria-expanded', 'false'); });
+  if (open) { q.classList.add('open'); q.querySelector('button').setAttribute('aria-expanded', 'true'); }
+}));
+})();
+</script>
+</body>
+</html>

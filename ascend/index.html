@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>Marbledale Plumbing &amp; Heating · New Milford, CT · design preview</title>
+<meta name="description" content="Plumbing and heating for New Milford and Litchfield County homes. Design preview for review.">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* ============================================================
+   FONTS (self-hosted, sans only)
+   Display / statements : Geist (variable)
+   UI / body            : Inter Tight (variable)
+   ============================================================ */
+@font-face{font-family:'GE';src:url(../fonts/geist.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:block}
+@font-face{font-family:'IT';src:url(../fonts/inter-tight.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:block}
+
+/* ============================================================
+   SCALE SYSTEM
+   Reference artboard: 1280 x 853.
+   --u is the value of one reference pixel at the current viewport.
+   Every desktop measurement below is written in reference pixels.
+   ============================================================ */
+:root{
+  --u: max(.8px, min(100vw / 1280, 100vh / 853));
+  --ink:#0B1F4B;            /* brand navy: every word */
+  --ink-body:#1a2a55;
+  --mute:rgba(11,31,75,.66);
+  --blue:#1090F0;           /* brand water blue: the one accent */
+  --page:#e9ebf1;
+  --hair:rgba(11,31,75,.14);
+  --glass-blue: rgba(200,219,248,.62);
+  --glass-white: rgba(255,255,255,.95);
+  --disp:'GE','IT','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --ui:'IT',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+  --gut:calc(95 * var(--u));
+  --hdr:calc(64 * var(--u));
+  --e-expo:  cubic-bezier(.16,1,.3,1);
+  --e-quint: cubic-bezier(.23,1,.32,1);
+  --e-settle:cubic-bezier(.2,.85,.3,1);
+  --lift: calc(9 * var(--u));
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{
+  background:var(--page);
+  color:var(--ink);
+  font-family:var(--ui);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:clip;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-weight:400}
+[id]{scroll-margin-top:calc(var(--hdr) + 12 * var(--u))}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- header ----------
+   One light frosted bar that stays with the reader. Brand left on the
+   artboard gutter, links centred, Call + Book right.                 */
+.topbar{
+  position:fixed; left:0; top:0; width:100%; height:var(--hdr); z-index:20;
+  background:rgba(255,255,255,.5);
+  -webkit-backdrop-filter:blur(10px) saturate(1.2);
+  backdrop-filter:blur(10px) saturate(1.2);
+  border-bottom:1px solid rgba(11,31,75,.08);
+}
+.brand{
+  position:absolute;
+  left:var(--gut); top:0; height:100%;
+  display:flex; flex-direction:column; justify-content:center;
+  text-decoration:none; color:var(--ink);
+}
+.brand b{
+  font-family:var(--disp);
+  font-weight:600;
+  font-size:calc(21.6 * var(--u));
+  letter-spacing:-.04em;
+  line-height:calc(22 * var(--u));
+  display:block;
+}
+.brand small{
+  display:block;
+  margin-top:calc(3 * var(--u));
+  font-size:calc(9.4 * var(--u));
+  font-weight:600;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  line-height:calc(11 * var(--u));
+  color:var(--ink);
+}
+.nav{
+  position:absolute;
+  left:50%; transform:translateX(-50%);
+  top:0; height:100%;
+  display:flex; align-items:center;
+  gap:calc(30.6 * var(--u));
+  white-space:nowrap;
+}
+.nav a{
+  font-size:calc(15.07 * var(--u));
+  font-weight:500;
+  letter-spacing:-.02em;
+  line-height:calc(20 * var(--u));
+  color:var(--ink);
+  text-decoration:none;
+  transition:opacity .25s ease;
+}
+.nav a:hover{opacity:.55}
+.head-cta{
+  position:absolute;
+  right:calc(66 * var(--u));
+  top:0; height:100%;
+  display:flex; align-items:center;
+  gap:calc(8 * var(--u));
+}
+.pill{
+  height:calc(39 * var(--u));
+  padding:0 calc(15 * var(--u)) 0 calc(13 * var(--u));
+  border-radius:calc(6 * var(--u));
+  background:var(--glass-white);
+  display:flex; align-items:center; justify-content:center;
+  gap:calc(8 * var(--u));
+  font-size:calc(15.07 * var(--u));
+  font-weight:500;
+  letter-spacing:-.02em;
+  color:var(--ink);
+  text-decoration:none;
+  white-space:nowrap;
+  transition:transform .3s cubic-bezier(.2,.7,.3,1), background .3s ease;
+}
+.pill:hover{transform:translateY(calc(-1 * var(--u)));background:#fff}
+.pill svg{width:calc(14 * var(--u));height:calc(14 * var(--u));display:block;flex:none}
+.pill-book{background:var(--blue);padding:0 calc(16 * var(--u));font-weight:600}
+.pill-book:hover{background:#2a9df3}
+
+/* ============================================================
+   THE FILM STAGE
+   One film, pinned for the opening journey. The canvas never moves
+   on its own; the scroll position is its playhead. Words sit on the
+   calm side of each frame and fade in place.
+   ============================================================ */
+.run{position:relative; height:340vh; height:340svh; background:var(--page)}
+.pin{
+  position:sticky; top:0;
+  width:100%; height:100vh; height:100svh;
+  overflow:hidden; background:var(--page);
+}
+.scene{
+  position:absolute; inset:0;
+  overflow:hidden;
+  background:#dfe5ee url(../film/fa-d/poster.jpg) 50% 50% / cover no-repeat;
+  transform-origin:50% 50%;
+}
+@media (orientation:portrait){ .scene{background-image:url(../film/fa-m/poster.jpg)} }
+.scene canvas{
+  position:absolute; inset:0; width:100%; height:100%; display:block;
+  opacity:0; transition:opacity .5s ease;
+}
+.scene.is-ready canvas{opacity:1}
+/* soft local shades: part of the picture, never a panel. One per beat. */
+.shade{position:absolute; inset:0; opacity:0; pointer-events:none; transition:opacity .5s ease}
+.pin[data-beat="0"] .sh0,.pin[data-beat="1"] .sh1,.pin[data-beat="2"] .sh2,.pin[data-beat="3"] .sh3{opacity:1}
+.sh0{background:
+  linear-gradient(180deg, rgba(236,240,248,.94) 0%, rgba(236,240,248,.86) 22%, rgba(236,240,248,.66) 32%, rgba(236,240,248,.2) 39%, rgba(236,240,248,0) 44%),
+  radial-gradient(ellipse 34% 26% at 14% 100%, rgba(255,255,255,.78), rgba(255,255,255,0) 100%)}
+.sh1{background:radial-gradient(ellipse 44% 40% at 10% 100%, rgba(246,248,251,.96) 0%, rgba(246,248,251,.84) 45%, rgba(246,248,251,0) 100%)}
+.sh2{background:radial-gradient(ellipse 30% 46% at 13% 62%, rgba(250,250,248,.82) 0%, rgba(250,250,248,.5) 55%, rgba(250,250,248,0) 100%)}
+.sh3{background:radial-gradient(ellipse 26% 44% at 90% 56%, rgba(255,250,240,.6) 0%, rgba(255,250,240,0) 100%)}
+
+.words{position:absolute; inset:0; z-index:2}
+
+/* ---------- stage one: the hero (reference composition) ---------- */
+.stage{position:absolute; inset:0; transition:opacity .5s ease, visibility 0s}
+.pin:not([data-beat="0"]) .stage{opacity:0; visibility:hidden; transition:opacity .28s ease, visibility 0s .28s}
+.eyebrow{
+  display:block;
+  font-family:var(--ui);
+  font-weight:600;
+  font-size:calc(11.6 * var(--u));
+  line-height:calc(14 * var(--u));
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:var(--ink);
+}
+.stage .eyebrow{
+  position:absolute; left:0; right:0; top:calc(101 * var(--u));
+  text-align:center;
+}
+h1{
+  position:absolute;
+  left:0; right:0;
+  top:calc(128 * var(--u));
+  margin:0;
+  font-family:var(--disp);
+  font-weight:400;
+  font-size:calc(56.44 * var(--u));
+  line-height:calc(60 * var(--u));
+  color:var(--ink);
+  text-align:center;
+}
+h1 .l1,h1 .l2,h1 .rv{display:inline-block}
+h1 .l1{letter-spacing:-.045em}
+h1 .l2{letter-spacing:-.05em}
+h1 b{font-weight:500}
+
+.actions{
+  position:absolute;
+  left:50%; transform:translateX(-50%);
+  top:calc(272 * var(--u));
+  display:flex; align-items:center;
+  gap:calc(11 * var(--u));
+  white-space:nowrap;
+}
+.btn{
+  height:calc(42 * var(--u));
+  border-radius:calc(6 * var(--u));
+  display:inline-flex; align-items:center;
+  font-size:calc(15.07 * var(--u));
+  font-weight:600;
+  text-decoration:none;
+  border:0;
+  white-space:nowrap;
+  transition:transform .3s cubic-bezier(.2,.7,.3,1), filter .3s ease, background .3s ease;
+}
+.btn:hover{transform:translateY(calc(-1.5 * var(--u)))}
+.btn-primary{
+  background:var(--blue);
+  color:var(--ink);
+  letter-spacing:-.02em;
+  padding:0 calc(12 * var(--u)) 0 calc(19 * var(--u));
+  gap:calc(11 * var(--u));
+}
+.btn-primary:hover{filter:saturate(1.08) brightness(1.05)}
+.dot{
+  width:calc(20 * var(--u));
+  height:calc(20 * var(--u));
+  border-radius:50%;
+  background:#fff;
+  display:flex; align-items:center; justify-content:center;
+  flex:none;
+}
+.dot svg{width:calc(11 * var(--u));height:calc(11 * var(--u));display:block}
+.btn-ghost{
+  padding:0 calc(20 * var(--u));
+  justify-content:center;
+  background:rgba(214,229,250,.82);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+  color:var(--ink);
+  letter-spacing:-.015em;
+}
+.btn-ghost:hover{background:rgba(224,236,252,.95)}
+.rating{
+  display:flex; align-items:center; gap:calc(6 * var(--u));
+  margin-left:calc(12 * var(--u)); padding-left:calc(20 * var(--u));
+  height:calc(26 * var(--u));
+  border-left:1px solid rgba(11,31,75,.28);
+  font-size:calc(15.07 * var(--u)); font-weight:500; letter-spacing:-.01em; color:var(--ink);
+}
+.rating b{font-weight:700}
+.rating svg{width:calc(14 * var(--u));height:calc(14 * var(--u));display:block;fill:var(--blue);stroke:var(--blue)}
+
+.lede{
+  position:absolute;
+  left:var(--gut);
+  bottom:calc(45.5 * var(--u));
+  width:calc(350 * var(--u));
+  text-wrap:balance;
+  font-size:calc(16.5 * var(--u));
+  font-weight:500;
+  line-height:calc(21.6 * var(--u));
+  letter-spacing:.003em;
+  color:var(--ink);
+}
+.scroll{
+  position:absolute;
+  right:calc(66 * var(--u));
+  bottom:calc(47.5 * var(--u));
+  display:flex; align-items:center;
+  gap:calc(8 * var(--u));
+  text-decoration:none;
+  color:var(--ink);
+}
+.scroll svg{width:calc(14 * var(--u));height:calc(14 * var(--u));display:block;flex:none}
+.scroll span{
+  font-size:calc(13.7 * var(--u));
+  font-weight:600;
+  letter-spacing:.023em;
+  line-height:calc(14 * var(--u));
+}
+
+/* ---------- the four film beats ----------
+   Each block is fixed to the calm side of its frames. Lines fade in
+   whole, one after the other, and fade out together. Nothing slides. */
+.beat{position:absolute; pointer-events:none}
+.beat .bl{
+  display:block; opacity:0; transform:translateY(calc(9 * var(--u)));
+  transition:opacity .24s ease, transform .24s ease;
+}
+.pin[data-beat="1"] .b1 .bl,.pin[data-beat="2"] .b2 .bl,.pin[data-beat="3"] .b3 .bl,.pin[data-beat="4"] .b4 .bl{
+  opacity:1; transform:none;
+  transition:opacity .62s var(--e-quint) calc(.14s + var(--i,0) * .13s), transform .9s var(--e-expo) calc(.14s + var(--i,0) * .13s);
+}
+.beat h2{
+  font-family:var(--disp); font-weight:400; color:var(--ink);
+  font-size:calc(44 * var(--u)); line-height:calc(45 * var(--u)); letter-spacing:-.04em;
+}
+.beat p{
+  font-size:calc(16.5 * var(--u)); font-weight:500; line-height:calc(22.4 * var(--u)); color:var(--ink);
+}
+.beat .who{font-size:calc(12.6 * var(--u)); font-weight:600; letter-spacing:.04em; line-height:calc(16 * var(--u))}
+.b1{left:var(--gut); bottom:calc(58 * var(--u)); width:calc(400 * var(--u))}
+.b1 h2{text-wrap:balance}
+.b1 p{margin-top:calc(14 * var(--u))}
+.b2{left:calc(72 * var(--u)); top:43.5%; width:calc(282 * var(--u))}
+.b2 h2{font-size:calc(58 * var(--u)); line-height:calc(56 * var(--u)); letter-spacing:-.05em}
+.b2 p{margin-top:calc(20 * var(--u)); font-size:calc(15.4 * var(--u)); line-height:calc(21 * var(--u))}
+.b3{right:calc(36 * var(--u)); top:39%; width:calc(292 * var(--u))}
+.b3 h2{font-size:calc(32.5 * var(--u)); line-height:calc(35 * var(--u))}
+.b3 p{margin-top:calc(20 * var(--u)); max-width:calc(262 * var(--u)); font-size:calc(15.4 * var(--u)); line-height:calc(21 * var(--u))}
+.b3 .who{margin-top:calc(12 * var(--u))}
+.b4{left:calc(108 * var(--u)); top:calc(168 * var(--u)); width:calc(520 * var(--u))}
+.b4 h2{font-size:calc(64 * var(--u)); line-height:calc(62 * var(--u)); letter-spacing:-.05em}
+.b4 .tag{
+  margin-top:calc(26 * var(--u)); padding-top:calc(14 * var(--u)); width:calc(250 * var(--u));
+  border-top:1px solid rgba(11,31,75,.3);
+  font-size:calc(11.6 * var(--u)); font-weight:600; letter-spacing:.13em; text-transform:uppercase; line-height:calc(14 * var(--u));
+}
+
+/* ============================================================
+   THE PAGE AFTER THE FILM
+   The reference's pale ground, its eyebrow + hairline, its statement
+   type, its sticky claim beside a staggered grid. Each section uses
+   a different arrangement of the same few parts.
+   ============================================================ */
+main{position:relative; z-index:1}
+.rule{
+  display:block; height:1px;
+  background:var(--hair);
+  transform-origin:0 50%;
+}
+.statement,.h2{
+  font-family:var(--disp);
+  font-weight:400;
+  color:var(--ink);
+  letter-spacing:-.045em;
+}
+.statement{font-size:calc(52 * var(--u)); line-height:calc(51.5 * var(--u))}
+.h2{font-size:calc(57 * var(--u)); line-height:calc(56 * var(--u))}
+.body{
+  font-size:calc(16.4 * var(--u)); line-height:calc(23.6 * var(--u)); font-weight:400;
+  letter-spacing:-.006em; color:var(--ink-body);
+}
+.by{
+  display:block; font-size:calc(12.6 * var(--u)); line-height:calc(16 * var(--u));
+  font-weight:600; letter-spacing:.04em; color:var(--mute);
+}
+.cap{font-size:calc(12.6 * var(--u)); line-height:calc(17 * var(--u)); color:var(--mute); font-weight:500}
+
+/* ---------- 2 · who comes to your door (the reference's statement column) ---------- */
+.owner{
+  position:relative;
+  padding:calc(160 * var(--u)) var(--gut) calc(104 * var(--u)) calc(218 * var(--u));
+}
+.owner .rule{width:calc(543 * var(--u)); margin-top:calc(22 * var(--u))}
+.owner .statement{width:calc(543 * var(--u)); margin-top:calc(48 * var(--u))}
+.owner .body{width:calc(452 * var(--u)); margin-top:calc(34 * var(--u))}
+.said{
+  width:calc(543 * var(--u)); margin-top:calc(44 * var(--u));
+  padding-left:calc(20 * var(--u)); border-left:calc(3 * var(--u)) solid var(--blue);
+}
+.said q{
+  display:block; quotes:none;
+  font-family:var(--disp); font-size:calc(27 * var(--u)); line-height:calc(31 * var(--u)); letter-spacing:-.03em; color:var(--ink);
+}
+.said .by{margin-top:calc(10 * var(--u))}
+.proofline{
+  width:calc(543 * var(--u)); margin-top:calc(44 * var(--u)); padding-top:calc(16 * var(--u));
+  border-top:1px solid var(--hair);
+  font-size:calc(13 * var(--u)); line-height:calc(19 * var(--u)); font-weight:500; color:var(--ink-body);
+}
+.owner figure{
+  position:absolute; right:var(--gut); top:calc(204 * var(--u));
+  width:calc(336 * var(--u));
+}
+.ph{overflow:hidden; border-radius:calc(10 * var(--u)); background:#d9dee8}
+.ph img{width:100%; height:100%; object-fit:cover}
+.owner .ph{aspect-ratio:4/5}
+.owner figcaption{margin-top:calc(12 * var(--u))}
+
+/* ---------- 3 · reviews (the reference's sticky claim + staggered proof grid) ---------- */
+.proof{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
+  padding:0 var(--gut) calc(150 * var(--u)) calc(91 * var(--u));
+}
+.proof-lead{
+  position:sticky; top:0;
+  height:100vh; height:100svh;
+  align-self:start;
+  padding-top:calc(196 * var(--u));
+}
+.proof .eyebrow{letter-spacing:.2em}
+.proof .h2{margin-top:calc(34 * var(--u)); max-width:calc(440 * var(--u))}
+.proof .btn{margin-top:calc(40 * var(--u)); height:calc(44 * var(--u)); padding:0 calc(12 * var(--u)) 0 calc(20 * var(--u)); gap:calc(11 * var(--u))}
+.proof-body{padding-top:calc(112 * var(--u))}
+.proof-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  column-gap:calc(26 * var(--u));
+  list-style:none;
+}
+.proof-col{display:flex; flex-direction:column; gap:calc(21 * var(--u)); list-style:none}
+.proof-col + .proof-col{margin-top:calc(118 * var(--u))}
+.card{
+  position:relative;
+  padding:calc(26 * var(--u)) calc(26 * var(--u)) calc(24 * var(--u));
+  border-radius:calc(10 * var(--u));
+  background:rgba(255,255,255,.62);
+  border:1px solid rgba(214,224,240,.95);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
+  color:var(--ink);
+  transition:transform .5s cubic-bezier(.2,.7,.3,1), background .4s ease;
+}
+.card:hover{transform:translateY(calc(-3 * var(--u))); background:rgba(255,255,255,.82)}
+.stars{display:flex; gap:calc(3 * var(--u))}
+.stars svg{width:calc(14 * var(--u)); height:calc(14 * var(--u)); fill:var(--blue); stroke:var(--blue); display:block}
+.card blockquote{
+  margin-top:calc(16 * var(--u));
+  font-size:calc(16.6 * var(--u)); line-height:calc(24 * var(--u)); font-weight:450; letter-spacing:-.008em; color:var(--ink);
+}
+.card .by{margin-top:calc(18 * var(--u))}
+.card .by b{color:var(--ink); font-weight:700}
+
+/* ---------- 4 · what happens next (three stepped columns) ---------- */
+.steps{padding:calc(40 * var(--u)) var(--gut) calc(150 * var(--u))}
+.sec-head .rule{margin-top:calc(22 * var(--u))}
+.sec-head .h2{margin-top:calc(44 * var(--u))}
+.step-grid{
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:calc(40 * var(--u));
+  margin-top:calc(70 * var(--u)); list-style:none;
+}
+.step:nth-child(2){margin-top:calc(72 * var(--u))}
+.step:nth-child(3){margin-top:calc(144 * var(--u))}
+.step .rule{background:var(--ink); opacity:.9; height:calc(2 * var(--u))}
+.step .eyebrow{margin-top:calc(18 * var(--u))}
+.step h3{
+  margin-top:calc(22 * var(--u));
+  font-family:var(--disp); font-size:calc(31 * var(--u)); line-height:calc(33 * var(--u)); letter-spacing:-.04em; color:var(--ink);
+  max-width:calc(300 * var(--u));
+}
+.step .body{margin-top:calc(20 * var(--u)); max-width:calc(312 * var(--u))}
+.step .by{margin-top:calc(12 * var(--u))}
+
+/* ---------- 5 · the bill (question left, answers right) ---------- */
+.cost{
+  display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); column-gap:calc(60 * var(--u));
+  padding:0 var(--gut) calc(150 * var(--u));
+}
+.cost .h2{margin-top:calc(34 * var(--u)); font-size:calc(72 * var(--u)); line-height:calc(68 * var(--u)); letter-spacing:-.055em}
+.cost-lead .body{margin-top:calc(30 * var(--u)); max-width:calc(400 * var(--u))}
+.cost-said{padding-top:calc(36 * var(--u))}
+.cost-said .q{padding:calc(26 * var(--u)) 0 calc(30 * var(--u)); position:relative}
+.cost-said .q .rule{position:absolute; left:0; right:0; top:0}
+.cost-said q{
+  display:block; quotes:none;
+  font-family:var(--disp); font-size:calc(31 * var(--u)); line-height:calc(35 * var(--u)); letter-spacing:-.035em; color:var(--ink);
+}
+.cost-said .by{margin-top:calc(12 * var(--u))}
+.own{
+  grid-column:1 / -1; margin-top:calc(54 * var(--u));
+  display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); column-gap:calc(60 * var(--u));
+  padding-top:calc(30 * var(--u)); position:relative;
+}
+.own .rule{position:absolute; left:0; right:0; top:0}
+.own p{
+  font-family:var(--disp); font-size:calc(25 * var(--u)); line-height:calc(31 * var(--u)); letter-spacing:-.03em; color:var(--ink);
+  padding-left:calc(20 * var(--u)); border-left:calc(3 * var(--u)) solid var(--blue);
+}
+
+/* ---------- 6 · inside the work (pinned, one part at a time) ---------- */
+.work{position:relative; height:230vh; height:230svh}
+.work-pin{
+  position:sticky; top:0; height:100vh; height:100svh; overflow:hidden;
+  padding:calc(var(--hdr) + 34 * var(--u)) var(--gut) 0;
+}
+.work-head .h2{margin-top:calc(16 * var(--u)); font-size:calc(42 * var(--u)); line-height:calc(44 * var(--u)); letter-spacing:-.04em}
+.diagram{
+  position:relative; width:calc(540 * var(--u)); margin:calc(30 * var(--u)) auto 0;
+}
+.diagram .ph{aspect-ratio:1/1}
+.hot{
+  position:absolute; left:var(--x); top:var(--y);
+  width:calc(44 * var(--u)); height:calc(44 * var(--u)); margin:calc(-22 * var(--u)) 0 0 calc(-22 * var(--u));
+  border:0; background:none; cursor:pointer; padding:0; z-index:3;
+  display:flex; align-items:center; justify-content:center;
+  -webkit-tap-highlight-color:transparent;
+}
+.hot i{
+  display:block; width:calc(13 * var(--u)); height:calc(13 * var(--u)); border-radius:50%;
+  background:#fff; box-shadow:0 0 0 calc(1.5 * var(--u)) rgba(11,31,75,.55);
+  transform:scale(.72); opacity:.8;
+  transition:transform .5s var(--e-settle), background .3s ease, opacity .3s ease;
+}
+.hot.on i{background:var(--blue); box-shadow:0 0 0 calc(2.5 * var(--u)) #fff; transform:none; opacity:1}
+.hot.past i{opacity:.95; transform:scale(.72)}
+.lead{
+  position:absolute; top:var(--y); height:calc(1.6 * var(--u)); margin-top:calc(-.8 * var(--u));
+  background:var(--blue); z-index:2; pointer-events:none;
+  transform:scaleX(0); opacity:1;
+  transition:transform .3s ease, opacity .4s ease;
+}
+.lead.r{left:var(--x); right:calc(-46 * var(--u)); transform-origin:0 50%}
+.lead.l{right:calc(100% - var(--x)); left:calc(-46 * var(--u)); transform-origin:100% 50%}
+.lead.on,.lead.past{transform:none; transition:transform .7s var(--e-expo) .08s, opacity .4s ease}
+.lead.past{opacity:.4}
+.lab{
+  position:absolute; top:calc(var(--y) - 11 * var(--u)); width:calc(218 * var(--u));
+  text-align:left; background:none; border:0; padding:0; cursor:pointer; color:var(--ink); font:inherit;
+  opacity:.4; transition:opacity .45s ease;
+}
+.lab.r{left:calc(100% + 58 * var(--u))}
+.lab.l{right:calc(100% + 58 * var(--u))}
+.lab h3{font-family:var(--disp); font-weight:500; font-size:calc(20 * var(--u)); line-height:calc(22 * var(--u)); letter-spacing:-.03em}
+.lab p{
+  margin-top:calc(8 * var(--u)); font-size:calc(14.6 * var(--u)); line-height:calc(20 * var(--u)); color:var(--ink-body);
+  opacity:0; transform:translateY(calc(6 * var(--u))); transition:opacity .3s ease, transform .3s ease;
+}
+.lab.on{opacity:1}
+.lab.on p,.lab.past p{opacity:1; transform:none; transition:opacity .6s var(--e-quint) .18s, transform .8s var(--e-expo) .18s}
+.work .cap{display:block; text-align:center; margin-top:calc(12 * var(--u))}
+.closer{
+  position:absolute; left:var(--gut); bottom:calc(54 * var(--u)); width:calc(240 * var(--u));
+  font-family:var(--disp); font-size:calc(21 * var(--u)); line-height:calc(25 * var(--u)); letter-spacing:-.03em; color:var(--ink);
+  padding-top:calc(14 * var(--u)); border-top:calc(2 * var(--u)) solid var(--blue);
+  opacity:0; transform:translateY(calc(9 * var(--u))); transition:opacity .3s ease, transform .3s ease;
+}
+.work-pin.done .closer{opacity:1; transform:none; transition:opacity .7s var(--e-quint) .2s, transform .9s var(--e-expo) .2s}
+
+/* ---------- 7 · services (seven plain rows, then finished work) ---------- */
+.services{padding:calc(110 * var(--u)) var(--gut) calc(140 * var(--u))}
+.rows{margin-top:calc(58 * var(--u)); list-style:none}
+.rows li{
+  position:relative; display:grid; grid-template-columns:calc(452 * var(--u)) minmax(0,1fr); align-items:baseline;
+  padding:calc(19 * var(--u)) 0 calc(20 * var(--u));
+}
+.rows li .rule{position:absolute; left:0; right:0; top:0}
+.rows h3{font-family:var(--disp); font-size:calc(25 * var(--u)); line-height:calc(29 * var(--u)); letter-spacing:-.035em; color:var(--ink)}
+.rows p{font-size:calc(16.4 * var(--u)); line-height:calc(23 * var(--u)); color:var(--ink-body)}
+.rows .last{position:absolute; left:0; right:0; bottom:0}
+.strip-head{margin-top:calc(84 * var(--u)); display:flex; align-items:center; gap:calc(20 * var(--u))}
+.strip-head .rule{flex:1}
+.strip{
+  margin-top:calc(26 * var(--u)); display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); column-gap:calc(14 * var(--u)); list-style:none;
+}
+.strip .ph{aspect-ratio:1/1; border-radius:calc(8 * var(--u))}
+.strip li:nth-child(even){margin-top:calc(34 * var(--u))}
+.strip .cap{display:block; margin-top:calc(10 * var(--u))}
+
+/* ---------- 8 · where we work + four questions ---------- */
+.area{
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:calc(70 * var(--u));
+  padding:calc(10 * var(--u)) var(--gut) calc(140 * var(--u));
+}
+.area .rule.top{margin-top:calc(22 * var(--u))}
+.area .statement{margin-top:calc(44 * var(--u)); max-width:calc(480 * var(--u))}
+.area-lead .body{margin-top:calc(30 * var(--u)); max-width:calc(420 * var(--u))}
+.faq{margin-top:calc(36 * var(--u))}
+.faq details{position:relative; border-bottom:1px solid var(--hair)}
+.faq summary{
+  list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:calc(20 * var(--u));
+  padding:calc(21 * var(--u)) 0; min-height:44px;
+  font-family:var(--disp); font-size:calc(23 * var(--u)); line-height:calc(27 * var(--u)); letter-spacing:-.035em; color:var(--ink);
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{width:calc(18 * var(--u)); height:calc(18 * var(--u)); flex:none; transition:transform .45s var(--e-expo)}
+.faq details[open] summary svg{transform:rotate(45deg)}
+.faq .a{padding:0 calc(40 * var(--u)) calc(24 * var(--u)) 0}
+.faq details[open] .a{animation:faq .6s var(--e-quint) both}
+@keyframes faq{from{opacity:0;transform:translateY(calc(-6 * var(--u)))}to{opacity:1;transform:none}}
+
+/* ---------- the close: back in the warm room ---------- */
+.close{position:relative; padding:0 calc(28 * var(--u)) calc(28 * var(--u))}
+.close-frame{
+  position:relative; overflow:hidden; border-radius:calc(24 * var(--u));
+  height:min(calc(640 * var(--u)), 82vh); background:#e6dcc8;
+}
+.close-frame img{width:100%; height:100%; object-fit:cover; object-position:50% 60%}
+.close-words{position:absolute; left:calc(108 * var(--u)); top:calc(92 * var(--u)); width:calc(560 * var(--u))}
+.close-words .h2{font-size:calc(64 * var(--u)); line-height:calc(62 * var(--u)); letter-spacing:-.05em}
+.close .actions{left:calc(108 * var(--u)); top:calc(252 * var(--u)); transform:none}
+
+/* ---------- footer ---------- */
+footer{padding:calc(64 * var(--u)) var(--gut) calc(40 * var(--u))}
+.foot-name{font-family:var(--disp); font-size:calc(36 * var(--u)); line-height:calc(40 * var(--u)); letter-spacing:-.045em; color:var(--ink)}
+.foot-grid{
+  margin-top:calc(40 * var(--u)); padding-top:calc(26 * var(--u)); border-top:1px solid var(--hair);
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:calc(30 * var(--u));
+}
+.foot-grid .eyebrow{color:var(--mute); margin-bottom:calc(10 * var(--u))}
+.foot-grid p,.foot-grid a{font-size:calc(16 * var(--u)); line-height:calc(23 * var(--u)); color:var(--ink); text-decoration:none; font-weight:500}
+.foot-grid a:hover{text-decoration:underline; text-underline-offset:3px}
+.foot-base{
+  margin-top:calc(46 * var(--u)); display:flex; justify-content:space-between; gap:calc(30 * var(--u)); flex-wrap:wrap;
+  font-size:calc(12.6 * var(--u)); line-height:calc(18 * var(--u)); color:var(--mute); font-weight:500;
+}
+
+/* ============================================================
+   ENTRANCE SEQUENCE (the reference's): plays once on load.
+     A  MASKED LINE RISE  headline lines, from behind a clip edge
+     B  QUIET LIFT        brand, nav, header buttons, body copy, cue
+     C  SETTLE            hero buttons
+     D  STILLNESS         the film only moves when the reader scrolls
+   ============================================================ */
+.anim .brand,.anim .nav a,.anim .pill,.anim .stage .eyebrow,
+.anim .stage .btn,.anim .rating,.anim .lede,.anim .scroll{opacity:0}
+.anim .l1,.anim .l2{clip-path:inset(0% -6% -22% -6%)}
+.anim .rv{transform:translateY(1.15em)}
+.anim-run .brand,.anim-run .nav a,.anim-run .pill,.anim-run .stage .eyebrow,
+.anim-run .stage .btn,.anim-run .rating,.anim-run .lede,.anim-run .scroll,.anim-run .rv{will-change:transform,opacity}
+.anim-run .brand         {animation:lift      .60s var(--e-quint)  .06s both}
+.anim-run .nav a:nth-child(1){animation:lift  .55s var(--e-quint)  .18s both}
+.anim-run .nav a:nth-child(2){animation:lift  .55s var(--e-quint) .235s both}
+.anim-run .nav a:nth-child(3){animation:lift  .55s var(--e-quint)  .29s both}
+.anim-run .nav a:nth-child(4){animation:lift  .55s var(--e-quint) .345s both}
+.anim-run .pill          {animation:lift      .58s var(--e-quint)  .26s both}
+.anim-run .pill-book     {animation:lift      .58s var(--e-quint)  .32s both}
+.anim-run .stage .eyebrow{animation:lift      .58s var(--e-quint)  .22s both}
+.anim-run .l1 .rv        {animation:reveal   1.00s var(--e-expo)   .32s both}
+.anim-run .l2 .rv        {animation:reveal   1.00s var(--e-expo)   .45s both}
+.anim-run .stage .btn-primary{animation:settle .60s var(--e-settle) .74s both}
+.anim-run .stage .btn-ghost  {animation:settle .60s var(--e-settle) .81s both}
+.anim-run .rating        {animation:lift      .58s var(--e-quint)  .88s both}
+.anim-run .lede          {animation:lift      .58s var(--e-quint)  .86s both}
+.anim-run .scroll        {animation:lift      .52s var(--e-quint)  .96s both}
+@keyframes lift    {from{opacity:0;transform:translateY(var(--lift))} to{opacity:1;transform:none}}
+@keyframes reveal  {from{transform:translateY(1.15em)} to{transform:none}}
+@keyframes settle  {from{opacity:0;transform:translateY(calc(10 * var(--u))) scale(.985)} to{opacity:1;transform:none}}
+
+/* ------------------------------------------------------------
+   SECTION REVEALS: the same quiet lift, once per element as it
+   enters. Hairlines draw from the left. Headings rise line by line
+   from behind a clip edge. Photographs open from their top edge.
+   ------------------------------------------------------------ */
+.sr [data-reveal]{
+  opacity:0;
+  transform:translateY(calc(18 * var(--u)));
+  transition:opacity .9s var(--e-quint) var(--d,0s), transform 1.1s var(--e-expo) var(--d,0s);
+}
+.sr .rule[data-reveal]{opacity:1; transform:scaleX(0); transition:transform 1.2s var(--e-expo) var(--d,0s)}
+.sr [data-reveal].in{opacity:1; transform:none}
+.sr .card[data-reveal].in{transition:opacity .9s var(--e-quint) var(--d,0s), transform 1.1s var(--e-expo) var(--d,0s), background .4s ease}
+.sr .card[data-reveal] .stars svg{opacity:0; transform:scale(.5)}
+.sr .card[data-reveal].in .stars svg{opacity:1; transform:none; transition:opacity .4s ease calc(var(--d,0s) + .3s + var(--s) * .07s), transform .5s var(--e-settle) calc(var(--d,0s) + .3s + var(--s) * .07s)}
+.sr .ph[data-reveal]{opacity:1; transform:none; clip-path:inset(0 0 100% 0 round calc(10 * var(--u))); transition:clip-path 1.3s var(--e-expo) var(--d,0s)}
+.sr .ph[data-reveal] img{transform:scale(1.08); transition:transform 1.6s var(--e-expo) var(--d,0s)}
+.sr .ph[data-reveal].in{clip-path:inset(0 0 0 0 round calc(10 * var(--u)))}
+.sr .ph[data-reveal].in img{transform:none}
+.sr [data-lines]{opacity:0; transform:none; transition:none}
+.sr [data-lines].split,.sr [data-lines].done{opacity:1}
+[data-lines] .ln{display:block; clip-path:inset(0% -6% -22% -6%)}
+[data-lines] .ln > span{display:inline-block; transform:translateY(1.15em)}
+[data-lines].in .ln > span{transform:none; transition:transform 1s var(--e-expo) calc(var(--d,0s) + var(--li) * .09s)}
+
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+
+/* ============================================================
+   COMPACT ARCHITECTURE (tablets and phones)
+   The desktop artboard is kept as long as it holds. Below that the
+   composition leaves the artboard: same parts, same order, same film
+   through its 9:16 cut, standard touch sizing.
+   ============================================================ */
+@media (max-width:1100px), (max-aspect-ratio:105/100){
+  :root{ --u: clamp(1px, .28vw, 1.14px); --gut:clamp(20px,5.4vw,56px); --hdr:58px; }
+
+  .run{height:310vh; height:310svh}
+  br.dk{display:none}
+  .brand{left:var(--gut)}
+  .brand b{font-size:19px; line-height:20px}
+  .brand small{font-size:8.6px; line-height:10px; margin-top:2px; letter-spacing:.14em}
+  .nav{display:none}
+  .head-cta{right:var(--gut); gap:8px}
+  .pill{height:44px; padding:0 14px 0 12px; font-size:15px; border-radius:7px; gap:7px}
+  .pill svg{width:14px; height:14px}
+  .pill .num{display:none}
+  .pill-book{padding:0 16px}
+
+  /* hero: off the artboard, into a column. Headline and actions in the sky,
+     the sentence on the snow at the foot of the frame. */
+  .stage{
+    display:flex; flex-direction:column; align-items:center;
+    padding:calc(var(--hdr) + 13px) var(--gut) max(22px, env(safe-area-inset-bottom));
+  }
+  .stage .eyebrow,h1,.actions,.lede,.scroll{position:static; left:auto; right:auto; top:auto; bottom:auto; transform:none}
+  .eyebrow{font-size:11px; line-height:14px; letter-spacing:.12em}
+  h1{
+    margin-top:8px; max-width:560px;
+    font-size:clamp(27px,7.6vw,44px); line-height:1.08; letter-spacing:-.04em; text-wrap:balance;
+  }
+  h1 br{display:none}
+  h1 .l1,h1 .l2,h1 .rv{display:inline; letter-spacing:inherit}
+  .anim .l1,.anim .l2{clip-path:none}
+  .anim .rv{transform:none}
+  .anim h1{opacity:0}
+  .anim-run h1{animation:lift .8s var(--e-expo) .3s both}
+  .anim-run .l1 .rv,.anim-run .l2 .rv{animation:none}
+
+  .actions{margin-top:12px; flex-wrap:wrap; justify-content:center; gap:7px 9px}
+  .btn{height:46px; font-size:15px; border-radius:7px}
+  .btn-primary{padding:0 11px 0 16px; gap:9px}
+  .dot{width:22px; height:22px}
+  .dot svg{width:12px; height:12px}
+  .btn-ghost{padding:0 18px}
+  .rating{
+    flex-basis:100%; justify-content:center; margin:1px 0 0; padding:0; border:0; height:auto;
+    font-size:14.5px; gap:5px;
+  }
+  .rating svg{width:13px; height:13px}
+  .lede{
+    align-self:flex-start; width:min(100%,360px); margin-top:auto;
+    font-size:16px; line-height:1.42; letter-spacing:0;
+  }
+  .scroll{align-self:flex-start; margin-top:12px; gap:8px}
+  .scroll svg{width:14px; height:14px}
+  .scroll span{font-size:13.5px; line-height:16px}
+
+  .sh0{background:
+    linear-gradient(180deg, rgba(236,240,248,.95) 0%, rgba(236,240,248,.9) 24%, rgba(236,240,248,.5) 33%, rgba(236,240,248,0) 40%),
+    linear-gradient(0deg, rgba(255,255,255,.86) 0%, rgba(255,255,255,.6) 12%, rgba(255,255,255,0) 22%)}
+  .sh1{background:linear-gradient(0deg, rgba(246,248,251,.96) 0%, rgba(246,248,251,.88) 16%, rgba(246,248,251,0) 34%)}
+  .sh2{background:linear-gradient(0deg, rgba(246,246,243,.96) 0%, rgba(246,246,243,.9) 15%, rgba(246,246,243,.55) 24%, rgba(246,246,243,0) 33%)}
+  .sh3{background:linear-gradient(0deg, rgba(36,22,10,.78) 0%, rgba(36,22,10,.62) 22%, rgba(36,22,10,0) 46%)}
+
+  .beat h2{font-size:clamp(29px,8vw,40px); line-height:1.04}
+  .beat p{font-size:16px; line-height:1.4}
+  .beat .who{font-size:12.5px; line-height:16px}
+  .b1,.b2,.b3{left:var(--gut); right:var(--gut); top:auto; width:auto; bottom:max(26px, env(safe-area-inset-bottom))}
+  .b1 p{margin-top:8px; text-wrap:balance}
+  .b2 h2{font-size:clamp(34px,9.6vw,46px); line-height:1; max-width:5.2em}
+  .b2 p{margin-top:12px; font-size:14.6px; line-height:1.4}
+  .b3{color:#fff}
+  .b3 h2,.b3 p{color:#fff}
+  .b3 h2{font-size:clamp(28px,7.6vw,38px); line-height:1.05; max-width:9.4em}
+  .b3 p{margin-top:12px; font-size:15.4px; line-height:1.42; font-weight:500}
+  .b3 .who{margin-top:9px; color:rgba(255,255,255,.86)}
+  .b4{left:calc(var(--gut) + 8px); right:auto; top:calc(var(--hdr) + 44px); width:min(64%, 420px)}
+  .b4 h2{font-size:clamp(34px,9.4vw,50px); line-height:1.0}
+  .b4 .tag{margin-top:18px; padding-top:11px; width:auto; font-size:10.5px; line-height:14px; letter-spacing:.11em}
+
+  /* sections */
+  .statement{font-size:clamp(33px,8.9vw,48px); line-height:1.0}
+  .h2{font-size:clamp(34px,9.2vw,50px); line-height:1.0}
+  .body{font-size:16px; line-height:1.5}
+  .by{font-size:12.5px; line-height:16px}
+  .cap{font-size:12.5px; line-height:17px}
+
+  .owner{padding:104px var(--gut) 96px}
+  .owner .rule,.owner .statement,.owner .body,.said,.proofline{width:auto; max-width:600px}
+  .owner .rule{margin-top:18px}
+  .owner .statement{margin-top:30px}
+  .owner .body{margin-top:24px}
+  .said{margin-top:30px; padding-left:16px; border-left-width:3px}
+  .said q{font-size:23px; line-height:1.18}
+  .owner figure{position:static; width:min(100%,420px); margin-top:34px}
+  .owner .ph{aspect-ratio:5/4}
+  .owner .ph img{object-position:50% 78%}
+  .proofline{margin-top:30px; padding-top:14px; font-size:13.5px; line-height:1.5}
+
+  .proof{display:block; padding:0 var(--gut) 96px}
+  .proof-lead{position:static; height:auto; padding-top:0}
+  .proof .h2{margin-top:20px; max-width:600px}
+  .proof .btn{margin-top:24px; height:46px; padding:0 11px 0 16px; gap:9px}
+  .proof-body{padding-top:34px}
+  .proof-grid{display:block}
+  .proof-col{gap:12px}
+  .proof-col + .proof-col{margin-top:12px}
+  .card{padding:20px 20px 18px; border-radius:10px}
+  .stars svg{width:13px; height:13px}
+  .card blockquote{margin-top:12px; font-size:15.6px; line-height:1.46}
+  .card .by{margin-top:12px}
+
+  .steps{padding:0 var(--gut) 96px}
+  .sec-head .rule{margin-top:18px}
+  .sec-head .h2{margin-top:30px}
+  .step-grid{display:block; margin-top:36px}
+  .step:nth-child(n){margin-top:0}
+  .step + .step{margin-top:34px !important}
+  .step .rule{height:2px}
+  .step .eyebrow{margin-top:14px}
+  .step h3{margin-top:12px; font-size:25px; line-height:1.1; max-width:none}
+  .step .body{margin-top:10px; max-width:560px}
+
+  .cost{display:block; padding:0 var(--gut) 96px}
+  .cost .h2{margin-top:20px; font-size:clamp(44px,12.4vw,64px); line-height:.96}
+  .cost-lead .body{margin-top:22px; max-width:560px}
+  .cost-said{padding-top:30px}
+  .cost-said .q{padding:20px 0 22px}
+  .cost-said q{font-size:24px; line-height:1.16}
+  .own{display:block; margin-top:8px; padding-top:26px}
+  .own .eyebrow{margin-bottom:14px}
+  .own p{font-size:20px; line-height:1.28; padding-left:16px}
+
+  .work{height:250vh; height:250svh}
+  .work-pin{padding:calc(var(--hdr) + 14px) var(--gut) 0; display:flex; flex-direction:column; justify-content:center; padding-bottom:max(10px, env(safe-area-inset-bottom)); --cw:calc(100vw - 2 * var(--gut)); --dw:min(var(--cw), 41vh)}
+  @supports (height:1svh){ .work-pin{--dw:min(var(--cw), 41svh)} }
+  .work-head .h2{margin-top:8px; font-size:clamp(23px,6.3vw,34px); line-height:1.06}
+  .diagram{width:var(--dw); margin:16px auto 118px}
+  .hot{width:44px; height:44px; margin:-22px 0 0 -22px}
+  .hot i{width:13px; height:13px}
+  .lead,.lead.r,.lead.l{
+    left:var(--x); right:auto; top:var(--y); bottom:-14px; width:1.6px; height:auto; margin:0 0 0 -.8px;
+    transform:scaleY(0); transform-origin:50% 0;
+  }
+  .lead.on{transform:none}
+  .lead.past{transform:scaleY(0); opacity:0}
+  .lab,.lab.r,.lab.l{
+    left:calc((var(--dw) - var(--cw)) / 2); right:auto; top:calc(100% + 22px); width:var(--cw);
+    opacity:0; pointer-events:none; transition:opacity .25s ease;
+  }
+  .lab::before{
+    content:""; position:absolute; left:0; top:-8.8px; height:1.6px; background:var(--blue);
+    width:calc((var(--cw) - var(--dw)) / 2 + var(--xn) * var(--dw));
+    transform:scaleX(0); transform-origin:100% 50%; transition:transform .25s ease;
+  }
+  .lab.on{opacity:1; transition:opacity .5s ease .2s}
+  .lab.on::before{transform:none; transition:transform .5s var(--e-expo) .3s}
+  .lab.past{opacity:0}
+  .lab h3{font-size:20px; line-height:24px}
+  .lab p{margin-top:4px; font-size:15px; line-height:1.4}
+  .closer{
+    order:3; position:static; width:auto; margin-top:14px;
+    font-size:16px; line-height:1.25; padding-top:9px; border-top-width:2px;
+  }
+  .work .cap{order:4; text-align:left; margin:12px 0 0; font-size:11.5px; line-height:15px}
+
+  .services{padding:96px var(--gut) 96px}
+  .rows{margin-top:32px}
+  .rows li{display:block; padding:14px 0 15px}
+  .rows h3{font-size:21px; line-height:1.2}
+  .rows p{margin-top:3px; font-size:15px; line-height:1.4}
+  .strip-head{margin-top:44px; gap:14px}
+  .strip{
+    margin:18px calc(-1 * var(--gut)) 0; padding:0 var(--gut) 4px; display:flex; gap:10px; overflow-x:auto;
+    scroll-snap-type:x proximity; scrollbar-width:none; -webkit-overflow-scrolling:touch; scroll-padding-left:var(--gut);
+  }
+  .strip::-webkit-scrollbar{display:none}
+  .strip li{flex:0 0 min(58vw,260px); scroll-snap-align:start}
+  .strip li:nth-child(even){margin-top:0}
+  .strip .ph{border-radius:8px}
+  .strip .cap{margin-top:8px}
+
+  .area{display:block; padding:0 var(--gut) 88px}
+  .area .rule.top{margin-top:18px}
+  .area .statement{margin-top:30px}
+  .area-lead .body{margin-top:22px; max-width:560px}
+  .area-faq{margin-top:64px}
+  .faq{margin-top:14px}
+  .faq summary{padding:17px 0; font-size:20px; line-height:1.2; gap:16px}
+  .faq summary svg{width:18px; height:18px}
+  .faq .a{padding:0 8px 20px 0}
+
+  .close{padding:0 10px 14px}
+  .close-frame{border-radius:20px; height:min(146vw, 720px)}
+  .close-frame img{object-position:50% 100%}
+  .close-words{left:calc(var(--gut) + 6px); right:auto; top:40px; width:min(60%, 400px)}
+  .close-words .h2{font-size:clamp(34px,9.4vw,50px); line-height:1}
+  .close .actions{position:static; margin:12px 0 0; flex-wrap:nowrap; justify-content:stretch; gap:10px}
+  .close .actions .btn{flex:1 1 auto; justify-content:center; height:50px}
+  .close .actions .btn-primary{justify-content:space-between}
+
+  footer{padding:46px var(--gut) max(30px, env(safe-area-inset-bottom))}
+  .foot-name{font-size:27px; line-height:1.1}
+  .foot-grid{margin-top:26px; padding-top:22px; grid-template-columns:1fr 1fr; gap:20px 18px}
+  .foot-grid div:nth-child(1){order:1} .foot-grid div:nth-child(4){order:2}
+  .foot-grid div:nth-child(2){order:3; grid-column:1 / -1} .foot-grid div:nth-child(3){order:4; grid-column:1 / -1}
+  .foot-grid .eyebrow{margin-bottom:6px}
+  .foot-grid p,.foot-grid a{font-size:15px; line-height:1.4; overflow-wrap:anywhere}
+  .foot-base{margin-top:30px; font-size:12.5px; line-height:1.45; display:block}
+  .foot-base span{display:block}
+  .foot-base span + span{margin-top:6px}
+}
+@media (min-width:700px) and (max-width:1100px), (min-width:700px) and (max-aspect-ratio:105/100){
+  .proof-grid{display:grid; column-gap:16px}
+  .proof-col + .proof-col{margin-top:60px}
+  .foot-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .foot-grid div:nth-child(n){order:0; grid-column:auto}
+  .strip li{flex-basis:230px}
+}
+@media (max-width:699px){ .scene{transform:translate3d(0,4.5%,0)} }
+@media (max-width:699px) and (max-height:720px){
+  .scroll{display:none}
+  .sh0{background:
+    linear-gradient(180deg, rgba(236,240,248,.95) 0%, rgba(236,240,248,.9) 24%, rgba(236,240,248,.5) 33%, rgba(236,240,248,0) 40%),
+    linear-gradient(0deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.8) 9%, rgba(255,255,255,0) 17%)}
+}
+@media (max-width:699px) and (max-height:600px){
+  .work-pin{--dw:min(var(--cw), 35vh)}
+  .closer{margin-top:8px}
+}
+@media (max-width:359px){
+  .brand small{display:none}
+  .pill{padding:0 11px 0 10px}
+  .pill-book{padding:0 13px}
+  .stage .eyebrow{display:none}
+  h1{margin-top:2px}
+  .btn{font-size:14px}
+  .btn-primary{padding:0 8px 0 12px; gap:7px}
+  .btn-ghost{padding:0 12px}
+  .rating{font-size:13.5px}
+  .lede{font-size:15px}
+}
+/* very wide / short screens: keep the composition breathing */
+@media (min-aspect-ratio:23/10) and (min-width:1101px){
+  :root{ --u: max(.8px, min(100vw / 1600, 100vh / 853)); }
+}
+</style>
+<script>
+/* Arm the entrance and the reveals before the first paint. If this never runs the
+   page simply renders in its finished state. They run for every visitor: nothing
+   here is switched off by a motion preference. */
+try{ document.documentElement.classList.add('anim','sr'); }catch(e){}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Marbledale Plumbing &amp; Heating, top of page">
+    <b>Marbledale</b>
+    <small>Plumbing &amp; Heating</small>
+  </a>
+  <nav class="nav" aria-label="Primary">
+    <a href="#drake">Drake</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#services">Services</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <div class="head-cta">
+    <a class="pill" href="tel:+18603548242" aria-label="Call (860) 354-8242">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+      <span>Call<span class="num"> (860) 354-8242</span></span>
+    </a>
+    <a class="pill pill-book" href="book/">Book</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ the film: hero + four beats, pinned ============ -->
+<section class="run" id="top" aria-label="Marbledale Plumbing &amp; Heating">
+  <div class="pin" data-beat="0">
+    <div class="scene" aria-hidden="true">
+      <canvas id="film"></canvas>
+      <div class="shade sh0"></div>
+      <div class="shade sh1"></div>
+      <div class="shade sh2"></div>
+      <div class="shade sh3"></div>
+    </div>
+
+    <div class="words">
+      <div class="stage">
+        <span class="eyebrow">New Milford &amp; Litchfield County, CT</span>
+        <h1>
+          <span class="l1"><span class="rv">Plumbing and heating for New Milford</span></span><br>
+          <span class="l2"><span class="rv">homes that can't go cold.</span></span>
+        </h1>
+        <div class="actions">
+          <a class="btn btn-primary" href="tel:+18603548242">
+            Call (860) 354-8242
+            <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#0B1F4B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg></span>
+          </a>
+          <a class="btn btn-ghost" href="book/">Book a visit</a>
+          <p class="rating" aria-label="4.9 stars from 87 Google reviews"><b>4.9</b><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><span>from 87 Google reviews</span></p>
+        </div>
+        <p class="lede">No heat, no hot water, a leak you can hear. One call brings the Marbledale truck.</p>
+        <a class="scroll" href="#drake">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg>
+          <span>Scroll down</span>
+        </a>
+      </div>
+
+      <div class="beat b1">
+        <h2 class="bl" style="--i:0">It always starts the same way.</h2>
+        <p class="bl" style="--i:1">A cold radiator. A drip in the wall. Rust in the water.</p>
+      </div>
+      <div class="beat b2">
+        <h2 class="bl" style="--i:0">Then you call Drake.</h2>
+        <p class="bl" style="--i:1">Drake Decker started at Marbledale as an apprentice after high school, earned his plumbing licence, and now owns the company.</p>
+      </div>
+      <div class="beat b3">
+        <h2 class="bl" style="--i:0">He finds the cause. <br class="dk">Then he shows you.</h2>
+        <p class="bl" style="--i:1">“…explained everything in a way anyone can understand. He is like a professor.”</p>
+        <span class="bl who" style="--i:2">James M. · Google, 2026</span>
+      </div>
+      <div class="beat b4">
+        <h2 class="bl" style="--i:0">Welcome back <br class="dk">to a warm house.</h2>
+        <span class="bl tag" style="--i:1">Marbledale Plumbing &amp; Heating</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 · who comes to your door ============ -->
+<section class="owner" id="drake" aria-labelledby="drake-title">
+  <span class="eyebrow" data-reveal>Who comes to your door</span>
+  <span class="rule" data-reveal style="--d:.08s" aria-hidden="true"></span>
+  <h2 class="statement" id="drake-title" data-lines style="--d:.12s">An owner who learned the trade in this company.</h2>
+  <p class="body" data-reveal style="--d:.2s">Marbledale is run by a plumber who came up through it, not by a salesman. Drake holds Connecticut's P-1 Plumbing &amp; Piping Unlimited Contractor licence, PLM.0290855-P1, and the company is fully licensed and insured.</p>
+  <div class="said" data-reveal style="--d:.1s">
+    <q>“I love remodels and how difficult they can be.”</q>
+    <span class="by">Drake Decker, in Fine Homebuilding, 2026</span>
+  </div>
+  <p class="proofline" data-reveal style="--d:.1s">Profiled in Fine Homebuilding's Keep Craft Alive series, 2026 · BBB rating: A+ · Nextdoor Neighborhood Favorite 2025</p>
+  <figure>
+    <div class="ph" data-reveal style="--d:.18s">
+      <picture><source srcset="../img/boiler-sticker.webp" type="image/webp"><img src="../img/boiler-sticker.jpg" width="1800" height="1800" loading="lazy" decoding="async" alt="A wall-hung boiler with its display lit and the Marble Dale Plumbing &amp; Heating sticker on its front panel."></picture>
+    </div>
+    <figcaption class="cap" data-reveal style="--d:.4s">A finished boiler with the Marble Dale sticker on its front.</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 3 · reviews ============ -->
+<section class="proof" id="reviews" aria-labelledby="reviews-title">
+  <div class="proof-lead">
+    <span class="eyebrow" data-reveal>Check him first</span>
+    <h2 class="h2" id="reviews-title" data-lines style="--d:.08s">What your neighbours say after Drake leaves.</h2>
+    <a class="btn btn-ghost" href="https://www.google.com/search?q=Marbledale+Plumbing+and+Heating+LLC+New+Milford+CT+reviews" target="_blank" rel="noopener" data-reveal style="--d:.22s">
+      Read all 87 on Google
+      <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#0B1F4B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span>
+    </a>
+  </div>
+
+  <div class="proof-body">
+    <ul class="proof-grid" role="list" aria-label="Google reviews">
+      <li class="proof-col">
+        <figure class="card" data-reveal>
+          <div class="stars" aria-label="5 stars"></div>
+          <blockquote>“I called him on a Saturday in a panic after my “general home inspection” uncovered some plumbing issues. Drake came out the next morning on a Sunday. That’s mind blowing.”</blockquote>
+          <figcaption class="by"><b>James M.</b> · Google, 2026</figcaption>
+        </figure>
+        <figure class="card" data-reveal style="--d:.06s">
+          <div class="stars" aria-label="5 stars"></div>
+          <blockquote>“Drake took the time to explain our options, adapted thoughtfully to the unique quirks of our historic home, and never looked for shortcuts.”</blockquote>
+          <figcaption class="by"><b>Michael K.</b> · Google, 2026 · whole-house replumb</figcaption>
+        </figure>
+        <figure class="card" data-reveal style="--d:.12s">
+          <div class="stars" aria-label="5 stars"></div>
+          <blockquote>“I just had Drake and his crew in to replace my water heater. They did a wonderful job of installing the new unit. They also removed the old water heater and cleaned up leaving the area better than they found it.”</blockquote>
+          <figcaption class="by"><b>Graham W.</b> · Google, 2026</figcaption>
+        </figure>
+      </li>
+      <li class="proof-col">
+        <figure class="card" data-reveal style="--d:.1s">
+          <div class="stars" aria-label="5 stars"></div>
+          <blockquote>“Drake came and surprisingly determined I did not need a circulator. I needed a new expansion tank. He took care of that and also put in a new valve. He also cleared all of the air out of all of the zones. Heat works perfect!”</blockquote>
+          <figcaption class="by"><b>Clinton M.</b> · Google, 2024</figcaption>
+        </figure>
+        <figure class="card" data-reveal style="--d:.16s">
+          <div class="stars" aria-label="5 stars"></div>
+          <blockquote>“Drake truly saved the day when a tiny pinhole leak destroyed half our basement! He came right away and was able to trace the leak back to its source and completely replace the pipe, all in about an hour.”</blockquote>
+          <figcaption class="by"><b>Andrea</b> · Google, 2024</figcaption>
+        </figure>
+        <figure class="card" data-reveal style="--d:.22s">
+          <div class="stars" aria-label="5 stars"></div>
+          <blockquote>“Drake maintained communication the entire time since I was not on site.”</blockquote>
+          <figcaption class="by"><b>Leigh S.</b> · Google, 2026</figcaption>
+        </figure>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 4 · what happens when you call ============ -->
+<section class="steps" id="visit" aria-labelledby="visit-title">
+  <div class="sec-head">
+    <span class="eyebrow" data-reveal>What happens next</span>
+    <span class="rule" data-reveal style="--d:.08s" aria-hidden="true"></span>
+    <h2 class="h2" id="visit-title" data-lines style="--d:.12s">Three things happen after you call.</h2>
+  </div>
+  <ol class="step-grid" role="list">
+    <li class="step">
+      <span class="rule" data-reveal aria-hidden="true"></span>
+      <span class="eyebrow" data-reveal style="--d:.1s">First</span>
+      <h3 data-reveal style="--d:.16s">You talk to the office.</h3>
+      <p class="body" data-reveal style="--d:.24s">Monday to Friday, 8 AM to 5 PM. Say what the house is doing; you don't need the right words.</p>
+    </li>
+    <li class="step">
+      <span class="rule" data-reveal style="--d:.12s" aria-hidden="true"></span>
+      <span class="eyebrow" data-reveal style="--d:.22s">Then</span>
+      <h3 data-reveal style="--d:.28s">You hear the plan and the price before work starts.</h3>
+      <p class="body" data-reveal style="--d:.36s">“Drake gave me a detailed explanation of the work to complete the job, a reasonable price quote and added me to his schedule quickly.”</p>
+      <span class="by" data-reveal style="--d:.42s">Lacee Y. · Google, 2026</span>
+    </li>
+    <li class="step">
+      <span class="rule" data-reveal style="--d:.24s" aria-hidden="true"></span>
+      <span class="eyebrow" data-reveal style="--d:.34s">After</span>
+      <h3 data-reveal style="--d:.4s">The job is finished and the room is clean.</h3>
+      <p class="body" data-reveal style="--d:.48s">“Honest, reliable, and left the site cleaner than they found it.”</p>
+      <span class="by" data-reveal style="--d:.54s">Brandon J. · Google, 2025</span>
+    </li>
+  </ol>
+</section>
+
+<!-- ============ 5 · what it costs ============ -->
+<section class="cost" id="cost" aria-labelledby="cost-title">
+  <div class="cost-lead">
+    <span class="eyebrow" data-reveal>The bill</span>
+    <h2 class="h2" id="cost-title" data-lines style="--d:.08s">What will it cost?</h2>
+    <p class="body" data-reveal style="--d:.2s">Every old house here is piped differently, so Marbledale prices the job in front of it and tells you the number first. Here is how customers describe the bill.</p>
+  </div>
+  <div class="cost-said">
+    <div class="q">
+      <span class="rule" data-reveal aria-hidden="true"></span>
+      <q data-reveal style="--d:.1s">“Pricing was also very reasonable.”</q>
+      <span class="by" data-reveal style="--d:.18s">Alisa B. · Google, 2026</span>
+    </div>
+    <div class="q">
+      <span class="rule" data-reveal style="--d:.1s" aria-hidden="true"></span>
+      <q data-reveal style="--d:.2s">“The price was more than reasonable for the amount of time and effort he put in.”</q>
+      <span class="by" data-reveal style="--d:.28s">James M. · Google, 2026</span>
+    </div>
+  </div>
+  <div class="own">
+    <span class="rule" data-reveal aria-hidden="true"></span>
+    <span class="eyebrow" data-reveal style="--d:.1s">In the company's words</span>
+    <p data-reveal style="--d:.16s">“You can find a plumber for less, but you will not find a better value than Marbledale Plumbing.”</p>
+  </div>
+</section>
+
+<!-- ============ 6 · inside the work ============ -->
+<section class="work" id="work" aria-labelledby="work-title">
+  <div class="work-pin">
+    <div class="work-head">
+      <span class="eyebrow">Inside the work</span>
+      <h2 class="h2" id="work-title">What Drake looks at before he touches a wrench.</h2>
+    </div>
+    <div class="diagram">
+      <div class="ph">
+        <picture><source srcset="../img/boiler-finished.webp" type="image/webp"><img src="../img/boiler-finished.jpg" width="1800" height="1800" loading="lazy" decoding="async" alt="A wall-hung condensing boiler with its grey expansion tank, black insulated piping and white plastic vent pipes."></picture>
+      </div>
+      <span class="lead r" data-i="0" style="--x:72%;--y:40%;--xn:.72"></span>
+      <span class="lead l" data-i="1" style="--x:32.6%;--y:44%;--xn:.326"></span>
+      <span class="lead r" data-i="2" style="--x:62.5%;--y:74.4%;--xn:.625"></span>
+      <span class="lead r" data-i="3" style="--x:89.6%;--y:12%;--xn:.896"></span>
+      <button class="hot" type="button" data-i="0" style="--x:72%;--y:40%;--xn:.72" aria-label="The boiler"><i></i></button>
+      <button class="hot" type="button" data-i="1" style="--x:32.6%;--y:44%;--xn:.326" aria-label="The expansion tank"><i></i></button>
+      <button class="hot" type="button" data-i="2" style="--x:62.5%;--y:74.4%;--xn:.625" aria-label="The near-boiler piping"><i></i></button>
+      <button class="hot" type="button" data-i="3" style="--x:89.6%;--y:12%;--xn:.896" aria-label="The vent pipes"><i></i></button>
+      <button class="lab r" type="button" data-i="0" style="--x:72%;--y:40%;--xn:.72"><h3>The boiler</h3><p>Is it short-cycling, leaking, or just starved of water? The display and the pressure tell most of the story.</p></button>
+      <button class="lab l" type="button" data-i="1" style="--x:32.6%;--y:44%;--xn:.326"><h3>The expansion tank</h3><p>Heated water needs room to grow. When this tank fails, pressure climbs and the relief valve drips.</p></button>
+      <button class="lab r" type="button" data-i="2" style="--x:62.5%;--y:74.4%;--xn:.625"><h3>The near-boiler piping</h3><p>Air trapped here means cold radiators upstairs. Bleeding every zone brings the heat back.</p></button>
+      <button class="lab r" type="button" data-i="3" style="--x:89.6%;--y:12%;--xn:.896"><h3>The vent pipes</h3><p>A high-efficiency boiler breathes through these. A sagging or blocked run shuts it down.</p></button>
+    </div>
+    <span class="cap">A Marbledale boiler installation after an oil-to-propane conversion.</span>
+    <p class="closer">That is how a “new circulator” turned out to be an expansion tank.</p>
+  </div>
+</section>
+
+<!-- ============ 7 · services ============ -->
+<section class="services" id="services" aria-labelledby="services-title">
+  <div class="sec-head">
+    <span class="eyebrow" data-reveal>What we fix and fit</span>
+    <span class="rule" data-reveal style="--d:.08s" aria-hidden="true"></span>
+    <h2 class="h2" id="services-title" data-lines style="--d:.12s">One crew for the pipes, the heat and the water.</h2>
+  </div>
+  <ul class="rows" role="list">
+    <li><span class="rule" data-reveal aria-hidden="true"></span><h3 data-reveal style="--d:.06s">Heating and boilers</h3><p data-reveal style="--d:.12s">Repair, replacement and oil-to-propane conversions.</p></li>
+    <li><span class="rule" data-reveal aria-hidden="true"></span><h3 data-reveal style="--d:.06s">Water heaters</h3><p data-reveal style="--d:.12s">Electric, gas, oil, propane, indirect, hybrid and tankless.</p></li>
+    <li><span class="rule" data-reveal aria-hidden="true"></span><h3 data-reveal style="--d:.06s">Plumbing repairs</h3><p data-reveal style="--d:.12s">Leaks, burst pipes, slow drains, fixtures: small repairs and major ones.</p></li>
+    <li><span class="rule" data-reveal aria-hidden="true"></span><h3 data-reveal style="--d:.06s">Water conditioning and filtration</h3><p data-reveal style="--d:.12s">Softeners, acid neutralizers, iron removal, ultraviolet and reverse osmosis.</p></li>
+    <li><span class="rule" data-reveal aria-hidden="true"></span><h3 data-reveal style="--d:.06s">Bathroom remodeling</h3><p data-reveal style="--d:.12s">Showers, tubs and sinks, set and piped properly.</p></li>
+    <li><span class="rule" data-reveal aria-hidden="true"></span><h3 data-reveal style="--d:.06s">Kitchen plumbing</h3><p data-reveal style="--d:.12s">Sinks and faucets installed.</p></li>
+    <li><span class="rule" data-reveal aria-hidden="true"></span><h3 data-reveal style="--d:.06s">ADA bathroom conversions</h3><p data-reveal style="--d:.12s">Accessible bathrooms for the people who live there.</p><span class="rule last" data-reveal style="--d:.1s" aria-hidden="true"></span></li>
+  </ul>
+
+  <div class="strip-head">
+    <span class="eyebrow" data-reveal>Finished work</span>
+    <span class="rule" data-reveal style="--d:.08s" aria-hidden="true"></span>
+  </div>
+  <ul class="strip" role="list">
+    <li><div class="ph" data-reveal><picture><source srcset="../img/twin-boilers.webp" type="image/webp"><img src="../img/twin-boilers.jpg" width="1800" height="1350" loading="lazy" decoding="async" alt="Two boilers installed side by side in a basement."></picture></div><span class="cap" data-reveal style="--d:.2s">Two boilers installed side by side.</span></li>
+    <li><div class="ph" data-reveal style="--d:.07s"><picture><source srcset="../img/shower-washington.webp" type="image/webp"><img src="../img/shower-washington.jpg" width="1800" height="1800" loading="lazy" decoding="async" alt="A walk-in shower in grey subway tile with two rain heads."></picture></div><span class="cap" data-reveal style="--d:.27s">Custom shower, Washington, CT.</span></li>
+    <li><div class="ph" data-reveal style="--d:.14s"><picture><source srcset="../img/tub-washington.webp" type="image/webp"><img src="../img/tub-washington.jpg" width="1800" height="1800" loading="lazy" decoding="async" alt="A freestanding metal-skirted bathtub under a window."></picture></div><span class="cap" data-reveal style="--d:.34s">Master suite bathtub, Washington, CT.</span></li>
+    <li><div class="ph" data-reveal style="--d:.21s"><picture><source srcset="../img/sink-washington.webp" type="image/webp"><img src="../img/sink-washington.jpg" width="1800" height="1800" loading="lazy" decoding="async" alt="A long concrete trough sink with two wall-mounted faucet sets."></picture></div><span class="cap" data-reveal style="--d:.41s">Master suite sinks, Washington, CT.</span></li>
+    <li><div class="ph" data-reveal style="--d:.28s"><picture><source srcset="../img/faucet-kent.webp" type="image/webp"><img src="../img/faucet-kent.jpg" width="1800" height="1800" loading="lazy" decoding="async" alt="A carved marble sink with a gooseneck faucet."></picture></div><span class="cap" data-reveal style="--d:.48s">Custom bathroom faucet, Kent, CT.</span></li>
+    <li><div class="ph" data-reveal style="--d:.35s"><picture><source srcset="../img/kitchen-lillinonah.webp" type="image/webp"><img src="../img/kitchen-lillinonah.jpg" width="1800" height="1344" loading="lazy" decoding="async" alt="An antique-brass bridge faucet over a farmhouse kitchen sink."></picture></div><span class="cap" data-reveal style="--d:.55s">Kitchen sink, Lake Lillinonah, New Milford.</span></li>
+  </ul>
+</section>
+
+<!-- ============ 8 · where we work + four questions ============ -->
+<section class="area" id="area" aria-labelledby="area-title">
+  <div class="area-lead">
+    <span class="eyebrow" data-reveal>Where we work</span>
+    <span class="rule top" data-reveal style="--d:.08s" aria-hidden="true"></span>
+    <h2 class="statement" id="area-title" data-lines style="--d:.12s">New Milford and Litchfield County.</h2>
+    <p class="body" data-reveal style="--d:.2s">Jobs on this page are in Washington, Kent and the Lake Lillinonah side of New Milford. Not sure you're in range? Call and ask.</p>
+  </div>
+  <div class="area-faq" id="questions">
+    <span class="eyebrow" data-reveal>Four questions</span>
+    <span class="rule top" data-reveal style="--d:.08s" aria-hidden="true"></span>
+    <div class="faq" data-reveal style="--d:.14s">
+      <details open>
+        <summary>Do you come out for emergencies?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg></summary>
+        <p class="body a">In the company's words: “We’re always here for you in an emergency. If a pipe breaks, turn to us.” Office hours are Monday to Friday, 8 AM to 5 PM, and customers describe weekend visits. Call and say it's urgent.</p>
+      </details>
+      <details>
+        <summary>Is the work guaranteed?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg></summary>
+        <p class="body a">Yes. Marbledale's published promise: “We guarantee the quality of our work 100%.”</p>
+      </details>
+      <details>
+        <summary>Can you take my house off oil?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg></summary>
+        <p class="body a">Yes. Marbledale converts oil boilers to propane. The company lists the gains as increased efficiency, more control and comfort, versatility and reduced maintenance.</p>
+      </details>
+      <details>
+        <summary>Which brands do you install?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg></summary>
+        <p class="body a">Buderus and Biasi boilers, Bradford White water heaters and B.W.S. water treatment.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ the close ============ -->
+<section class="close" aria-labelledby="close-title">
+  <div class="close-frame">
+    <picture>
+      <source media="(orientation:portrait)" srcset="../film/fa-m/last.webp" type="image/webp">
+      <source srcset="../film/fa-d/last.webp" type="image/webp">
+      <img src="../film/fa-d/poster.jpg" alt="" loading="lazy" decoding="async">
+    </picture>
+  </div>
+  <div class="close-words">
+    <h2 class="h2" id="close-title" data-reveal>Cold house? <br class="dk">Call Drake's office.</h2>
+  </div>
+  <div class="actions">
+        <a class="btn btn-primary" href="tel:+18603548242" data-reveal style="--d:.3s">
+          Call (860) 354-8242
+          <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#0B1F4B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg></span>
+        </a>
+        <a class="btn btn-ghost" href="book/" data-reveal style="--d:.38s">Book a visit</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p class="foot-name">Marbledale Plumbing &amp; Heating</p>
+  <div class="foot-grid">
+    <div><span class="eyebrow">Phone</span><a href="tel:+18603548242">(860) 354-8242</a></div>
+    <div><span class="eyebrow">Email</span><a href="mailto:marbledaleplumbing@gmail.com">marbledaleplumbing@gmail.com</a></div>
+    <div><span class="eyebrow">Mail</span><p>P.O. Box 2533, Marbledale, CT 06777</p></div>
+    <div><span class="eyebrow">Hours</span><p>Monday to Friday, 8 AM to 5 PM</p></div>
+  </div>
+  <div class="foot-base">
+    <span>Fully licensed and insured · © 2026 Marbledale Plumbing &amp; Heating, LLC</span>
+    <span>Design preview for review. Not the company's live website.</span>
+  </div>
+</footer>
+
+<script src="../film/film.js"></script>
+<script src="../film/pace.js"></script>
+<script>
+/* ------------------------------------------------------------------
+   One entrance. One timer. Then both classes come off, which deletes
+   every animation declaration and returns each element to its CSS.
+   ------------------------------------------------------------------ */
+(function(){
+  var root = document.documentElement;
+  if(!root.classList.contains('anim')) return;
+  var TOTAL = 1750, timer = null, finished = false;
+  function finish(){
+    if(finished) return; finished = true;
+    clearTimeout(timer); timer = null;
+    root.classList.remove('anim-run'); root.classList.remove('anim');
+  }
+  function start(){ root.classList.add('anim-run'); timer = setTimeout(finish, TOTAL); }
+  function begin(){
+    var fonts = (document.fonts && document.fonts.ready) || Promise.resolve();
+    Promise.race([fonts, new Promise(function(r){ setTimeout(r, 1200); })])
+      .then(function(){ requestAnimationFrame(start); });
+  }
+  if(document.visibilityState === 'hidden'){
+    var onVis = function(){
+      if(document.visibilityState !== 'hidden'){ document.removeEventListener('visibilitychange', onVis); begin(); }
+    };
+    document.addEventListener('visibilitychange', onVis);
+  } else { begin(); }
+})();
+
+/* ------------------------------------------------------------------
+   THE SCROLL FILM AND THE PINNED STAGES
+   The film is a frame sequence on a canvas (../film/film.js). Scroll
+   does not ease: each pinned stage follows the native scroll through
+   the shared pace limiter (../film/pace.js), and everything a stage
+   shows is drawn from that one paced number.
+   ------------------------------------------------------------------ */
+(function(){
+  var run = document.getElementById('top'),
+      pin = run.querySelector('.pin'),
+      scene = pin.querySelector('.scene'),
+      canvas = document.getElementById('film');
+  var film = MFilm({ canvas: canvas, base: '../film/', n: 144, anchor: { d: [.5, .5], m: [.5, .5] } });
+  film.ready.then(function(){ scene.classList.add('is-ready'); });
+  window.__film = film;
+
+  /* Where the stage's scroll (s, 0..1) sits on the film (p, 0..1). The film
+     slows while a line is on screen and moves on between lines, so the
+     subject always stands on the empty side of the words. Read off the
+     frames: 0-.10 truck and house, .11-.19 toward the side door, .22-.33
+     down the stairs, .37-.52 boiler room, .685-.775 up the stairs,
+     .86-1 the warm room. A monotone curve joins the points, so the speed
+     has no corners.                                                     */
+  var KEYS = [[0,0],[.09,.085],[.12,.115],[.26,.185],[.36,.37],[.52,.52],[.62,.685],[.76,.775],[.83,.87],[.92,1],[1,1]];
+  var BEATS = [[0,.07,'0'],[.115,.262,'1'],[.368,.522,'2'],[.665,.768,'3'],[.848,1.01,'4']];
+  var LOCK = [.855, .94];          /* the film settles into its frame across this stretch */
+
+  function mono(K){
+    var n = K.length, d = [], m = [], i;
+    for(i = 0; i < n-1; i++) d[i] = (K[i+1][1]-K[i][1]) / (K[i+1][0]-K[i][0]);
+    m[0] = d[0]; m[n-1] = d[n-2];
+    for(i = 1; i < n-1; i++) m[i] = d[i-1]*d[i] <= 0 ? 0 : (d[i-1]+d[i]) / 2;
+    for(i = 0; i < n-1; i++){
+      if(d[i] === 0){ m[i] = m[i+1] = 0; }
+      else { var a = m[i]/d[i], b = m[i+1]/d[i], q = a*a + b*b; if(q > 9){ var t = 3/Math.sqrt(q); m[i] = t*a*d[i]; m[i+1] = t*b*d[i]; } }
+    }
+    return function(x){
+      if(x <= K[0][0]) return K[0][1];
+      if(x >= K[n-1][0]) return K[n-1][1];
+      var i = 0; while(x > K[i+1][0]) i++;
+      var h = K[i+1][0]-K[i][0], t = (x-K[i][0])/h, t2 = t*t, t3 = t2*t;
+      return (2*t3-3*t2+1)*K[i][1] + (t3-2*t2+t)*h*m[i] + (-2*t3+3*t2)*K[i+1][1] + (t3-t2)*h*m[i+1];
+    };
+  }
+  var P = mono(KEYS);
+  function beatAt(s){ for(var i = 0; i < BEATS.length; i++) if(s >= BEATS[i][0] && s < BEATS[i][1]) return BEATS[i][2]; return ''; }
+
+  var beat = '0', lockK = -1, dropK = -1, hdr = document.querySelector('.topbar');
+  /* Phones only: in the hero the picture sits a few percent lower, so the truck's roof clears the
+     buttons and the rating line; the gap this opens at the top is under the header. It eases back
+     to its own place as the camera starts to move. A transform, nothing else.                    */
+  function drop(k){
+    var small = pin.clientWidth < 700;
+    scene.style.transform = (small && k > 0) ? 'translate3d(0,' + (k * .045 * pin.clientHeight).toFixed(2) + 'px,0)' : '';
+  }
+  function lock(k){
+    if(k <= 0){ scene.style.clipPath = ''; scene.style.webkitClipPath = ''; return; }
+    var w = pin.clientWidth, h = pin.clientHeight, small = w < 700,
+        sEnd = small ? .96 : .95, s = 1 - (1 - sEnd) * k,
+        u = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr')) || 64,
+        top = (hdr ? hdr.offsetHeight : u) + (small ? 8 : 14), side = small ? 10 : 30,
+        t = Math.max(0, h/2 - (h/2 - top) / sEnd) * k,
+        l = Math.max(0, w/2 - (w/2 - side) / sEnd) * k,
+        r = (small ? 20 : 26) * k / s,
+        cp = 'inset(' + t.toFixed(2) + 'px ' + l.toFixed(2) + 'px 0px ' + l.toFixed(2) + 'px round ' + r.toFixed(2) + 'px)';
+    scene.style.transform = 'scale(' + s.toFixed(5) + ')';
+    scene.style.clipPath = cp; scene.style.webkitClipPath = cp;
+  }
+  function filmUpdate(s){
+    film.set(P(s));
+    var b = beatAt(s);
+    if(b !== beat){ beat = b; pin.setAttribute('data-beat', b); }
+    var k = Math.max(0, Math.min(1, (s - LOCK[0]) / (LOCK[1] - LOCK[0])));
+    k = k * k * (3 - 2 * k);
+    var d = Math.max(0, Math.min(1, 1 - s / .1)); d = d * d * (3 - 2 * d);
+    if(k > 0){ if(k !== lockK){ lockK = k; dropK = -1; lock(k); } }
+    else if(d !== dropK || lockK !== 0){ if(lockK !== 0){ lockK = 0; lock(0); } dropK = d; drop(d); }
+  }
+
+  /* ---- inside the work: one part at a time ---- */
+  var work = document.getElementById('work'),
+      wpin = work.querySelector('.work-pin'),
+      parts = [0,1,2,3].map(function(i){ return work.querySelectorAll('[data-i="' + i + '"]'); }),
+      STEP = [.2, .44, .68], SHOW = [.06, .32, .56, .82], act = -1, done = null;
+  function workUpdate(p){
+    var a = p < STEP[0] ? 0 : p < STEP[1] ? 1 : p < STEP[2] ? 2 : 3;
+    if(a !== act){
+      act = a;
+      parts.forEach(function(set, i){
+        for(var j = 0; j < set.length; j++){ set[j].classList.toggle('on', i === a); set[j].classList.toggle('past', i < a); }
+      });
+    }
+    var d = p > .86;
+    if(d !== done){ done = d; wpin.classList.toggle('done', d); }
+  }
+
+  /* ---- the one scroll scheduler ---- */
+  var stages = [
+    { sec: run,  st: pin,  update: filmUpdate },
+    { sec: work, st: wpin, update: workUpdate }
+  ];
+  var lastTs = 0, lastY = -1, queued = false;
+  function layout(){
+    for(var i = 0; i < stages.length; i++){
+      var m = stages[i];
+      m.top = m.sec.getBoundingClientRect().top + window.pageYOffset;
+      m.h = m.sec.offsetHeight;
+      m.len = Math.max(1, m.h - m.st.offsetHeight);
+      m.sp = m.len / innerHeight;
+    }
+  }
+  function tick(ts){
+    queued = false;
+    var dt = lastTs ? Math.min(.05, (ts - lastTs) / 1000) : 1/60, busy = false,
+        y = window.pageYOffset, vh = innerHeight,
+        far = lastY >= 0 && Math.abs(y - lastY) > vh * 2.5;
+    lastY = y;
+    for(var i = 0; i < stages.length; i++){
+      var m = stages[i],
+          p = Math.max(0, Math.min(1, (y - m.top) / m.len)),
+          on = y > m.top - vh && y < m.top + m.h;
+      if(PACE.on && on && !far && m.pp !== undefined){ var tgt = p; p = PACE.step(m, tgt, dt, m.sp); if(p !== tgt) busy = true; }
+      else { PACE.jump(m, p); }
+      if(p !== m.p){ m.p = p; m.update(p); }
+    }
+    lastTs = busy ? ts : 0;
+    if(busy) req();
+  }
+  function req(){ if(!queued){ queued = true; requestAnimationFrame(tick); } }
+  layout(); req();
+  addEventListener('scroll', req, { passive: true });
+  addEventListener('resize', function(){ layout(); lockK = -1; dropK = -1; for(var i = 0; i < stages.length; i++) stages[i].p = -1; req(); });
+  addEventListener('load', function(){ layout(); req(); });
+  if(window.ResizeObserver) new ResizeObserver(function(){ layout(); req(); }).observe(document.body);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ layout(); req(); });
+
+  /* a tap on a part (or its label) takes the page to that part's place in the stage */
+  function goPart(i){
+    var m = stages[1];
+    window.scrollTo({ top: Math.round(m.top + m.len * SHOW[i]), behavior: 'smooth' });
+  }
+  var taps = work.querySelectorAll('.hot,.lab');
+  for(var t = 0; t < taps.length; t++){
+    taps[t].addEventListener('click', function(){ goPart(+this.getAttribute('data-i')); });
+  }
+})();
+
+/* ------------------------------------------------------------------
+   Five stars per review card, drawn once (exact Lucide "star").
+   ------------------------------------------------------------------ */
+(function(){
+  var STAR = '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="--s:N"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg>';
+  var rows = document.querySelectorAll('.stars');
+  for(var i = 0; i < rows.length; i++){
+    var h = ''; for(var s = 0; s < 5; s++) h += STAR.replace('N', s);
+    rows[i].innerHTML = h;
+  }
+})();
+
+/* ------------------------------------------------------------------
+   Section reveals. Each [data-reveal] element gets .in once, the first
+   time a slice of it enters the viewport. Headings marked [data-lines]
+   are measured into their real lines first, so each line can rise from
+   behind its own clip edge; once risen, the heading is put back as
+   plain text so it re-wraps freely on resize.
+   ------------------------------------------------------------------ */
+(function(){
+  var root = document.documentElement;
+  if(!root.classList.contains('sr')) return;
+  if(!('IntersectionObserver' in window)){ root.classList.remove('sr'); return; }
+
+  function split(el){
+    if(el.classList.contains('done')) return;
+    var text = el.getAttribute('data-text');
+    if(text === null){ text = el.textContent.replace(/\s+/g, ' ').trim(); el.setAttribute('data-text', text); }
+    var words = text.split(' ');
+    el.innerHTML = words.map(function(w){ return '<span class="w">' + w.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</span>'; }).join(' ');
+    var spans = el.querySelectorAll('.w'), lines = [], top = null;
+    for(var i = 0; i < spans.length; i++){
+      var t = spans[i].offsetTop;
+      if(top === null || Math.abs(t - top) > 4){ lines.push([]); top = t; }
+      lines[lines.length-1].push(words[i]);
+    }
+    el.innerHTML = lines.map(function(l, n){
+      return '<span class="ln"><span style="--li:' + n + '">' + l.join(' ').replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</span></span>';
+    }).join(' ');
+    el.classList.add('split');
+  }
+  function settle(el){
+    el.textContent = el.getAttribute('data-text');
+    el.classList.remove('split','in'); el.classList.add('done');
+  }
+
+  var lined = document.querySelectorAll('[data-lines]');
+  function splitAll(){ for(var i = 0; i < lined.length; i++) if(!lined[i].classList.contains('in')) split(lined[i]); }
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var el = e.target; el.classList.add('in'); io.unobserve(el);
+      if(el.hasAttribute('data-lines')) setTimeout(function(){ settle(el); }, 2200);
+    });
+  }, {rootMargin:'0px 0px -10% 0px', threshold:0});
+
+  /* the finished-work strip opens as one row (on phones it scrolls sideways, so its far tiles must not wait) */
+  var strip = document.querySelector('.strip');
+  var sio = new IntersectionObserver(function(entries){
+    if(!entries[0].isIntersecting) return;
+    var t = strip.querySelectorAll('[data-reveal]');
+    for(var i = 0; i < t.length; i++) t[i].classList.add('in');
+    sio.disconnect();
+  }, {rootMargin:'0px 0px -10% 0px', threshold:0});
+
+  function go(){
+    splitAll();
+    var els = document.querySelectorAll('[data-reveal],[data-lines]');
+    for(var i = 0; i < els.length; i++) if(!strip || !strip.contains(els[i])) io.observe(els[i]);
+    if(strip) sio.observe(strip);
+  }
+  var fonts = (document.fonts && document.fonts.ready) || Promise.resolve(), started = false;
+  Promise.race([fonts, new Promise(function(r){ setTimeout(r, 1500); })]).then(function(){ if(!started){ started = true; go(); } });
+  var rw = innerWidth;
+  addEventListener('resize', function(){ if(innerWidth !== rw){ rw = innerWidth; splitAll(); } });
+})();
+</script>
+</body>
+</html>

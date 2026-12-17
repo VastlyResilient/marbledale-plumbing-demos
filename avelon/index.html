@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Marbledale Plumbing &amp; Heating · New Milford, CT · design preview</title>
+<meta name="description" content="Plumbing and heating for New Milford and Litchfield County homes. Boilers, water heaters, repairs and remodels. Call (860) 354-8242.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:,">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="../fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: 'Inter Tight'; src: url('../fonts/inter-tight.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Inter Tight Fallback'; src: local('Arial'); ascent-override: 96.88%; descent-override: 24.15%; line-gap-override: 0%; size-adjust: 100%; }
+
+/* ───────── reset ───────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; }
+img, svg, canvas { display: block; max-width: 100%; }
+button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { font-size: inherit; font-weight: inherit; }
+:focus:not(:focus-visible) { outline: none; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+/* ───────── tokens ───────── */
+:root {
+  --ink: #0B1F4B; --blue: #1090F0; --w: #fff; --soft: #f1f1f1; --soft2: #e2e2e2;
+  --dim: rgba(11,31,75,.7); --ghost: rgba(11,31,75,.4); --line: #9aa3b5;
+  --fs-display: 2.75rem; --fs-statement: 1.75rem; --fs-price: 1.5rem; --fs-body: 1.125rem; --fs-body-sm: .9375rem; --fs-ui: 1rem; --fs-caption: .875rem;
+  --radius: 12px; --radius-card: 1.5rem; --btn-h: max(2.75rem, 44px);
+  --ease-magic: cubic-bezier(.33,0,0,1); --ease-expo: cubic-bezier(.16,1,.3,1);
+  --pad-x: clamp(1rem, 2.18vw, 2.5rem); --gap: 1.25rem;
+  --svh: 1vh;
+}
+@supports (height: 100svh) { :root { --svh: 1svh; } }
+@media (min-width: 48rem) { :root { --fs-display: 4.5rem; --fs-statement: 2.5rem; } }
+
+html { font-size: 15px; -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; -webkit-tap-highlight-color: transparent; background: #fff; }
+@media (min-width: 640px) { html { font-size: clamp(15px, 12.9574px + .3191vw, 18px); } }
+@media (min-width: 1580px) { html { font-size: clamp(18px, 1.1765vw - .5882px, 22px); } }
+body { font-family: 'Inter Tight', 'Inter Tight Fallback', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 400; line-height: 1.5; background: #fff; color: var(--ink); }
+::selection { background: var(--ink); color: #fff; }
+
+/* ───────── type ───────── */
+.t-display { font-size: var(--fs-display); line-height: .95; letter-spacing: -.04em; font-weight: 500; }
+.t-statement { font-size: var(--fs-statement); line-height: 1.15; letter-spacing: -.03em; font-weight: 500; }
+.t-price { font-size: var(--fs-price); line-height: 1.12; letter-spacing: -.02em; font-weight: 500; }
+.t-body { font-size: var(--fs-body); line-height: 1.3; font-weight: 400; }
+.t-body-sm { font-size: var(--fs-body-sm); line-height: 1.3; font-weight: 400; }
+.t-ui { font-size: var(--fs-ui); line-height: 1; letter-spacing: -.01em; font-weight: 500; }
+.t-caption { font-size: var(--fs-caption); line-height: 1.25; font-weight: 500; }
+.label { font-size: var(--fs-caption); line-height: 1.2; font-weight: 500; color: var(--dim); }
+.dim { color: var(--dim); }
+.blue { color: var(--blue); }
+
+/* ───────── buttons ───────── */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; height: var(--btn-h); padding-inline: 1.25rem; border-radius: var(--radius); font-size: var(--fs-ui); font-weight: 500; letter-spacing: -.01em; line-height: 1; white-space: nowrap; transition: background-color .2s var(--ease-magic), transform .15s ease-out; }
+.btn:active { transform: scale(.97); }
+.btn svg { width: 1.05em; height: 1.05em; flex: none; }
+.btn--ink { background: var(--ink); color: #fff; }
+.btn--blue { background: var(--blue); color: var(--ink); }
+.btn--soft { background: rgba(11,31,75,.075); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .btn--ink:hover { background: #1b3470; }
+  .btn--blue:hover { background: #3aa4f4; }
+  .btn--soft:hover { background: rgba(11,31,75,.13); }
+  .link-dim { transition: opacity .2s; } .link-dim:hover { opacity: .6; }
+}
+@supports (corner-shape: squircle) { .btn, .widget { corner-shape: squircle; } }
+
+/* ───────── header (frosted bar, ink plate flips with the film plate) ───────── */
+.hd { position: fixed; inset-inline: 0; top: 0; z-index: 60; --plate: #fff; --plabel: #0B1F4B; --frost: .5; }
+.hd::before { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,var(--frost)); -webkit-backdrop-filter: blur(12px) saturate(1.15); backdrop-filter: blur(12px) saturate(1.15); }
+.hd__bar { position: relative; display: flex; align-items: center; gap: .6rem; padding: .85rem var(--pad-x); }
+.hd__logo { display: inline-flex; flex-direction: column; gap: .22rem; margin-right: auto; }
+.hd__name { font-size: 1.375rem; font-weight: 500; letter-spacing: -.02em; line-height: 1; }
+.hd__sub { font-size: .75rem; font-weight: 500; line-height: 1; color: var(--dim); letter-spacing: 0; }
+.hd__nav { display: flex; align-items: center; gap: 2rem; margin-right: clamp(1.5rem, 5vw, 5.5rem); }
+.hd__nav a { display: inline-flex; align-items: center; height: 44px; }
+.hd__call { background: var(--plate); color: var(--plabel); }
+.hd__call .s { display: none; }
+@media (hover: hover) and (pointer: fine) { .hd__call:hover { opacity: .88; } }
+@media (max-width: 47.99rem) {
+  .hd__nav { display: none; }
+  .hd__bar { gap: .5rem; padding-block: .6rem; }
+  .hd__name { font-size: 1.3rem; }
+  .hd__call .l { display: none; } .hd__call .s { display: inline; }
+  .hd .btn { padding-inline: .95rem; }
+}
+.js .hd__bar > * { animation: hdIn .6s var(--ease-magic) both; animation-delay: calc(var(--i, 0) * .08s); }
+@keyframes hdIn { from { opacity: 0; transform: translateY(1em); } to { opacity: 1; transform: none; } }
+
+/* ───────── words (reveal word by word, by themselves, replay on scroll back) ───────── */
+.js [data-words] .w { display: inline-block; opacity: var(--w0, .12); transform: translateY(.35em); transition: opacity .35s linear, transform .5s var(--ease-expo); }
+.js [data-words].on .w, .js .on [data-words] .w { opacity: 1; transform: none; transition: opacity .5s linear, transform .7s var(--ease-expo); transition-delay: calc(var(--i) * var(--step, 38ms)); }
+.js .rv { opacity: 0; transform: translateY(14px); transition: opacity .35s linear, transform .5s var(--ease-expo); }
+.js .on .rv { opacity: 1; transform: none; transition: opacity .55s linear, transform .8s var(--ease-expo); transition-delay: calc(var(--i, 0) * 80ms + 120ms); }
+.js [data-r]:not([data-words]) { opacity: 0; transform: translateY(1.25rem); transition: opacity .4s linear, transform .5s var(--ease-expo); }
+.js [data-r].on:not([data-words]) { opacity: 1; transform: none; transition: opacity .6s linear, transform .9s var(--ease-expo); transition-delay: calc(var(--i, 0) * 70ms); }
+
+/* ═════════ STAGE A · the film that becomes the page ═════════ */
+.sa { position: relative; height: calc(var(--svh) * 540); }
+.sa__pin { position: sticky; top: 0; height: calc(var(--svh) * 100); overflow: hidden; background: #fff; --w0: 0; }
+.plate { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 50% 50%; will-change: transform; background: #dfe6ee url('../film/fa-d/first.webp') center / cover no-repeat; }
+@media (orientation: portrait) { .plate { background-image: url('../film/fa-m/first.webp'); } }
+.plate canvas, .plate__last { position: absolute; inset: 0; width: 100%; height: 100%; }
+.plate canvas { opacity: 0; }
+.film-ready .plate canvas { opacity: 1; }
+.plate__last { object-fit: cover; opacity: 0; }
+.plate.is-end .plate__last { opacity: 1; }
+
+/* words on the film: fade in place, each line whole */
+.fw { position: absolute; z-index: 2; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .4s linear, transform .6s var(--ease-expo); }
+.fw.on { opacity: 1; transform: none; pointer-events: auto; transition: opacity .55s linear, transform .8s var(--ease-expo); }
+.fw .l2 { opacity: 0; transition: opacity .3s linear; }
+.fw.on .l2 { opacity: 1; transition: opacity .55s linear .22s; }
+
+.hero { inset: 0; transform: none !important; }
+.hero__wash { position: absolute; inset: auto 0 0 0; height: 52%; background: linear-gradient(to top, rgba(255,255,255,.94) 0%, rgba(255,255,255,.86) 34%, rgba(255,255,255,.45) 68%, rgba(255,255,255,0) 100%); }
+.hero__top { display: none; }
+.hero__l { position: absolute; left: var(--pad-x); bottom: 2.25rem; }
+.hero__l h1 { font-size: min(var(--fs-display), 4.6vw); max-width: 10.6em; text-wrap: balance; }
+.eyebrow { font-size: var(--fs-caption); font-weight: 500; line-height: 1.2; margin-bottom: 1rem; }
+.hero__r { position: absolute; right: var(--pad-x); bottom: 2.25rem; width: min(42vw, 35.5rem); }
+.hero__sub { text-wrap: pretty; max-width: 24em; margin-bottom: 1.35rem; }
+.hero__act { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.rating { font-size: var(--fs-caption); font-weight: 500; line-height: 1.2; margin-left: .5rem; white-space: nowrap; }
+.rating b { font-weight: 500; font-size: 1.15em; letter-spacing: -.01em; }
+.rating .star { color: var(--blue); }
+.js .hero .hi { animation: heroIn .9s var(--ease-expo) both; animation-delay: calc(.12s + var(--i, 0) * .09s); }
+@keyframes heroIn { from { opacity: 0; transform: translateY(1.25rem); } to { opacity: 1; transform: none; } }
+
+.beat { --wash: .62; }
+.beat::before { content: ''; position: absolute; inset: -4.5rem -5rem; z-index: -1; background: radial-gradient(closest-side, rgba(255,255,255,var(--wash)) 0%, rgba(255,255,255,calc(var(--wash) * .7)) 48%, rgba(255,255,255,0) 100%); }
+.beat .l2 { margin-top: 1.4rem; text-wrap: pretty; }
+.b1 { left: var(--pad-x); bottom: 2.6rem; max-width: 34rem; --low: 2.6rem; }
+.b1::before { inset: auto auto calc(var(--low) * -1) calc(var(--pad-x) * -1); width: 100vw; height: calc(var(--svh) * 60); background: linear-gradient(to top, rgba(255,255,255,.95) 0%, rgba(255,255,255,.88) 36%, rgba(255,255,255,.42) 70%, rgba(255,255,255,0) 100%); -webkit-mask-image: linear-gradient(to right, #000 0%, #000 36%, transparent 76%); mask-image: linear-gradient(to right, #000 0%, #000 36%, transparent 76%); }
+.b1 .l2 { white-space: nowrap; }
+.b2 { left: var(--pad-x); top: calc(var(--svh) * 37); width: min(25vw, 21rem); --wash: .74; }
+.b2 .beat__h { font-size: min(var(--fs-display), 4.5vw); }
+.b3 { left: var(--pad-x); top: calc(var(--svh) * 31); width: min(27vw, 23rem); --wash: .4; }
+.b3 blockquote footer { margin-top: .75rem; color: var(--dim); }
+.b4 { left: var(--pad-x); top: calc(var(--svh) * 19); max-width: 34rem; --wash: 0; }
+.b4 .l2 { margin-top: 1.5rem; }
+
+/* who comes to your door: the plate lands in the slot (cols 1–6), statement beside it (cols 7–12) */
+.who { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: var(--gap); padding-inline: var(--pad-x); pointer-events: none; }
+.who__slot { grid-column: 1 / 7; margin-top: calc(var(--svh) * 17.5); height: calc(var(--svh) * 55); }
+.who__copy { grid-column: 7 / 13; margin-top: calc(var(--svh) * 17.5); height: calc(var(--svh) * 55); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding-left: .6rem; }
+.who__h { max-width: 13.5em; text-wrap: balance; margin-top: 1.1rem; }
+.who__body { max-width: 30em; text-wrap: pretty; color: var(--dim); }
+.who__proof { grid-column: 1 / -1; align-self: end; margin-bottom: calc(var(--svh) * 6.5); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); color: var(--dim); }
+.who__proof li:nth-child(1) { grid-column: 1 / 7; }
+.who__proof li:nth-child(2) { grid-column: 7 / 10; padding-left: .6rem; }
+.who__proof li:nth-child(3) { grid-column: 10 / 13; }
+
+/* Drake's words + the plate's hand-off to the real photo */
+.say { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.say__q { position: absolute; left: 50%; top: calc(var(--svh) * 16); width: min(41.5vw, 44rem); transform: translateX(-50%); text-align: center; }
+.say__q p { text-wrap: balance; }
+.say__q footer { margin-top: 1.1rem; color: var(--dim); }
+.say__card { position: absolute; left: 50%; bottom: calc(var(--svh) * 10.5); --c: min(calc(var(--svh) * 41), 30vw); width: var(--c); margin-left: calc(var(--c) / -2); opacity: var(--dis, 0); }
+.say__ph { width: var(--c); height: var(--c); border-radius: var(--radius-card); overflow: hidden; background: var(--soft); }
+.say__ph img { width: 100%; height: 100%; object-fit: cover; }
+.say__card figcaption { position: absolute; left: 50%; top: calc(100% + .85rem); width: max-content; max-width: 86vw; transform: translateX(-50%); text-align: center; color: var(--dim); }
+
+@media (max-width: 47.99rem) {
+  .sa { height: calc(var(--svh) * 510); }
+  .hero__wash { height: 46%; }
+  .hero__l { right: var(--pad-x); top: calc(4.35rem + var(--svh) * 2.2); bottom: auto; }
+  .hero__top { display: block; position: absolute; inset: 0 0 auto 0; height: 46%; background: linear-gradient(to bottom, rgba(255,255,255,.86) 0%, rgba(255,255,255,.8) 42%, rgba(255,255,255,.4) 74%, rgba(255,255,255,0) 100%); }
+  .hero h1 .blue { color: #0a6fc2; }
+  .hero__l h1 { font-size: clamp(2rem, 9.3vw, 2.9rem); max-width: none; }
+  .eyebrow { margin-bottom: .7rem; }
+  .hero__r { left: var(--pad-x); right: var(--pad-x); bottom: 1.15rem; width: auto; }
+  .hero__sub { font-size: 1.0625rem; margin-bottom: 1rem; }
+  .hero__act { gap: .5rem; }
+  .hero__act .btn { flex: 1 1 auto; padding-inline: .9rem; }
+  .rating { flex: 1 1 100%; margin: .35rem 0 0; }
+  .beat::before { inset: -4rem -2.5rem; }
+  .b1 { right: var(--pad-x); bottom: calc(var(--svh) * 5); --low: calc(var(--svh) * 5); }
+  .b1 .l2 { white-space: normal; }
+  .b2 { right: var(--pad-x); top: auto; bottom: calc(var(--svh) * 4); width: auto; --low: calc(var(--svh) * 4); }
+  .b1::before, .b2::before { inset: auto auto calc(var(--low) * -1) calc(var(--pad-x) * -1); width: 100vw; height: calc(var(--svh) * 52); background: linear-gradient(to top, rgba(255,255,255,.95) 0%, rgba(255,255,255,.88) 40%, rgba(255,255,255,.42) 72%, rgba(255,255,255,0) 100%); -webkit-mask-image: none; mask-image: none; }
+  .b2 .beat__h { font-size: clamp(2rem, 9.3vw, 2.9rem); }
+  .b2 .l2 { font-size: 1rem; margin-top: .9rem; }
+  .b3 { right: var(--pad-x); top: calc(4.6rem + var(--svh) * 3); width: auto; --wash: .72; }
+  .b4 { right: var(--pad-x); top: calc(4.6rem + var(--svh) * 4); --wash: .3; }
+  .beat .l2 { margin-top: 1rem; }
+  .who { display: block; }
+  .who__slot { position: absolute; left: var(--pad-x); right: var(--pad-x); top: max(calc(var(--svh) * 10.5), 4.7rem); margin: 0; height: calc(var(--svh) * 39); }
+  .who__copy { position: absolute; left: var(--pad-x); right: var(--pad-x); top: calc(max(calc(var(--svh) * 10.5), 4.7rem) + var(--svh) * 42); margin: 0; height: auto; display: block; padding: 0; }
+  .who__h { margin: .7rem 0 .9rem; max-width: none; }
+  .who__body { font-size: 1rem; }
+  .who__proof { position: absolute; left: var(--pad-x); right: var(--pad-x); bottom: calc(var(--svh) * 3.2); margin: 0; display: block; font-size: .8125rem; }
+  .who__proof li { display: block; padding: 0 !important; line-height: 1.45; }
+  .say__q { width: 88vw; top: max(calc(var(--svh) * 16.5), 5.4rem); }
+  .say__card { --c: min(calc(var(--svh) * 45), 86vw); bottom: calc(var(--svh) * 11.5); }
+  .say__card figcaption { max-width: 88vw; width: 88vw; }
+}
+
+/* ═════════ sections in the page's own language ═════════ */
+.sec { position: relative; padding: clamp(6.5rem, calc(var(--svh) * 17), 10rem) var(--pad-x); }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+.rail { grid-column: 1 / 4; padding-top: .7rem; }
+.main { grid-column: 4 / 13; }
+.sec h2.t-display { text-wrap: balance; max-width: 13em; }
+@media (max-width: 47.99rem) {
+  .sec { padding-block: 6.25rem; }
+  .rail, .main { grid-column: 1 / -1; }
+  .rail { padding: 0 0 .9rem; }
+}
+
+/* reviews: one lead quote, then a two-column ledger */
+.rev__lead { margin-top: 4.2rem; }
+.rev__lead blockquote { max-width: 23em; text-wrap: pretty; }
+.rev figcaption, .rev cite { display: block; font-style: normal; margin-top: 1rem; color: var(--dim); font-size: var(--fs-caption); font-weight: 500; line-height: 1.25; }
+.rev figcaption b, .rev cite b { color: var(--ink); font-weight: 500; }
+.rev__list { margin-top: 4.2rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 3.4rem; }
+.rev__list p { text-wrap: pretty; }
+.rev__more { align-self: end; }
+@media (max-width: 47.99rem) {
+  .rev__lead { margin-top: 2.4rem; }
+  .rev__lead blockquote { font-size: 1.5rem; }
+  .rev__list { margin-top: 2.6rem; grid-template-columns: 1fr; gap: 1.9rem; }
+  .rev__list p { font-size: 1rem; }
+  .rev figcaption, .rev cite { margin-top: .6rem; }
+}
+
+/* what happens next: three full-width rows, ghost numeral in the rail */
+.steps__rows { grid-column: 1 / -1; margin-top: 4.6rem; display: grid; row-gap: 3.6rem; }
+.step { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+.step__n { grid-column: 1 / 4; color: var(--ghost); }
+.step h3 { grid-column: 4 / 9; max-width: 12.5em; text-wrap: balance; }
+.step__proof { grid-column: 9 / 13; padding-top: .45rem; }
+.step__proof p { text-wrap: pretty; }
+.step__proof footer { margin-top: .7rem; color: var(--dim); font-size: var(--fs-caption); font-weight: 500; }
+@media (max-width: 47.99rem) {
+  .steps__rows { margin-top: 2.6rem; row-gap: 2.3rem; }
+  .step { grid-template-columns: 2.6rem minmax(0, 1fr); column-gap: .4rem; }
+  .step__n { grid-column: 1; grid-row: 1 / 3; font-size: 2.4rem; line-height: 1; }
+  .step h3 { grid-column: 2; font-size: 1.5rem; }
+  .step__proof { grid-column: 2; padding-top: .7rem; }
+  .step__proof p { font-size: 1rem; }
+}
+
+/* the bill: centred */
+.cost { text-align: center; }
+.cost h2 { margin: 1rem auto 0; }
+.cost__body { max-width: 33em; margin: 1.8rem auto 0; text-wrap: pretty; color: var(--dim); }
+.cost__quotes { margin: 4.2rem auto 0; max-width: 62rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 4rem; }
+.cost__quotes blockquote { text-wrap: balance; }
+.cost__quotes figcaption { margin-top: .9rem; color: var(--dim); font-size: var(--fs-caption); font-weight: 500; }
+.cost__line { margin: 4.2rem auto 0; max-width: 62rem; background: var(--soft); border-radius: var(--radius-card); padding: 3.2rem 2.5rem 2.8rem; }
+.cost__line blockquote { max-width: 21em; margin-inline: auto; text-wrap: balance; }
+.cost__line figcaption { margin-top: 1.3rem; color: var(--dim); font-size: var(--fs-caption); font-weight: 500; }
+@media (max-width: 47.99rem) {
+  .cost__quotes { margin-top: 2.6rem; grid-template-columns: 1fr; gap: 1.9rem; }
+  .cost__line { margin-top: 2.6rem; padding: 2.1rem 1.3rem 1.9rem; }
+  .cost__line blockquote { font-size: 1.5rem; }
+}
+
+/* ═════════ STAGE B · inside the work ═════════ */
+.iw { position: relative; height: calc(var(--svh) * 400); }
+.iw__pin { position: sticky; top: 0; height: calc(var(--svh) * 100); overflow: hidden; background: #fff; --w0: 0; --boxtop: 5.6rem; --Z: min(calc(var(--svh) * 96.6 - 9.2rem - min(190px, calc(var(--svh) * 21))), 40vw); }
+.iw__head { position: absolute; z-index: 3; left: 50%; top: calc(var(--svh) * 21); width: min(41.5vw, 44rem); transform: translateX(-50%); text-align: center; }
+.iw__head h2 { margin-top: 1rem; text-wrap: balance; }
+.rp, .iw__marks { position: absolute; left: 50%; top: var(--boxtop); width: var(--Z); height: var(--Z); margin-left: calc(var(--Z) / -2); }
+.rp { will-change: transform; clip-path: inset(0 round 1.5rem); visibility: hidden; pointer-events: none; background: var(--soft); }
+.rp img { width: 100%; height: 100%; object-fit: cover; }
+.rp--main { z-index: 2; }
+.iw__caps { position: absolute; inset: 0; pointer-events: none; }
+.iw__caps li { position: absolute; top: calc(var(--rowcy, 66vh) + var(--side, 17vw) / 2 + .8rem); left: calc(50% + var(--d) * var(--pitch, 18.6vw) - var(--side, 17vw) / 2); width: var(--side, 17vw); text-align: center; color: var(--dim); font-size: .8125rem; font-weight: 500; line-height: 1.25; text-wrap: balance; opacity: 0; transition: opacity .3s linear; }
+.iw.caps .iw__caps li { opacity: 1; transition: opacity .5s linear; transition-delay: calc((var(--d) + 2) * 60ms); }
+.iw__cap { position: absolute; left: 50%; top: calc(var(--boxtop) + var(--Z) + .8rem); width: var(--Z); margin-left: calc(var(--Z) / -2); text-align: center; color: var(--dim); text-wrap: balance; opacity: 0; transition: opacity .3s linear; }
+.iw.ui .iw__cap { opacity: 1; transition: opacity .6s linear .2s; }
+
+/* dots, leader lines, labels */
+.iw__marks { z-index: 5; pointer-events: none; }
+.mk { position: absolute; left: calc(var(--xf) * 100%); top: calc(var(--yf) * 100%); width: 0; height: 0; color: var(--line); }
+.mk__dot { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); box-sizing: border-box; border: 2px solid #fff; opacity: 0; transform: scale(.4); transition: opacity .3s linear, transform .5s var(--ease-expo), background-color .3s linear; pointer-events: auto; }
+.mk__dot::after { content: ''; position: absolute; inset: -17px; }
+.mk__h { position: absolute; top: -1px; height: 2px; background: currentColor; transform: scaleX(0); transition: transform .35s var(--ease-magic), background-color .3s linear; }
+.mk__v { display: none; }
+.mk__lab { position: absolute; top: 0; white-space: nowrap; transform: translateY(-50%); color: var(--dim); opacity: 0; transition: opacity .3s linear, color .3s linear; pointer-events: auto; cursor: pointer; padding-block: .8rem; }
+.mk[data-side="r"] .mk__h { left: 7px; width: calc(var(--Z) * (1 - var(--xf)) + 1.7rem - 7px); transform-origin: 0 50%; }
+.mk[data-side="r"] .mk__lab { left: calc(var(--Z) * (1 - var(--xf)) + 2.4rem); }
+.mk[data-side="l"] .mk__h { right: 7px; width: calc(var(--Z) * var(--xf) + 1.7rem - 7px); transform-origin: 100% 50%; }
+.mk[data-side="l"] .mk__lab { right: calc(var(--Z) * var(--xf) + 2.4rem); }
+.iw.ui .mk__dot { opacity: 1; transform: scale(.86); transition-delay: calc(var(--i) * 70ms + 150ms); }
+.iw.ui .mk__h { transform: scaleX(1); transition: transform .7s var(--ease-expo), background-color .3s linear; transition-delay: calc(var(--i) * 70ms + 250ms), 0s; }
+.iw.ui .mk__lab { opacity: 1; transition-delay: calc(var(--i) * 70ms + 450ms), 0s; }
+.iw.ui .mk.act { color: var(--blue); z-index: 2; }
+.iw.ui .mk.act .mk__dot { background: var(--blue); transform: scale(1.15); }
+.iw.ui .mk.act .mk__lab { color: var(--ink); }
+
+/* widget cards (they drive the photo) */
+.widgets { position: absolute; z-index: 4; inset-inline: var(--pad-x); bottom: calc(var(--svh) * 3.4); display: flex; gap: 10px; height: min(190px, calc(var(--svh) * 21)); }
+.widget { background: var(--soft); border-radius: var(--radius-card); opacity: 0; transform: translateY(56px) scale(.96); transform-origin: 50% 100%; transition: opacity .3s linear, transform .4s var(--ease-magic), background-color .2s var(--ease-magic); }
+.iw.ui .widget { opacity: 1; transform: none; transition: opacity .6s linear, transform .85s cubic-bezier(.19,1,.22,1), background-color .2s var(--ease-magic); transition-delay: calc(var(--i) * 70ms), calc(var(--i) * 70ms), 0s; }
+.widget--arrow { flex: 0 0 90px; display: flex; align-items: center; justify-content: center; }
+.widget--arrow svg { width: 1.5rem; height: 1.5rem; transition: opacity .2s; }
+.widget--arrow[disabled] { cursor: default; }
+.widget--arrow[disabled] svg { opacity: .28; }
+@media (hover: hover) and (pointer: fine) { .widget--arrow:not([disabled]):hover { background: #e8e8e8; } }
+.widget--main { position: relative; flex: 1 1 auto; overflow: hidden; }
+.slide { position: absolute; inset: 0; padding: 1.6rem 1.8rem 1.5rem; display: flex; flex-direction: column; justify-content: space-between; gap: .8rem; opacity: 0; transform: translateY(.5em); transition: opacity .22s linear, transform .25s var(--ease-magic); pointer-events: none; }
+.slide.act { opacity: 1; transform: none; transition: opacity .4s linear .16s, transform .5s var(--ease-magic) .16s; pointer-events: auto; }
+.slide p { color: var(--dim); max-width: 36em; text-wrap: pretty; }
+.slide--end { justify-content: center; }
+.slide--end p { color: var(--ink); font-size: clamp(1.5rem, 2.3vw, 2.1rem); max-width: 21em; text-wrap: balance; }
+.widget--index { flex: 0 0 min(21rem, 25vw); display: flex; flex-direction: column; justify-content: center; padding: .6rem .7rem; }
+.widget--index button { display: flex; align-items: center; gap: .7rem; text-align: left; padding: .52rem .9rem; border-radius: 10px; color: var(--dim); transition: color .25s linear, background-color .2s linear; }
+.widget--index button::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .35; flex: none; transition: opacity .25s linear, background-color .25s linear; }
+.widget--index button.act { color: var(--ink); }
+.widget--index button.act::before { background: var(--blue); opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .widget--index button:hover { background: rgba(11,31,75,.05); } }
+
+@media (max-width: 47.99rem) {
+  .iw__pin { --Z: min(92vw, calc(var(--svh) * 43)); --boxtop: max(4.7rem, calc((var(--svh) * 100 - var(--Z) - 18.1rem) / 2 + 1.7rem)); }
+  .iw__head { width: 88vw; top: max(calc(var(--svh) * 29), 5.4rem); }
+  .iw__caps { display: none; }
+  .iw__cap { top: calc(var(--boxtop) + var(--Z) + .55rem); width: 80vw; margin-left: -40vw; font-size: .8125rem; }
+  .mk__lab { display: none; }
+  .mk[data-side="r"] .mk__h { width: calc(var(--Z) * (1 - var(--xf)) + var(--gut, 8px) - 7px); }
+  .mk[data-side="l"] .mk__h { width: calc(var(--Z) * var(--xf) + var(--gut, 8px) - 7px); }
+  .mk__v { display: block; position: absolute; top: 0; width: 2px; height: var(--vh, 0px); background: var(--blue); transform: scaleY(0); transform-origin: 50% 0; transition: transform .25s var(--ease-magic); }
+  .mk[data-side="r"] .mk__v { left: calc(var(--Z) * (1 - var(--xf)) + var(--gut, 8px) - 1px); }
+  .mk[data-side="l"] .mk__v { right: calc(var(--Z) * var(--xf) + var(--gut, 8px) - 1px); }
+  .iw.ui .mk.act .mk__v { transform: scaleY(1); transition: transform .6s var(--ease-expo) .2s; }
+  .widgets { flex-wrap: wrap; height: auto; gap: 8px; bottom: auto; top: calc(var(--boxtop) + var(--Z) + 4.3rem); }
+  .mk:not(.act) .mk__h { display: none; }
+  .widget--main { order: 1; flex: 1 1 100%; height: 9.9rem; }
+  .slide { padding: 1.15rem 1.25rem 1.1rem; justify-content: flex-start; gap: .55rem; }
+  .slide--end { justify-content: center; }
+  .slide--end p { font-size: 1.4rem; }
+  .widget--index { display: none; }
+  .widget--arrow { order: 2; flex: 1 1 calc(50% - 4px); height: 3.25rem; }
+}
+
+/* services: seven rows, then the finished-work strip (a row of five real photographs) */
+.svc__rows { grid-column: 4 / 13; margin-top: 4.2rem; display: grid; row-gap: 1.55rem; }
+.svc__row { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gap); align-items: baseline; }
+.svc__row h3 { grid-column: 1 / 6; font-size: clamp(1.5rem, 2.15vw, 2rem); line-height: 1.1; letter-spacing: -.03em; font-weight: 500; }
+.svc__row p { grid-column: 6 / 10; color: var(--dim); text-wrap: pretty; }
+.strip { grid-column: 1 / -1; margin-top: 5.4rem; }
+.strip__row { margin-top: 1.1rem; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.strip figure > div { aspect-ratio: 1; border-radius: var(--radius-card); overflow: hidden; background: var(--soft); }
+.strip img { width: 100%; height: 100%; object-fit: cover; }
+.strip figcaption { margin-top: .75rem; color: var(--dim); font-size: var(--fs-caption); font-weight: 500; line-height: 1.25; text-wrap: balance; padding-right: .5rem; }
+@media (max-width: 47.99rem) {
+  .svc__rows { grid-column: 1 / -1; margin-top: 2.4rem; row-gap: 1.35rem; }
+  .svc__row { display: block; }
+  .svc__row h3 { font-size: 1.4rem; }
+  .svc__row p { margin-top: .3rem; font-size: 1rem; }
+  .strip { margin-top: 3.2rem; }
+  .strip__row { display: flex; gap: 8px; margin-inline: calc(var(--pad-x) * -1); padding-inline: var(--pad-x); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad-x); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .strip__row::-webkit-scrollbar { display: none; }
+  .strip figure { flex: 0 0 80vw; scroll-snap-align: start; }
+  .js .strip figcaption { opacity: 0; transition: opacity .3s linear; }
+  .js .strip figure.in figcaption { opacity: 1; }
+}
+
+/* where we work: copy left, plate right (the slot layout, mirrored) */
+.area .grid { align-items: center; }
+.area__copy { grid-column: 1 / 6; }
+.area__copy h2 { margin-top: 1rem; }
+.area__copy p.t-body { margin-top: 1.8rem; max-width: 25em; color: var(--dim); text-wrap: pretty; }
+.area__copy a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.area__plate { grid-column: 7 / 13; aspect-ratio: 16 / 10.2; border-radius: var(--radius-card); overflow: hidden; background: var(--soft); }
+.area__plate img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 47.99rem) {
+  .area__copy, .area__plate { grid-column: 1 / -1; }
+  .area__plate { margin-top: 2.2rem; aspect-ratio: 16 / 11; }
+}
+
+/* four questions */
+.faq { padding-top: 0; }
+.faq__list { display: grid; gap: 10px; }
+.faq details { background: var(--soft); border-radius: var(--radius-card); }
+.faq summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.5rem 1.8rem; cursor: pointer; min-height: 44px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary svg { width: 1.4rem; height: 1.4rem; flex: none; transition: transform .35s var(--ease-magic); }
+.faq details[open] summary svg { transform: rotate(45deg); }
+.faq details p { padding: 0 1.8rem 1.7rem; max-width: 40em; color: var(--dim); text-wrap: pretty; animation: faqIn .5s var(--ease-expo) both; }
+@keyframes faqIn { from { opacity: 0; transform: translateY(.5rem); } to { opacity: 1; transform: none; } }
+@media (max-width: 47.99rem) {
+  .faq summary { padding: 1.15rem 1.25rem; }
+  .faq summary .t-price { font-size: 1.25rem; }
+  .faq details p { padding: 0 1.25rem 1.3rem; font-size: 1rem; }
+}
+
+/* closing action */
+.close { padding-top: 0; padding-bottom: var(--pad-x); }
+.close__plate { border-radius: var(--radius-card); overflow: hidden; text-align: center; padding: clamp(5rem, calc(var(--svh) * 15), 9rem) 1.25rem; background: linear-gradient(rgba(255,255,255,.5), rgba(255,255,255,.5)), #efe9df url('img/close-warm.webp') center / cover no-repeat; }
+.close__plate h2 { text-wrap: balance; max-width: 11em; margin-inline: auto; }
+.close__act { margin-top: 2.4rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+
+/* footer */
+.ft { padding: 3.2rem var(--pad-x) 2rem; }
+.ft__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 2rem; }
+.ft__brand { grid-column: 1 / 4; }
+.ft__brand .hd__name { font-size: 1.6rem; }
+.ft__brand .hd__sub { font-size: .875rem; margin-top: .35rem; display: block; }
+.ft__col { font-size: var(--fs-body-sm); line-height: 1.5; }
+.ft__c1 { grid-column: 4 / 7; }
+.ft__c2 { grid-column: 7 / 10; }
+.ft__c3 { grid-column: 10 / 13; }
+.ft__col span { display: block; color: var(--dim); font-size: var(--fs-caption); font-weight: 500; margin-bottom: .35rem; }
+.ft__col a { display: inline-flex; align-items: center; min-height: 1.6rem; }
+.ft__base { grid-column: 1 / -1; margin-top: 2.2rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 2rem; color: var(--dim); font-size: var(--fs-caption); font-weight: 500; }
+@media (max-width: 47.99rem) {
+  .ft__brand, .ft__col { grid-column: 1 / -1; }
+  .ft__grid { row-gap: 1.4rem; }
+  .ft__col a { min-height: 44px; }
+  .ft__base { margin-top: 1rem; }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<header class="hd" id="hd">
+  <div class="hd__bar">
+    <a class="hd__logo" href="#top" aria-label="Marbledale Plumbing &amp; Heating, top of page" style="--i:0"><span class="hd__name">Marbledale</span><span class="hd__sub">Plumbing &amp; Heating</span></a>
+    <nav class="hd__nav t-ui" aria-label="Primary" style="--i:1">
+      <a class="link-dim" href="#who">Drake</a>
+      <a class="link-dim" href="#reviews">Reviews</a>
+      <a class="link-dim" href="#work">The work</a>
+      <a class="link-dim" href="#services">Services</a>
+    </nav>
+    <a class="btn hd__call" href="tel:+18603548242" style="--i:2" aria-label="Call (860) 354-8242"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="l">(860) 354-8242</span><span class="s">Call</span></a>
+    <a class="btn btn--soft hd__book" href="book/" style="--i:3">Book</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ═════════ STAGE A ═════════ -->
+<section class="sa" id="stageA" aria-label="Marbledale Plumbing &amp; Heating">
+  <div class="sa__pin">
+    <div class="plate" id="plate" aria-hidden="true"><canvas id="film"></canvas><img class="plate__last" id="last" alt="" decoding="async"></div>
+
+    <div class="fw hero on" id="hero">
+      <div class="hero__wash" aria-hidden="true"></div>
+      <div class="hero__top" aria-hidden="true"></div>
+      <div class="hero__l">
+        <p class="eyebrow hi" style="--i:0">New Milford &amp; Litchfield County, CT</p>
+        <h1 class="t-display hi" style="--i:1">Plumbing and heating for New&nbsp;Milford homes that <span class="blue">can’t go&nbsp;cold.</span></h1>
+      </div>
+      <div class="hero__r">
+        <p class="t-body hero__sub hi" style="--i:2">No heat, no hot water, a leak you can hear. One call brings the Marbledale truck.</p>
+        <div class="hero__act hi" style="--i:3">
+          <a class="btn btn--ink" href="tel:+18603548242">Call (860) 354-8242</a>
+          <a class="btn btn--blue" href="book/">Book a visit</a>
+          <p class="rating"><b>4.9 <span class="star">★</span></b> from 87 Google reviews</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="fw beat b1" id="b1">
+      <p class="t-display beat__h">It always starts the&nbsp;same&nbsp;way.</p>
+      <p class="t-body l2">A cold radiator. A drip in the wall. Rust in the water.</p>
+    </div>
+    <div class="fw beat b2" id="b2">
+      <p class="t-display beat__h">Then you call&nbsp;Drake.</p>
+      <p class="t-body l2">Drake Decker started at Marbledale as an apprentice after high school, earned his plumbing licence, and now owns the company.</p>
+    </div>
+    <div class="fw beat b3" id="b3">
+      <p class="t-statement beat__h">He finds the cause. Then he shows&nbsp;you.</p>
+      <blockquote class="l2">
+        <p class="t-body">“…explained everything in a way anyone can understand. He is like a professor.”</p>
+        <footer class="t-caption">James M. · Google, 2026</footer>
+      </blockquote>
+    </div>
+    <div class="fw beat b4" id="b4">
+      <p class="t-display beat__h">Welcome back to a&nbsp;warm&nbsp;house.</p>
+      <p class="t-ui l2">Marbledale Plumbing &amp; Heating</p>
+    </div>
+
+    <div class="who" id="who">
+      <div class="who__slot" id="slot" aria-hidden="true"></div>
+      <div class="who__copy">
+        <div>
+          <p class="label rv" style="--i:0">Who comes to your door</p>
+          <h2 class="t-statement who__h" data-words>An owner who learned the trade in this company.</h2>
+        </div>
+        <p class="t-body who__body rv" style="--i:3">Marbledale is run by a plumber who came up through it, not by a salesman. Drake holds Connecticut’s P-1 Plumbing &amp; Piping Unlimited Contractor licence, PLM.0290855-P1, and the company is fully licensed and insured.</p>
+      </div>
+      <ul class="who__proof t-caption rv" style="--i:5">
+        <li>Profiled in Fine Homebuilding’s Keep Craft Alive series, 2026</li>
+        <li>BBB rating: A+</li>
+        <li>Nextdoor Neighborhood Favorite 2025</li>
+      </ul>
+    </div>
+
+    <div class="say" id="say">
+      <blockquote class="say__q">
+        <p class="t-statement" data-words>“I love remodels and how difficult they can be.”</p>
+        <footer class="t-caption rv" style="--i:4">Drake Decker, in Fine Homebuilding, 2026</footer>
+      </blockquote>
+      <figure class="say__card" id="card">
+        <div class="say__ph" id="cardph"><img src="../img/boiler-sticker.webp" alt="A finished boiler with the Marble Dale sticker on its front." width="1800" height="1800" decoding="async"></div>
+        <figcaption class="t-caption">A finished boiler with the Marble Dale sticker on its front.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ Reviews ═════════ -->
+<section class="sec rev" id="reviews" aria-labelledby="h-rev">
+  <div class="grid">
+    <p class="label rail" data-r>Check him first</p>
+    <h2 class="t-display main" id="h-rev" data-r data-words>What your neighbours say after Drake leaves.</h2>
+    <figure class="rev__lead main" data-r>
+      <blockquote class="t-statement" data-words>“I called him on a Saturday in a panic after my “general home inspection” uncovered some plumbing issues. Drake came out the next morning on a Sunday. That’s mind blowing.”</blockquote>
+      <figcaption><b>James M.</b> · Google, 2026</figcaption>
+    </figure>
+    <ul class="rev__list main">
+      <li data-r style="--i:0"><blockquote><p class="t-body">“Drake came and surprisingly determined I did not need a circulator. I needed a new expansion tank. He took care of that and also put in a new valve. He also cleared all of the air out of all of the zones. Heat works perfect!”</p><cite><b>Clinton M.</b> · Google, 2024</cite></blockquote></li>
+      <li data-r style="--i:1"><blockquote><p class="t-body">“Drake took the time to explain our options, adapted thoughtfully to the unique quirks of our historic home, and never looked for shortcuts.”</p><cite><b>Michael K.</b> · Google, 2026 · whole-house replumb</cite></blockquote></li>
+      <li data-r style="--i:0"><blockquote><p class="t-body">“Drake truly saved the day when a tiny pinhole leak destroyed half our basement! He came right away and was able to trace the leak back to its source and completely replace the pipe, all in about an hour.”</p><cite><b>Andrea</b> · Google, 2024</cite></blockquote></li>
+      <li data-r style="--i:1"><blockquote><p class="t-body">“I just had Drake and his crew in to replace my water heater. They did a wonderful job of installing the new unit. They also removed the old water heater and cleaned up leaving the area better than they found it.”</p><cite><b>Graham W.</b> · Google, 2026</cite></blockquote></li>
+      <li data-r style="--i:0"><blockquote><p class="t-body">“Drake maintained communication the entire time since I was not on site.”</p><cite><b>Leigh S.</b> · Google, 2026</cite></blockquote></li>
+      <li class="rev__more" data-r style="--i:1"><a class="btn btn--soft" href="https://www.google.com/search?q=Marbledale+Plumbing+and+Heating+LLC+New+Milford+CT+reviews" target="_blank" rel="noopener">Read all 87 on Google <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═════════ What happens next ═════════ -->
+<section class="sec steps" id="next" aria-labelledby="h-next">
+  <div class="grid">
+    <p class="label rail" data-r>What happens next</p>
+    <h2 class="t-display main" id="h-next" data-r data-words>Three things happen after you call.</h2>
+    <ol class="steps__rows">
+      <li class="step" data-r>
+        <span class="step__n t-display" aria-hidden="true">1</span>
+        <h3 class="t-statement">You talk to the office.</h3>
+        <div class="step__proof"><p class="t-body">Monday to Friday, 8 AM to 5 PM. Say what the house is doing; you don’t need the right words.</p></div>
+      </li>
+      <li class="step" data-r>
+        <span class="step__n t-display" aria-hidden="true">2</span>
+        <h3 class="t-statement">You hear the plan and the price before work starts.</h3>
+        <blockquote class="step__proof"><p class="t-body">“Drake gave me a detailed explanation of the work to complete the job, a reasonable price quote and added me to his schedule quickly.”</p><footer>Lacee Y. · Google, 2026</footer></blockquote>
+      </li>
+      <li class="step" data-r>
+        <span class="step__n t-display" aria-hidden="true">3</span>
+        <h3 class="t-statement">The job is finished and the room is clean.</h3>
+        <blockquote class="step__proof"><p class="t-body">“Honest, reliable, and left the site cleaner than they found it.”</p><footer>Brandon J. · Google, 2025</footer></blockquote>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═════════ The bill ═════════ -->
+<section class="sec cost" id="cost" aria-labelledby="h-cost">
+  <p class="label" data-r>The bill</p>
+  <h2 class="t-display" id="h-cost" data-r data-words>What will it cost?</h2>
+  <p class="t-body cost__body" data-r>Every old house here is piped differently, so Marbledale prices the job in front of it and tells you the number first. Here is how customers describe the bill.</p>
+  <div class="cost__quotes">
+    <figure data-r style="--i:0"><blockquote class="t-price">“Pricing was also very reasonable.”</blockquote><figcaption>Alisa B. · Google, 2026</figcaption></figure>
+    <figure data-r style="--i:1"><blockquote class="t-price">“The price was more than reasonable for the amount of time and effort he put in.”</blockquote><figcaption>James M. · Google, 2026</figcaption></figure>
+  </div>
+  <figure class="cost__line" data-r>
+    <blockquote class="t-statement">“You can find a plumber for less, but you will not find a better value than Marbledale Plumbing.”</blockquote>
+    <figcaption>Marbledale Plumbing &amp; Heating, in its own words</figcaption>
+  </figure>
+</section>
+
+<!-- ═════════ STAGE B · inside the work ═════════ -->
+<section class="iw" id="work" aria-labelledby="h-work">
+  <div class="iw__pin">
+    <div class="iw__head" id="iwHead">
+      <p class="label rv" style="--i:0">Inside the work</p>
+      <h2 class="t-statement" id="h-work" data-words>What Drake looks at before he touches a wrench.</h2>
+    </div>
+
+    <div class="rp" data-d="-2"><img src="../img/boiler-before-oil.webp" alt="Before: the old oil boiler." width="1800" height="1800" loading="lazy" decoding="async"></div>
+    <div class="rp" data-d="-1"><img src="../img/boiler-mid-install.webp" alt="Midway through an oil-to-propane conversion." width="1800" height="1800" loading="lazy" decoding="async"></div>
+    <div class="rp" data-d="1"><img src="../img/boiler-piping.webp" alt="New copper piping under a wall-hung boiler." width="1800" height="1800" loading="lazy" decoding="async"></div>
+    <div class="rp" data-d="2"><img src="../img/biasi-boiler.webp" alt="A Biasi oil boiler." width="1350" height="1800" loading="lazy" decoding="async"></div>
+    <div class="rp rp--main" data-d="0"><img src="../img/boiler-finished.webp" alt="A Marbledale boiler installation after an oil-to-propane conversion." width="1800" height="1800" loading="lazy" decoding="async"></div>
+
+    <ul class="iw__caps" aria-hidden="true">
+      <li style="--d:-2">Before: the old oil boiler.</li>
+      <li style="--d:-1">Midway through an oil-to-propane conversion.</li>
+      <li style="--d:0">A Marbledale boiler installation after an oil-to-propane conversion.</li>
+      <li style="--d:1">New copper piping under a wall-hung boiler.</li>
+      <li style="--d:2">A Biasi oil boiler.</li>
+    </ul>
+
+    <div class="iw__marks" id="marks">
+      <div class="mk" data-i="0" data-side="r" style="--xf:.86;--yf:.40;--i:0"><span class="mk__h"></span><span class="mk__v"></span><button class="mk__dot" type="button" data-go="0" aria-label="The boiler"></button><span class="mk__lab t-ui" data-go="0" aria-hidden="true">The boiler</span></div>
+      <div class="mk" data-i="1" data-side="l" style="--xf:.325;--yf:.455;--i:1"><span class="mk__h"></span><span class="mk__v"></span><button class="mk__dot" type="button" data-go="1" aria-label="The expansion tank"></button><span class="mk__lab t-ui" data-go="1" aria-hidden="true">The expansion tank</span></div>
+      <div class="mk" data-i="2" data-side="l" style="--xf:.505;--yf:.665;--i:2"><span class="mk__h"></span><span class="mk__v"></span><button class="mk__dot" type="button" data-go="2" aria-label="The near-boiler piping"></button><span class="mk__lab t-ui" data-go="2" aria-hidden="true">The near-boiler piping</span></div>
+      <div class="mk" data-i="3" data-side="r" style="--xf:.895;--yf:.105;--i:3"><span class="mk__h"></span><span class="mk__v"></span><button class="mk__dot" type="button" data-go="3" aria-label="The vent pipes"></button><span class="mk__lab t-ui" data-go="3" aria-hidden="true">The vent pipes</span></div>
+    </div>
+    <p class="iw__cap t-caption" id="iwCap">A Marbledale boiler installation after an oil-to-propane conversion.</p>
+
+    <div class="widgets" id="widgets">
+      <button class="widget widget--arrow" type="button" data-prev aria-label="Previous part" style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="widget widget--main" id="wMain" style="--i:1" aria-live="polite">
+        <div class="slide act" data-i="0"><h3 class="t-statement">The boiler</h3><p class="t-body-sm">Is it short-cycling, leaking, or just starved of water? The display and the pressure tell most of the story.</p></div>
+        <div class="slide" data-i="1"><h3 class="t-statement">The expansion tank</h3><p class="t-body-sm">Heated water needs room to grow. When this tank fails, pressure climbs and the relief valve drips.</p></div>
+        <div class="slide" data-i="2"><h3 class="t-statement">The near-boiler piping</h3><p class="t-body-sm">Air trapped here means cold radiators upstairs. Bleeding every zone brings the heat back.</p></div>
+        <div class="slide" data-i="3"><h3 class="t-statement">The vent pipes</h3><p class="t-body-sm">A high-efficiency boiler breathes through these. A sagging or blocked run shuts it down.</p></div>
+        <div class="slide slide--end" data-i="4"><p class="t-statement">That is how a “new circulator” turned out to be an expansion tank.</p></div>
+      </div>
+      <div class="widget widget--index t-ui" style="--i:2">
+        <button type="button" data-go="0" class="act">The boiler</button>
+        <button type="button" data-go="1">The expansion tank</button>
+        <button type="button" data-go="2">The near-boiler piping</button>
+        <button type="button" data-go="3">The vent pipes</button>
+      </div>
+      <button class="widget widget--arrow" type="button" data-next aria-label="Next part" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ Services ═════════ -->
+<section class="sec svc" id="services" aria-labelledby="h-svc">
+  <div class="grid">
+    <p class="label rail" data-r>What we fix and fit</p>
+    <h2 class="t-display main" id="h-svc" data-r data-words>One crew for the pipes, the heat and the water.</h2>
+    <ul class="svc__rows">
+      <li class="svc__row" data-r style="--i:0"><h3>Heating and boilers</h3><p class="t-body">Repair, replacement and oil-to-propane conversions.</p></li>
+      <li class="svc__row" data-r style="--i:1"><h3>Water heaters</h3><p class="t-body">Electric, gas, oil, propane, indirect, hybrid and tankless.</p></li>
+      <li class="svc__row" data-r style="--i:2"><h3>Plumbing repairs</h3><p class="t-body">Leaks, burst pipes, slow drains, fixtures: small repairs and major ones.</p></li>
+      <li class="svc__row" data-r style="--i:3"><h3>Water conditioning and filtration</h3><p class="t-body">Softeners, acid neutralizers, iron removal, ultraviolet and reverse osmosis.</p></li>
+      <li class="svc__row" data-r style="--i:4"><h3>Bathroom remodeling</h3><p class="t-body">Showers, tubs and sinks, set and piped properly.</p></li>
+      <li class="svc__row" data-r style="--i:5"><h3>Kitchen plumbing</h3><p class="t-body">Sinks and faucets installed.</p></li>
+      <li class="svc__row" data-r style="--i:6"><h3>ADA bathroom conversions</h3><p class="t-body">Accessible bathrooms for the people who live there.</p></li>
+    </ul>
+    <div class="strip">
+      <p class="label" data-r>Finished work</p>
+      <div class="strip__row">
+        <figure data-r style="--i:0"><div><img src="../img/twin-boilers.webp" alt="" width="1800" height="1350" loading="lazy" decoding="async"></div><figcaption>Two boilers installed side by side.</figcaption></figure>
+        <figure data-r style="--i:1"><div><img src="../img/shower-washington.webp" alt="" width="1800" height="1800" loading="lazy" decoding="async"></div><figcaption>Custom shower, Washington, CT.</figcaption></figure>
+        <figure data-r style="--i:2"><div><img src="../img/faucet-kent.webp" alt="" width="1800" height="1800" loading="lazy" decoding="async"></div><figcaption>Custom bathroom faucet, Kent, CT.</figcaption></figure>
+        <figure data-r style="--i:3"><div><img src="../img/kitchen-lillinonah.webp" alt="" width="1800" height="1344" loading="lazy" decoding="async"></div><figcaption>Kitchen sink, Lake Lillinonah, New Milford.</figcaption></figure>
+        <figure data-r style="--i:4"><div><img src="../img/under-sink.webp" alt="" width="1344" height="1800" loading="lazy" decoding="async"></div><figcaption>New drain and supply piping under a sink.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ Where we work ═════════ -->
+<section class="sec area" id="area" aria-labelledby="h-area">
+  <div class="grid">
+    <div class="area__copy">
+      <p class="label" data-r>Where we work</p>
+      <h2 class="t-display" id="h-area" data-r data-words>New Milford and Litchfield County.</h2>
+      <p class="t-body" data-r>Jobs on this page are in Washington, Kent and the Lake Lillinonah side of New Milford. Not sure you’re in range? <a href="tel:+18603548242">Call and ask.</a></p>
+    </div>
+    <div class="area__plate" data-r><img src="../img/scene-truck-wide.webp" alt="" width="2000" height="1125" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+
+<!-- ═════════ Four questions ═════════ -->
+<section class="sec faq" id="questions" aria-labelledby="h-faq">
+  <div class="grid">
+    <h2 class="label rail" id="h-faq" data-r>Four questions</h2>
+    <div class="faq__list main">
+      <details data-r style="--i:0" open><summary><span class="t-price">Do you come out for emergencies?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p class="t-body">In the company’s words: “We’re always here for you in an emergency. If a pipe breaks, turn to us.” Office hours are Monday to Friday, 8 AM to 5 PM, and customers describe weekend visits. Call and say it’s urgent.</p></details>
+      <details data-r style="--i:1"><summary><span class="t-price">Is the work guaranteed?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p class="t-body">Yes. Marbledale’s published promise: “We guarantee the quality of our work 100%.”</p></details>
+      <details data-r style="--i:2"><summary><span class="t-price">Can you take my house off oil?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p class="t-body">Yes. Marbledale converts oil boilers to propane. The company lists the gains as increased efficiency, more control and comfort, versatility and reduced maintenance.</p></details>
+      <details data-r style="--i:3"><summary><span class="t-price">Which brands do you install?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p class="t-body">Buderus and Biasi boilers, Bradford White water heaters and B.W.S. water treatment.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ Close ═════════ -->
+<section class="sec close" aria-labelledby="h-close">
+  <div class="close__plate">
+    <h2 class="t-display" id="h-close" data-r data-words>Cold house? Call Drake’s office.</h2>
+    <div class="close__act" data-r style="--i:2">
+      <a class="btn btn--ink" href="tel:+18603548242">Call (860) 354-8242</a>
+      <a class="btn btn--blue" href="book/">Book a visit</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ft">
+  <div class="ft__grid">
+    <div class="ft__brand"><span class="hd__name">Marbledale</span><span class="hd__sub">Plumbing &amp; Heating</span></div>
+    <p class="ft__col ft__c1"><span>Call or write</span><a href="tel:+18603548242">(860) 354-8242</a><br><a href="mailto:marbledaleplumbing@gmail.com">marbledaleplumbing@gmail.com</a></p>
+    <p class="ft__col ft__c2"><span>Mail</span>P.O. Box 2533<br>Marbledale, CT 06777</p>
+    <p class="ft__col ft__c3"><span>Hours</span>Monday to Friday, 8 AM to 5 PM<br>Fully licensed and insured</p>
+    <div class="ft__base"><p>© 2026 Marbledale Plumbing &amp; Heating, LLC</p><p>Design preview for review. Not the company’s live website.</p></div>
+  </div>
+</footer>
+
+<script src="../film/film.js"></script>
+<script src="../film/pace.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var clamp = function (v, a, b) { a = a === undefined ? 0 : a; b = b === undefined ? 1 : b; return Math.min(b, Math.max(a, v)); };
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+  var ease = function (t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };   /* power2.inOut, as the reference */
+  var mq = matchMedia('(max-width: 47.99rem)');
+  var root = document.documentElement;
+  var tog = function (el, on, cls) { cls = cls || 'on'; var k = '__' + cls; on = !!on; if (el[k] !== on) { el[k] = on; el.classList.toggle(cls, on); } };
+
+  /* ── words: split once, CSS staggers them ── */
+  $$('[data-words]').forEach(function (el) {
+    var words = el.textContent.trim().split(/\s+/);
+    el.textContent = '';
+    words.forEach(function (w, i) {
+      var s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--i', i); s.textContent = w;
+      el.appendChild(s); if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+    });
+    el.style.setProperty('--step', Math.min(38, 480 / words.length).toFixed(1) + 'ms');
+  });
+
+  /* ── reveal in place as blocks enter; replay when scrolled back above them ── */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) e.target.classList.add('on');
+        else if (e.boundingClientRect.top > innerHeight * .9) e.target.classList.remove('on');
+      });
+    }, { rootMargin: '0px 0px -9% 0px', threshold: .12 });
+    $$('[data-r]').forEach(function (el) { io.observe(el); });
+  } else $$('[data-r]').forEach(function (el) { el.classList.add('on'); });
+  /* phone strip: a caption shows only while its photo is whole on screen, so no words are ever cut by the edge */
+  if ('IntersectionObserver' in window) {
+    var sio = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('in', e.intersectionRatio > .92); }); }, { root: $('.strip__row'), threshold: [0, .5, .92, 1] });
+    $$('.strip figure').forEach(function (f) { sio.observe(f); });
+  } else $$('.strip figure').forEach(function (f) { f.classList.add('in'); });
+
+  /* ── the film (shared canvas player) ── */
+  var film = MFilm({ canvas: $('#film'), base: '../film/', n: 144, anchor: { d: [.5, .5], m: [.5, .5] } });
+  film.ready.then(function () { root.classList.add('film-ready'); });
+  var lastImg = $('#last');
+  function setLast() { var u = '../film/' + (innerHeight > innerWidth * 1.02 ? 'fa-m' : 'fa-d') + '/last.webp'; if (lastImg.getAttribute('src') !== u) lastImg.src = u; }
+
+  /* ═════ STAGE A ═════ */
+  var hd = $('#hd');
+  var A = { sec: $('#stageA'), pin: $('#stageA .sa__pin'), plate: $('#plate'), hero: $('#hero'), b: [$('#b1'), $('#b2'), $('#b3'), $('#b4')], who: $('#who'), say: $('#say'), card: $('#card') };
+  /* scroll → film: a little more scroll for the push to the door, where the camera moves fastest */
+  var KN = [[0, 0], [.10, .09], [.25, .20], [1, 1]];
+  function filmP(u) { for (var i = 1; i < KN.length; i++) if (u <= KN[i][0]) return lerp(KN[i - 1][1], KN[i][1], (u - KN[i - 1][0]) / (KN[i][0] - KN[i - 1][0])); return 1; }
+  function layoutA() {
+    var pr = A.pin.getBoundingClientRect();
+    var rel = function (el) { var r = el.getBoundingClientRect(); return { x: r.left - pr.left, y: r.top - pr.top, w: r.width, h: r.height }; };
+    A.W = pr.width; A.H = pr.height; A.phone = mq.matches; A.F = A.phone ? 2.1 : 2.4;
+    A.slot = rel($('#slot')); A.cardR = rel($('#cardph'));
+    A.rad = parseFloat(getComputedStyle(root).fontSize) * 1.5;
+    /* which part of the last frame sits in the slot and in the card */
+    A.fs = A.phone ? [.5, .67] : [.5, .5]; A.fc = A.phone ? [.5, .69] : [.56, .58];
+    A.last = null; setLast();
+  }
+  function place(R, cx, cy, rad) {
+    var W = A.W, H = A.H, s = Math.max(R.w / W, R.h / H), vw = R.w / s, vh = R.h / s;
+    cx = clamp(cx, vw / 2, W - vw / 2); cy = clamp(cy, vh / 2, H - vh / 2);
+    var tx = R.x + R.w / 2 - W / 2 - (cx - W / 2) * s, ty = R.y + R.h / 2 - H / 2 - (cy - H / 2) * s;
+    var l = cx - vw / 2, t = cy - vh / 2, r = W - (cx + vw / 2), b = H - (cy + vh / 2);
+    var tf = 'translate3d(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px,0) scale(' + s.toFixed(5) + ')';
+    var cp = (l < .5 && t < .5 && r < .5 && b < .5 && rad < .5) ? 'none' : 'inset(' + t.toFixed(2) + 'px ' + r.toFixed(2) + 'px ' + b.toFixed(2) + 'px ' + l.toFixed(2) + 'px round ' + (rad / s).toFixed(2) + 'px)';
+    if (A.last !== tf + cp) { A.last = tf + cp; A.plate.style.transform = tf; A.plate.style.clipPath = cp; }
+  }
+  var mix = function (t) { var c = function (a, b) { return Math.round(lerp(a, b, t)); }; return 'rgb(' + c(255, 11) + ',' + c(255, 31) + ',' + c(255, 75) + ')'; };
+  function updateA(p) {
+    var s = p * A.S, F = A.F, W = A.W, H = A.H;
+    var fp = filmP(clamp(s / (F - .06)));
+    film.set(fp);
+    tog(A.plate, fp >= .999, 'is-end');
+    tog(A.hero, fp < .058);
+    tog(A.b[0], fp >= .092 && fp < .186);
+    tog(A.b[1], fp >= .375 && fp < .52);
+    tog(A.b[2], fp >= .70 && fp < .805);
+    tog(A.b[3], fp >= (A.phone ? .875 : .86) && s < F + .04);
+    var g1r = clamp((s - (F + .02)) / .6), g1 = ease(g1r);
+    var g2 = ease(clamp((s - (F + 1.08)) / .5));
+    var dis = clamp((s - (F + 1.48)) / .24);
+    tog(A.who, s >= F + .4 && s < F + 1.06);
+    tog(A.say, s >= F + 1.36);
+    var full = { x: 0, y: 0, w: W, h: H }, a, b, t, ca, cb;
+    if (g2 > 0) { a = A.slot; b = A.cardR; t = g2; ca = A.fs; cb = A.fc; } else { a = full; b = A.slot; t = g1; ca = [.5, .5]; cb = A.fs; }
+    place({ x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), w: lerp(a.w, b.w, t), h: lerp(a.h, b.h, t) }, lerp(ca[0], cb[0], t) * W, lerp(ca[1], cb[1], t) * H, A.rad * clamp(g1 * 3));
+    if (A.dis !== dis) { A.dis = dis; A.card.style.setProperty('--dis', dis.toFixed(3)); A.plate.style.visibility = dis >= 1 ? 'hidden' : 'visible'; }
+    /* header: the ink plate flips with the film plate */
+    var pol = clamp((g1r - .12) / .28);
+    if (A.pol !== pol) { A.pol = pol; hd.style.setProperty('--plate', mix(pol)); hd.style.setProperty('--plabel', mix(1 - pol)); hd.style.setProperty('--frost', lerp(.5, .78, pol).toFixed(3)); }
+  }
+
+  /* ═════ STAGE B ═════ */
+  var B = { sec: $('#work'), pin: $('#work .iw__pin'), plates: $$('#work .rp'), marks: $$('#marks .mk'), slides: $$('#wMain .slide'), idxBtns: $$('.widget--index button'), prev: $('[data-prev]'), next: $('[data-next]'), head: $('#iwHead'), idx: -1 };
+  var P0 = 1.1, PSTEP = .36;
+  function layoutB() {
+    var pr = B.pin.getBoundingClientRect(), W = pr.width, H = pr.height, phone = mq.matches;
+    var box = $('#marks').getBoundingClientRect(), Z = box.width;
+    B.W = W; B.H = H; B.Z = Z;
+    B.side = (phone ? .29 : .17) * W; B.s2 = B.side / Z; B.pitch = (phone ? .31 : .186) * W; B.pitchFull = Z * .5 + W * .62;
+    var rowcy = (phone ? .62 : .665) * H;
+    B.rowDy = rowcy - (box.top - pr.top + Z / 2);
+    B.rad = parseFloat(getComputedStyle(root).fontSize) * 1.5;
+    B.pin.style.setProperty('--side', B.side.toFixed(1) + 'px'); B.pin.style.setProperty('--pitch', B.pitch.toFixed(1) + 'px'); B.pin.style.setProperty('--rowcy', rowcy.toFixed(1) + 'px');
+    /* phone: leader runs out to the gutter and down to the card */
+    var wm = $('#wMain'), cardTop = wm.offsetParent.offsetTop + wm.offsetTop, boxTop = $('#marks').offsetTop, gut = Math.max(6, (W - Z) / 2 - 7);
+    B.pin.style.setProperty('--gut', gut.toFixed(1) + 'px');
+    B.marks.forEach(function (m) { var yf = parseFloat(m.style.getPropertyValue('--yf')); m.style.setProperty('--vh', Math.max(0, cardTop - (boxTop + yf * Z) + 34).toFixed(1) + 'px'); });
+    B.lastKey = null;
+  }
+  function setIdx(i) {
+    if (i === B.idx) return; B.idx = i;
+    var part = i === 4 ? 1 : i;      /* the closing line points back at the expansion tank */
+    B.marks.forEach(function (m, k) { m.classList.toggle('act', k === part); });
+    B.slides.forEach(function (s, k) { s.classList.toggle('act', k === i); });
+    B.idxBtns.forEach(function (b, k) { b.classList.toggle('act', k === part); });
+    B.prev.disabled = i <= 0; B.next.disabled = i >= 4;
+  }
+  function updateB(p) {
+    var sB = p * B.S - 1, W = B.W, H = B.H;
+    var rin = clamp((sB + .82) / .5), zoom = ease(clamp((sB - .5) / .62));
+    tog(B.head, sB > -.55 && sB < .42);
+    tog(B.sec, rin >= .75 && sB < .46, 'caps');
+    tog(B.sec, sB >= P0 - .04, 'ui');
+    setIdx(clamp(Math.floor((sB - P0) / PSTEP), 0, 4));
+    var key = rin.toFixed(3) + '|' + zoom.toFixed(4); if (key === B.lastKey) return; B.lastKey = key;
+    var sc = lerp(B.s2, 1, zoom), pitch = lerp(B.pitch, B.pitchFull, zoom), ty = B.rowDy * (1 - zoom) + (1 - rin) * .06 * H;
+    B.plates.forEach(function (el) {
+      var d = +el.dataset.d, sg = d < 0 ? -1 : d > 0 ? 1 : 0;
+      var op = d === 0 ? rin : rin * (1 - clamp(zoom / .5));
+      if (mq.matches && Math.abs(d) > 1) op = 0;        /* phones show three whole plates, never a cropped one */
+      if (op <= 0) { el.style.visibility = 'hidden'; return; }
+      el.style.visibility = 'visible'; el.style.opacity = op.toFixed(3);
+      el.style.transform = 'translate3d(' + (d * pitch + sg * (1 - rin) * .12 * W).toFixed(2) + 'px,' + ty.toFixed(2) + 'px,0) scale(' + sc.toFixed(5) + ')';
+      el.style.clipPath = 'inset(0 round ' + (B.rad / sc).toFixed(2) + 'px)';
+    });
+  }
+  function goPart(i) { i = clamp(i, 0, 4); scrollTo({ top: B.top + (P0 + i * PSTEP + .17) * B.unit, behavior: 'smooth' }); }
+  B.prev.addEventListener('click', function () { goPart(B.idx - 1); });
+  B.next.addEventListener('click', function () { goPart(B.idx + 1); });
+  $$('[data-go]').forEach(function (el) { el.addEventListener('click', function () { goPart(+el.dataset.go); }); });
+  addEventListener('keydown', function (e) {
+    if (e.altKey || e.metaKey || e.ctrlKey || !B.sec.classList.contains('ui')) return;
+    var r = B.pin.getBoundingClientRect(); if (r.top > 2 || r.bottom < innerHeight - 2) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); goPart(B.idx + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); goPart(B.idx - 1); }
+  });
+
+  /* ═════ one scroll scheduler; the two pinned stages follow the scroll through the pace limiter ═════ */
+  var stages = [
+    { o: A, pre: 0, layout: layoutA, update: updateA },
+    { o: B, pre: 1, layout: layoutB, update: updateB }
+  ];
+  function layout() {
+    var y = scrollY;
+    stages.forEach(function (m) {
+      var o = m.o, r = o.sec.getBoundingClientRect();
+      o.top = r.top + y; o.unit = o.pin.offsetHeight; o.secH = r.height;
+      m.start = o.top - m.pre * o.unit; m.len = o.secH - o.unit + m.pre * o.unit;
+      o.S = m.len / o.unit;                       /* run length in pinned-stage heights */
+      m.sp = m.len / innerHeight;                 /* run length in screens, for the pace limiter */
+      m.layout();
+    });
+  }
+  var raf = 0, lastTs = 0, lastY = scrollY, first = true;
+  function run(ts) {
+    raf = 0;
+    var dt = lastTs ? Math.min(.05, (ts - lastTs) / 1000) : 1 / 60, busy = false, y = scrollY;
+    var jumped = first || Math.abs(y - lastY) > innerHeight * 1.5; lastY = y; first = false;
+    stages.forEach(function (m) {
+      var p = clamp((y - m.start) / m.len);
+      var on = y + innerHeight > m.start && y < m.start + m.len + m.o.unit;
+      if (on && !jumped && PACE.on) { var tgt = p; p = PACE.step(m, tgt, dt, m.sp); if (p !== tgt) busy = true; }
+      else PACE.jump(m, p);
+      if (p !== m.p || m.dirty) { m.p = p; m.dirty = false; m.update(p); }
+    });
+    lastTs = busy ? ts : 0;
+    if (busy) raf = requestAnimationFrame(run);
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(run); }
+  function relayout() { layout(); stages.forEach(function (m) { m.dirty = true; }); kick(); }
+  addEventListener('scroll', kick, { passive: true });
+  var rt = 0, lw = innerWidth, lh = innerHeight;
+  addEventListener('resize', function () {
+    /* the phone's address bar changes the height only: the pinned stages are svh-sized, so nothing to re-measure */
+    if (innerWidth === lw && Math.abs(innerHeight - lh) < 140 && mq.matches) { lh = innerHeight; return; }
+    lw = innerWidth; lh = innerHeight; clearTimeout(rt); rt = setTimeout(relayout, 60);
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+  addEventListener('load', relayout);
+  layout(); run(performance.now());
+
+  /* in-page links: stage anchors land on the right beat */
+  var anchors = { top: function () { return 0; }, who: function () { return A.top + (A.F + .72) * A.unit; }, work: function () { return B.top; } };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var id = a.getAttribute('href').slice(1), y;
+    if (anchors[id]) y = anchors[id]();
+    else { var t = document.getElementById(id); if (!t) return; y = t.getBoundingClientRect().top + scrollY; }
+    e.preventDefault(); scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  });
+
+  window.__mb = { film: film, A: A, B: B, stages: stages };
+})();
+</script>
+</body>
+</html>

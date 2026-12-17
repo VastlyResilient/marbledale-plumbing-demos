@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Choose your website: Marbledale Plumbing &amp; Heating</title>
+<meta name="description" content="Two website options for Marbledale Plumbing &amp; Heating. Open both and choose one.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Choose your website: two options for Marbledale Plumbing &amp; Heating">
+<meta property="og:description" content="Open both and choose the one you want.">
+<meta property="og:image" content="https://vastlyresilient.github.io/marbledale-plumbing-demos/pick/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1F4B'/%3E%3Cpath d='M8 23V9l8 9 8-9v14' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* The page a company owner opens to choose between two finished websites. It must read as a picker, not as a website:
+   a status bar across the top says what this is, the ground is a neutral board, and each website is shown inside a small
+   browser window with its own "Option n of 2" label and one button that opens it.
+   Marbledale's own colours (navy lettering, water blue) and the copper of the trade: one supply pipe feeds the two numbered options. */
+@font-face{font-family:"Inter Tight";src:url(fonts/inter-tight.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root{
+  --ink:#0B1F4B; --ink-soft:rgba(11,31,75,.8); --line:rgba(11,31,75,.15);
+  --blue:#1090F0; --cu:#B4693C; --cu-deep:#9A5428; --board:#ECF1F7; --white:#FFFFFF; --chrome:#F5F7FA;
+  --pad:clamp(18px,5vw,56px); --gap:clamp(28px,4vw,56px);
+  --eo:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--board);color:var(--ink);font:400 18px/1.5 "Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+
+/* ---- status bar: what this page is ---- */
+.status{background:var(--ink);color:#fff;font-size:15px;line-height:1.3;font-weight:500}
+.status .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:46px;padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:10px}
+.status b{font-weight:600}
+.status .count{flex:none;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.14);font-weight:600;font-variant-numeric:tabular-nums}
+
+/* ---- who it is for, and what to do ---- */
+.intro{text-align:center;padding:clamp(32px,5vw,60px) 0 0}
+.logo{width:clamp(150px,16vw,196px);height:auto;margin:0 auto}
+h1{margin:clamp(22px,3vw,34px) auto 0;font-size:clamp(32px,4.6vw,58px);line-height:1.04;letter-spacing:-.03em;font-weight:600;max-width:17ch;text-wrap:balance}
+.lede{margin:clamp(16px,2vw,24px) auto 0;max-width:35em;font-size:clamp(17px,1.4vw,19.5px);line-height:1.5;color:var(--ink-soft);text-wrap:pretty}
+.todo{margin:18px auto 0;font-size:clamp(17px,1.4vw,19.5px);font-weight:600;line-height:1.4;text-wrap:balance}
+
+/* ---- the supply pipe and the two options ---- */
+.opts{position:relative;list-style:none;margin:clamp(44px,6vw,76px) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.opts::before{content:"";position:absolute;top:17.5px;height:3px;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--cu);
+  transform-origin:0 50%;animation:run 1.3s cubic-bezier(.5,0,.2,1) .15s both}
+.opt{position:relative;padding-top:66px;display:flex;flex-direction:column}
+.opt::before{content:"";position:absolute;left:calc(50% - 1.5px);top:36px;width:3px;height:30px;background:var(--cu);transform-origin:50% 0;animation:drop .4s var(--eo) both;animation-delay:var(--t)}
+.jt{position:absolute;left:calc(50% - 19px);top:0;width:38px;height:38px;border-radius:50%;border:3px solid var(--cu);background:var(--board);color:var(--cu-deep);
+  display:grid;place-items:center;font-size:17px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;z-index:1;
+  animation:close .5s linear both;animation-delay:var(--t)}
+.opt:nth-child(1){--t:.55s}
+.opt:nth-child(2){--t:.95s}
+@keyframes run{from{transform:scaleX(0)}to{transform:none}}
+@keyframes drop{from{transform:scaleY(0)}to{transform:none}}
+@keyframes close{from{background:var(--board);color:var(--cu-deep)}to{background:var(--cu-deep);color:#fff;border-color:var(--cu-deep)}}
+
+/* one option = one small browser window holding a picture of the website, then its name and the button that opens it */
+.card{flex:1;display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  box-shadow:0 1px 0 rgba(11,31,75,.04),0 28px 56px -32px rgba(11,31,75,.4)}
+.win{display:flex;align-items:center;gap:6px;height:38px;padding:0 14px;background:var(--chrome);border-bottom:1px solid var(--line)}
+.win i{flex:none;width:9px;height:9px;border-radius:50%;background:#C6CFDD}
+.win span{flex:0 1 62%;margin:0 auto;height:22px;padding:0 12px;border-radius:11px;background:var(--white);border:1px solid var(--line);
+  font-size:12.5px;line-height:20px;font-weight:500;color:var(--ink-soft);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win::after{content:"";flex:none;width:39px}   /* balances the three dots so the address sits in the middle */
+.shot{position:relative;display:block;border-bottom:1px solid var(--line);background:var(--chrome);overflow:hidden}
+.shot img{width:100%;height:auto;aspect-ratio:1600/978;transition:transform .5s var(--eo)}
+.shot em{position:absolute;right:12px;bottom:12px;padding:6px 12px;border-radius:999px;background:rgba(11,31,75,.9);color:#fff;font-style:normal;font-size:13.5px;font-weight:600;line-height:1.2}
+.info{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:22px 24px 24px}
+.of{margin:0;font-size:15px;font-weight:600;line-height:1.3;color:var(--cu-deep)}
+.opt h2{margin:4px 0 0;font-size:clamp(24px,2.3vw,30px);line-height:1.1;letter-spacing:-.025em;font-weight:600}
+.info .d{margin:8px 0 0;color:var(--ink-soft);text-wrap:pretty}
+.info .sp{flex:1;min-height:20px}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;align-self:stretch;padding:16px 24px;border-radius:9px;background:var(--ink);color:#fff;font-size:17.5px;font-weight:600;line-height:1.2;text-decoration:none;
+  transition:background .2s linear}
+.go svg{width:18px;height:18px;flex:none}
+@media (hover:hover){
+  .shot:hover img{transform:scale(1.025)}
+  .go:hover{background:#12307A}
+}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:9px}
+
+/* ---- how to answer ---- */
+.answer{margin:clamp(44px,6vw,80px) auto 0;text-align:center}
+.answer h2{margin:0;font-size:clamp(26px,3vw,40px);line-height:1.08;letter-spacing:-.03em;font-weight:600}
+.answer p{margin:12px auto 0;max-width:30em;font-size:clamp(17px,1.4vw,19.5px);color:var(--ink-soft);text-wrap:pretty}
+.foot{margin:clamp(44px,6vw,80px) 0 0;padding:20px 0 calc(26px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between;font-size:15px;line-height:1.5;color:var(--ink-soft)}
+.foot p{margin:0}
+
+/* ---- phones: one option after the other, the pipe running down the middle between them ---- */
+@media (max-width:760px){
+  body{font-size:17px}
+  .status{font-size:14px}
+  .status .for{display:none}
+  .opts{grid-template-columns:1fr;gap:34px}
+  .opts::before{display:none}
+  .opt{padding-top:60px}
+  .opt::before{top:-34px;height:94px}
+  .opt:first-child::before{top:-26px;height:86px}
+  .info{padding:18px 18px 20px}
+  .foot{justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  .opts::before,.opt::before,.jt{animation-duration:.01s;animation-delay:0s}
+  .shot img{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="status" role="note">
+  <div class="wrap">
+    <span><b>Website picker</b><span class="for"> for Marbledale Plumbing &amp; Heating</span></span>
+    <span class="count">Choose 1 of 2</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <header class="intro">
+    <img class="logo" src="img/logo-large.png" width="400" height="120" alt="Marble Dale Plumbing &amp; Heating, 860-354-8242">
+    <h1>Hey Drake, choose your new website.</h1>
+    <p class="lede">We're sorry for the website confusion earlier. We didn't want to stop at just one version of your site, so we did something we haven't done before: we built two, and we're leaving it to you to decide which one best suits your company.</p>
+    <p class="todo">Open both below, then reply with 1 or 2.</p>
+  </header>
+
+  <ol class="opts">
+    <li class="opt">
+      <span class="jt" aria-hidden="true">1</span>
+      <div class="card">
+        <div class="win" aria-hidden="true"><i></i><i></i><i></i><span>Website 1</span></div>
+        <a class="shot" href="c1/" aria-label="Open website 1, the drawing sheet"><picture><source srcset="pick/one.webp" type="image/webp"><img src="pick/one.jpg" width="1600" height="978" alt="A picture of website 1: a copper pipe down the left edge, a list of facts about the owner, and a photo of a boiler."></picture><em>Picture of website 1</em></a>
+        <div class="info">
+          <p class="of">Option 1 of 2</p>
+          <h2>The drawing sheet</h2>
+          <p class="d">Laid out like a plumber's working drawing. A copper pipe runs down the page and fills as you scroll.</p>
+          <span class="sp"></span>
+          <a class="go" href="c1/">Open website 1 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        </div>
+      </div>
+    </li>
+    <li class="opt">
+      <span class="jt" aria-hidden="true">2</span>
+      <div class="card">
+        <div class="win" aria-hidden="true"><i></i><i></i><i></i><span>Website 2</span></div>
+        <a class="shot" href="c2/" aria-label="Open website 2, brass and copper"><picture><source srcset="pick/two.webp" type="image/webp"><img src="pick/two.jpg" width="1600" height="978" alt="A picture of website 2: the same section set in very large type beside a brass valve with a blue handle."></picture><em>Picture of website 2</em></a>
+        <div class="info">
+          <p class="of">Option 2 of 2</p>
+          <h2>Brass and copper</h2>
+          <p class="d">Large type, with copper, brass and chrome fittings set beside the words.</p>
+          <span class="sp"></span>
+          <a class="go" href="c2/">Open website 2 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        </div>
+      </div>
+    </li>
+  </ol>
+
+  <section class="answer" aria-label="How to choose">
+    <h2>Which one, Drake?</h2>
+    <p>Both are yours to choose from. Reply with 1 or 2 and we will finish the rest of the site in that style.</p>
+  </section>
+
+  <footer class="foot">
+    <p>A private preview. These pages are not public, and nothing has changed on your current website.</p>
+    <p>Prepared for Marbledale Plumbing &amp; Heating by Starwell.</p>
+  </footer>
+</main>
+</body>
+</html>
